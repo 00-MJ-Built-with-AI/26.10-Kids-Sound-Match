@@ -503,6 +503,15 @@ Interview answers: bundle the camera model (approved download); the camera speak
 | Family circle | Home > Family circle (needs the cloud backup signed in and a one-time `supabase/family.sql` run in Supabase; the screen shows the steps and copies the SQL). A link per person (64-character secret; turn off any time). The link opens a page (no app, no sign-in) with her week, her words (the app's pictures), the words she's learning, and her books (small photos inside the summary), in Arabic or English; they can record a word in their voice (10 s, Arabic or English) or a message (60 s). The parent's phone refreshes what they see every 6 hours when the app opens (or "Refresh what they see"), and picks up their recordings: a word becomes that word's recording (like a shared voice note), a message goes to Family messages on Home. They never see her results or her voice. The summary is the active child's |
 | New tiles | What's this? and Her story (Play together), with drawn tiles and ⓘ tips; both in Today's play and the end screen's picker. The new Arabic is in Check the Arabic |
 
+## Started on 22 December 2026: three complete new designs
+
+- Paper Town, Clay Studio and Lantern Garden will all be built in full and chosen per child in Settings > Look.
+  The brief is `docs/REDESIGN-PROMPT.md`; the older looks stay until the parent says to delete them.
+- Style frames and the page comparing them with today's screens are in `docs/redesign`. They are pictures, made by
+  `tools/looks` (`sh tools/looks/frames.sh docs/redesign/frames`). The app itself has not changed yet.
+- Lalezar, Readex Pro and Reem Kufi (SIL Open Font License) are packed for these designs.
+- Every change is pushed to GitHub as it is made. A design stays out of Settings until it is complete.
+
 ## Fixes applied by default
 
 1. Feedback paths (`feedback/...`) resolve from the assets root, matching spec 3.1; item paths resolve from `packs/`. `asset_root` is ignored because the item paths already include the pack folder.

@@ -1,3 +1,4 @@
+import { pic } from '../../design/pics';
 import { useState, type CSSProperties } from 'react';
 import type { ProfileControls } from '../../App';
 import type { LoadedContent, LoadedItem, LoadedPack } from '../../content/types';
@@ -452,7 +453,7 @@ function ChildEditor({
             style={{ '--avatar': draft.color } as CSSProperties}
             onClick={() => setDraft({ ...draft, character: c })}
           >
-            <img src={`${import.meta.env.BASE_URL}avatars/${c}.svg`} alt="" />
+            <img src={pic(`avatars/${c}.svg`)} alt="" />
           </button>
         ))}
       </div>

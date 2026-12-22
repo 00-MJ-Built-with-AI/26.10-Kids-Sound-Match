@@ -1,3 +1,4 @@
+import { pic } from '../design/pics';
 import type { ArGender } from '../content/types';
 import { newId } from '../custom/types';
 import { local } from './storage';
@@ -30,7 +31,7 @@ export const PROFILE_ANIMALS = ['🦁', '🐰', '🐻', '🐱', '🐶', '🐼', 
 export const PROFILE_CHARACTERS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'] as const;
 /** The picture of a child's drawn character, if they have one. */
 export function characterUrl(p: Pick<Profile, 'character'>): string | undefined {
-  return p.character && (PROFILE_CHARACTERS as readonly string[]).includes(p.character) ? `${import.meta.env.BASE_URL}avatars/${p.character}.svg` : undefined;
+  return p.character && (PROFILE_CHARACTERS as readonly string[]).includes(p.character) ? pic(`avatars/${p.character}.svg`) : undefined;
 }
 export const PROFILE_COLORS = ['#e76f51', '#f4a261', '#e9c46a', '#2a9d8f', '#4d96ff', '#9b5de5'] as const;
 

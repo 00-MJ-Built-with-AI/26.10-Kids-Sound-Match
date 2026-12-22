@@ -44,6 +44,8 @@ import {
   TalkIcon,
   TurnsIcon,
 } from '../kid/icons';
+import { useDesign } from '../../design/kit';
+import type { PlaceId } from '../../design/common/home';
 import { ChevronIcon, Overlay, Segmented, Toggle } from './components';
 import { forLater, GAME_AGES, gamePicture } from './games';
 import { TIPS } from './tips';
@@ -288,7 +290,7 @@ export function Home({
     { id: 'myPacks', label: t('myPacks'), icon: '🎨' },
     { id: 'flashcards', label: t('flashcards'), icon: '🖨️' },
     { id: 'timeline', label: t('timelineTitle'), icon: '🎞️' },
-    { id: 'familyCircle', label: t('familyCircleTitle'), icon: '👨‍👩‍👧' },
+    { id: 'familyCircle', label: t('familyCircleTitle'), icon: '👪' },
     // The recording studio saves into the app's files, so it only exists on the PC's dev server.
     ...(import.meta.env.DEV ? [{ id: 'studio' as const, label: t('studio'), icon: '🎙️' }] : []),
     ...(showParentsGroup ? [{ id: 'parentsGroup' as const, label: t('parentsGroup'), icon: '💬' }] : []),
@@ -414,41 +416,8 @@ export function Home({
   const tipTile = tipFor ? allTiles.find((x) => x.id === tipFor) : undefined;
   const tip = tipFor ? TIPS[tipFor]?.[lang] : undefined;
 
-  return (
-    <div className="parent home">
-      <div className="home-col home-col-a">
-        <HomeHeader
-          title={t('appName')}
-          tagline={t('appTagline')}
-          avatar={activeProfile ? <Avatar profile={activeProfile} size={54} /> : undefined}
-          season={season}
-          seasonLine={season === 'ramadan' ? `🌙 ${t('seasonRamadan')}` : season === 'eid' ? `🎉 ${t('seasonEid')}` : undefined}
-        />
-
-        {/* Which update is open: always shown, so the parent can check a new one has arrived. */}
-        <UpdateStamp />
-
-        {profiles.profiles.length > 1 && (
-          <div className="who-plays">
-            <span className="muted">{t('whoIsPlaying')}</span>
-            <ProfileRow profiles={profiles.profiles} activeId={profiles.activeId} onSelect={onProfile} />
-          </div>
-        )}
-
-        <button type="button" className="start-btn" onClick={onStart} disabled={!canStart}>
-          {t('start')}
-        </button>
-        {canMenu && (
-          <button type="button" className="her-menu-btn" onClick={() => onGame('menu')}>
-            <span aria-hidden="true">👆</span>
-            <span>
-              <strong>{t('herMenu')}</strong>
-              <small>{t('herMenuSub')}</small>
-            </span>
-          </button>
-        )}
-      </div>
-      <div className="home-col home-col-notices">
+  const notices = (
+    <>
         {/* A message from the family and her week come first among the notices. */}
         {message && (
           <section className="card message-card" role="status">
@@ -546,120 +515,10 @@ export function Home({
             </div>
           </section>
         )}
-      </div>
-      <div className="home-col home-col-plan">
-        {/* Today's lesson: the word path's new words. */}
-        {canLearn && lesson && (
-          <section className="card lesson-card">
-            <h2>📚 {t('lessonCardTitle')}</h2>
-            {lesson.words.length > 0 ? (
-              <div className="lesson-words">
-                {lesson.words.map((w) => (
-                  <span key={w.picture} className="lesson-word">
-                    <img src={w.picture} alt="" />
-                    <small>{w.name[lang]}</small>
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="hint">{lesson.review ? t('lessonCardOnlyReview') : t('lessonCardDone')}</p>
-            )}
-            {lesson.review > 0 && <p className="hint">{t('lessonCardReview', { n: lesson.review })}</p>}
-            <button type="button" className="btn primary wide" onClick={() => onGame('lesson')}>
-              {t('lessonCardStart')}
-            </button>
-          </section>
-        )}
-        {/* Today's play: three games for today, ticked once played. */}
-        {plan.length > 0 && (
-          <section className="card plan-card">
-            <h2>☀️ {t('planTitle')}</h2>
-            <p className="hint">{t('planHint')}</p>
-            <div className="plan-row">
-              {plan.map(({ kind, done }) => {
-                const tile = [
-                  ...learn,
-                  ...together,
-                  ...hers,
-                  { id: 'game', icon: <PlayIcon />, label: t('matchGame'), sub: '', on: onStart, ok: canStart },
-                ].find((x) => x.id === kind);
-                if (!tile) return null;
-                return (
-                  <button type="button" key={kind} className={`plan-tile tile-${kind}${done ? ' done' : ''}`} onClick={tile.on} disabled={!tile.ok}>
-                    <TilePicture id={kind} icon={tile.icon} />
-                    <strong>{tile.label}</strong>
-                    {done && <span className="plan-done">✓ {t('planDone')}</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        )}
-      </div>
-      <div className="home-col home-col-b">
-        {/* Her favourites first (when chosen), then the games played together (the parent ticks) and
-            the ones she plays herself; with favourites, those two are folded under "More games". */}
-        {simple ? (
-          <>
-            <section className="games-group fav-group">
-              <h2 className="games-title">
-                ⭐ {t('herTopTitle')}
-                <small>{t('herTopSub')}</small>
-                <button type="button" className="fav-edit" onClick={() => setPicking([...favourites])}>
-                  {favourites.length ? t('favEdit') : t('favChoose')}
-                </button>
-              </h2>
-              <div className="games-row">{topTiles.map(renderTile)}</div>
-            </section>
-            <details
-              className="more-games all-games"
-              open={allOpen}
-              onToggle={(e) => {
-                const open = (e.currentTarget as HTMLDetailsElement).open;
-                setAllOpen(open);
-                local.set(ALL_GAMES_KEY, open ? '1' : '0');
-              }}
-            >
-              <summary>{t('allGames', { n: allTiles.filter((x) => !topTiles.includes(x) && !forLater(x.id, ageMonths)).length })}</summary>
-              {groups(topTiles.map((x) => x.id))}
-            </details>
-            {later}
-          </>
-        ) : favTiles.length > 0 ? (
-          <>
-            <section className="games-group fav-group">
-              <h2 className="games-title">
-                ⭐ {t('favTitle')}
-                <small>{t('favSub')}</small>
-                <button type="button" className="fav-edit" onClick={() => setPicking([...favourites])}>
-                  {t('favEdit')}
-                </button>
-              </h2>
-              <div className="games-row">{favTiles.map(renderTile)}</div>
-            </section>
-            <details className="more-games">
-              <summary>{t('moreGames', { n: together.length + hers.length - favTiles.length })}</summary>
-              {groups(favourites)}
-            </details>
-            {later}
-          </>
-        ) : (
-          <>
-            <button type="button" className="fav-choose" onClick={() => setPicking([])}>
-              <span aria-hidden="true">⭐</span> {t('favChoose')}
-            </button>
-            {groups([])}
-            {later}
-          </>
-        )}
-        {!pack ? (
-          <p className="note">{t('noPackReady')}</p>
-        ) : (
-          !canStart && <p className="note">{t('needMoreItems')}</p>
-        )}
-
-      </div>
-      <div className="home-col home-col-c">
+    </>
+  );
+  const nudges = (
+    <>
         {nudge && (
           <section className="card nudge-card" role="status">
             <h2>{t('nudgeTitle')}</h2>
@@ -690,6 +549,35 @@ export function Home({
           </section>
         )}
 
+    </>
+  );
+  // Today's play: three games for today, ticked once played.
+  const planCard = plan.length > 0 && (
+          <section className="card plan-card">
+            <h2>☀️ {t('planTitle')}</h2>
+            <p className="hint">{t('planHint')}</p>
+            <div className="plan-row">
+              {plan.map(({ kind, done }) => {
+                const tile = [
+                  ...learn,
+                  ...together,
+                  ...hers,
+                  { id: 'game', icon: <PlayIcon />, label: t('matchGame'), sub: '', on: onStart, ok: canStart },
+                ].find((x) => x.id === kind);
+                if (!tile) return null;
+                return (
+                  <button type="button" key={kind} className={`plan-tile tile-${kind}${done ? ' done' : ''}`} onClick={tile.on} disabled={!tile.ok}>
+                    <TilePicture id={kind} icon={tile.icon} />
+                    <strong>{tile.label}</strong>
+                    {done && <span className="plan-done">✓ {t('planDone')}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+  );
+  const parentsPart = (
+    <>
         {summary.length > 0 && (
           <ul className="summary" aria-label={t('settings')}>
             {summary.map((s) => (
@@ -716,7 +604,10 @@ export function Home({
           ))}
         </nav>
 
-      </div>
+    </>
+  );
+  const overlays = (
+    <>
       {tip && tipTile && (
         <Overlay label={t('tipFor', { game: tipTile.label })} onDismiss={() => setTipFor(null)}>
           <div className={`tip-head tile-${tipTile.id}`}>
@@ -837,8 +728,191 @@ export function Home({
           </div>
         </Overlay>
       )}
+    </>
+  );
+
+  const design = useDesign();
+  if (design) {
+    const later = (g: Tile) => (forLater(g.id, ageMonths) && !favourites.includes(g.id) ? ageLabel(GAME_AGES[g.id]) : undefined);
+    const place = (id: PlaceId, label: string) => ({ id, label, tiles: allTiles.filter((g) => placeOf(g.id, learn, together) === id).map((g) => ({ id: g.id, label: g.label, later: later(g) })) });
+    const hour = new Date().getHours();
+    const child = activeProfile && <Avatar profile={activeProfile} size={54} />;
+    return (
+      <>
+        <design.Home
+          title={t('appName')}
+          avatar={child}
+          season={season}
+          seasonLine={season === 'ramadan' ? t('seasonRamadan') : season === 'eid' ? t('seasonEid') : undefined}
+          night={hour >= 19 || hour < 6}
+          start={{ label: t('start'), on: onStart, ok: canStart }}
+          menu={canMenu ? { label: t('herMenu'), on: () => onGame('menu') } : null}
+          lesson={canLearn && lesson ? { label: t('lessonCardTitle'), words: lesson.words.map((w) => ({ picture: w.picture, name: w.name[lang] })), on: () => onGame('lesson') } : null}
+          places={[place('learn', t('homeLearn')), place('her', t('homeHer')), place('together', t('homeTogether')), place('songs', t('homeSongs')), place('bed', t('homeBed'))]}
+          tile={(g) => renderTile(allTiles.find((x) => x.id === g.id)!)}
+          favourites={{ tiles: favTiles.map((g) => ({ id: g.id, label: g.label })), label: t('favTitle'), editLabel: favourites.length ? t('favEdit') : t('favChoose'), onEdit: () => setPicking([...favourites]) }}
+          plan={planCard}
+          notices={
+            <>
+              {notices}
+              {nudges}
+            </>
+          }
+          parents={
+            <>
+              {!pack ? <p className="note">{t('noPackReady')}</p> : !canStart && <p className="note">{t('needMoreItems')}</p>}
+              {parentsPart}
+            </>
+          }
+          parentsLabel={t('forParents')}
+          stamp={<UpdateStamp />}
+        >
+          {profiles.profiles.length > 1 && <ProfileRow profiles={profiles.profiles} activeId={profiles.activeId} onSelect={onProfile} />}
+        </design.Home>
+        {overlays}
+      </>
+    );
+  }
+
+  return (
+    <div className="parent home">
+      <div className="home-col home-col-a">
+        <HomeHeader
+          title={t('appName')}
+          tagline={t('appTagline')}
+          avatar={activeProfile ? <Avatar profile={activeProfile} size={54} /> : undefined}
+          season={season}
+          seasonLine={season === 'ramadan' ? `🌙 ${t('seasonRamadan')}` : season === 'eid' ? `🎉 ${t('seasonEid')}` : undefined}
+        />
+
+        {/* Which update is open: always shown, so the parent can check a new one has arrived. */}
+        <UpdateStamp />
+
+        {profiles.profiles.length > 1 && (
+          <div className="who-plays">
+            <span className="muted">{t('whoIsPlaying')}</span>
+            <ProfileRow profiles={profiles.profiles} activeId={profiles.activeId} onSelect={onProfile} />
+          </div>
+        )}
+
+        <button type="button" className="start-btn" onClick={onStart} disabled={!canStart}>
+          {t('start')}
+        </button>
+        {canMenu && (
+          <button type="button" className="her-menu-btn" onClick={() => onGame('menu')}>
+            <span aria-hidden="true">👆</span>
+            <span>
+              <strong>{t('herMenu')}</strong>
+              <small>{t('herMenuSub')}</small>
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="home-col home-col-notices">{notices}</div>
+      <div className="home-col home-col-plan">
+        {/* Today's lesson: the word path's new words. */}
+        {canLearn && lesson && (
+          <section className="card lesson-card">
+            <h2>📚 {t('lessonCardTitle')}</h2>
+            {lesson.words.length > 0 ? (
+              <div className="lesson-words">
+                {lesson.words.map((w) => (
+                  <span key={w.picture} className="lesson-word">
+                    <img src={w.picture} alt="" />
+                    <small>{w.name[lang]}</small>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="hint">{lesson.review ? t('lessonCardOnlyReview') : t('lessonCardDone')}</p>
+            )}
+            {lesson.review > 0 && <p className="hint">{t('lessonCardReview', { n: lesson.review })}</p>}
+            <button type="button" className="btn primary wide" onClick={() => onGame('lesson')}>
+              {t('lessonCardStart')}
+            </button>
+          </section>
+        )}
+        {planCard}
+      </div>
+      <div className="home-col home-col-b">
+        {/* Her favourites first (when chosen), then the games played together (the parent ticks) and
+            the ones she plays herself; with favourites, those two are folded under "More games". */}
+        {simple ? (
+          <>
+            <section className="games-group fav-group">
+              <h2 className="games-title">
+                ⭐ {t('herTopTitle')}
+                <small>{t('herTopSub')}</small>
+                <button type="button" className="fav-edit" onClick={() => setPicking([...favourites])}>
+                  {favourites.length ? t('favEdit') : t('favChoose')}
+                </button>
+              </h2>
+              <div className="games-row">{topTiles.map(renderTile)}</div>
+            </section>
+            <details
+              className="more-games all-games"
+              open={allOpen}
+              onToggle={(e) => {
+                const open = (e.currentTarget as HTMLDetailsElement).open;
+                setAllOpen(open);
+                local.set(ALL_GAMES_KEY, open ? '1' : '0');
+              }}
+            >
+              <summary>{t('allGames', { n: allTiles.filter((x) => !topTiles.includes(x) && !forLater(x.id, ageMonths)).length })}</summary>
+              {groups(topTiles.map((x) => x.id))}
+            </details>
+            {later}
+          </>
+        ) : favTiles.length > 0 ? (
+          <>
+            <section className="games-group fav-group">
+              <h2 className="games-title">
+                ⭐ {t('favTitle')}
+                <small>{t('favSub')}</small>
+                <button type="button" className="fav-edit" onClick={() => setPicking([...favourites])}>
+                  {t('favEdit')}
+                </button>
+              </h2>
+              <div className="games-row">{favTiles.map(renderTile)}</div>
+            </section>
+            <details className="more-games">
+              <summary>{t('moreGames', { n: together.length + hers.length - favTiles.length })}</summary>
+              {groups(favourites)}
+            </details>
+            {later}
+          </>
+        ) : (
+          <>
+            <button type="button" className="fav-choose" onClick={() => setPicking([])}>
+              <span aria-hidden="true">⭐</span> {t('favChoose')}
+            </button>
+            {groups([])}
+            {later}
+          </>
+        )}
+        {!pack ? (
+          <p className="note">{t('noPackReady')}</p>
+        ) : (
+          !canStart && <p className="note">{t('needMoreItems')}</p>
+        )}
+
+      </div>
+      <div className="home-col home-col-c">
+        {nudges}
+        {parentsPart}
+      </div>
+      {overlays}
     </div>
   );
+}
+
+/** Which building on Home a game is in. Every game is in exactly one. */
+const SONGS = ['rhymes', 'sing', 'music', 'garden', 'story', 'mystory', 'book', 'daybook'];
+const BED = ['bedtime', 'sleep', 'routine', 'potty'];
+function placeOf(id: string, learn: readonly { id: string }[], together: readonly { id: string }[]): PlaceId {
+  if (SONGS.includes(id)) return 'songs';
+  if (BED.includes(id)) return 'bed';
+  return learn.some((g) => g.id === id) ? 'learn' : together.some((g) => g.id === id) ? 'together' : 'her';
 }
 
 /** A little picture for each game tile (a drawing from the game's own pictures). */

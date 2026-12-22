@@ -1,10 +1,11 @@
+import { pic } from '../../design/pics';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../../i18n/I18n';
 import type { Season } from '../../settings/season';
 import { Mascot } from '../kid/Mascot';
 import { Burst } from '../kid/OptionGrid';
 
-const pic = (f: string) => `${import.meta.env.BASE_URL}assets/packs/eid/${f}.svg`;
+const eidPic = (f: string) => pic(`packs/eid/${f}.svg`);
 
 /** On Home in season: "Ramadan Kareem" / "Eid Mubarak" and the Ramadan and Eid words to play. */
 export function SeasonCard({ season, onPlay }: { season: Season; onPlay?: (kind: 'game' | 'explore') => void }) {
@@ -15,7 +16,7 @@ export function SeasonCard({ season, onPlay }: { season: Season; onPlay?: (kind:
       <h2>{season === 'ramadan' ? `🌙 ${t('seasonRamadan')}` : `🎉 ${t('seasonEid')}`}</h2>
       <div className="season-pics" aria-hidden="true">
         {pictures.map((p) => (
-          <img key={p} src={pic(p)} alt="" loading="lazy" />
+          <img key={p} src={eidPic(p)} alt="" loading="lazy" />
         ))}
       </div>
       <p>{season === 'ramadan' ? t('seasonCardRamadan') : t('seasonCardEid')}</p>
@@ -57,7 +58,7 @@ export function EidCelebration({ avatar, onClose }: { avatar?: React.ReactNode; 
         </div>
         <div className="eid-sweets" aria-hidden="true">
           {['kaak', 'balloons', 'eidiyye', 'gift', 'maamoul'].map((p, i) => (
-            <img key={p} src={pic(p)} alt="" style={{ animationDelay: `${i * 0.15}s` }} />
+            <img key={p} src={eidPic(p)} alt="" style={{ animationDelay: `${i * 0.15}s` }} />
           ))}
         </div>
         <button type="button" className="btn primary big">

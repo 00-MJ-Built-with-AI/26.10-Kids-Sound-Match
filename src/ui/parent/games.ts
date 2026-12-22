@@ -1,3 +1,4 @@
+import { pic } from '../../design/pics';
 import type { StringKey } from '../../i18n/strings';
 
 /**
@@ -85,7 +86,7 @@ export const GAMES: Record<string, GameInfo> = {
 
 /** A pack's picture ('animals/cow.svg'), or one drawn for its tile ('tiles/paint.svg'). */
 export const gamePicture = (id: string): string | undefined => {
-  const pic = GAMES[id]?.picture;
-  if (!pic) return undefined;
-  return `${import.meta.env.BASE_URL}assets/${pic.startsWith('tiles/') ? '' : 'packs/'}${pic}`;
+  const picture = GAMES[id]?.picture;
+  if (!picture) return undefined;
+  return pic(picture.startsWith('tiles/') ? picture : `packs/${picture}`);
 };

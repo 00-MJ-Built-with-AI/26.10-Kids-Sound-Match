@@ -1,4 +1,4 @@
-// A small path tracer for the Clay Studio and Lantern Garden looks: real soft light, contact shadows
+// A small path tracer for the Clay Studio look: real soft light, contact shadows
 // and light bouncing between objects, run once on the PC. The phone only ever gets the finished picture.
 // A scene gives GLSL `vec2 map(vec3 p)` (distance, material id) and `void material(...)`.
 const HEAD = `#version 300 es

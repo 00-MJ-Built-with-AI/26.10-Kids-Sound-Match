@@ -53,7 +53,7 @@ export async function launch() {
     listeners.push((m) => {
       if (m.sessionId !== sessionId) return;
       if (m.method === 'Runtime.exceptionThrown') console.error('page error:', m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
-      if (m.method === 'Runtime.consoleAPICalled') console.log('page:', ...m.params.args.map((a) => a.value ?? a.description));
+      if (m.method === 'Runtime.consoleAPICalled' && !process.env.QUIET) console.log('page:', ...m.params.args.map((a) => a.value ?? a.description));
     });
     const size = (w, h, d = dpr) => s('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: d, mobile });
     await size(width, height);

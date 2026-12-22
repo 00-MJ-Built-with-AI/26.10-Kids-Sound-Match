@@ -1,8 +1,14 @@
 import { CLAY, ID, LIGHT, bunny, material, studio } from './clay.js';
 import { camel, elephant, rooster } from './clay-animals.js';
 import { shapes, toys } from './clay-toys.js';
-import { icon } from './lantern.js';
 import { facing, sheetTexture } from './tracer.js';
+
+const canvas = (w, h) => new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true });
+/** White signs for buttons: a speaker and a key. */
+function icon(kind, size = 256) { const g = canvas(size, size); g.scale(size / 100, size / 100); g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round';
+  if (kind === 'speaker') { g.lineWidth = 6; g.beginPath(); g.moveTo(18, 40); g.lineTo(32, 40); g.lineTo(52, 23); g.lineTo(52, 77); g.lineTo(32, 60); g.lineTo(18, 60); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 8; for (const r of [15, 29]) { g.beginPath(); g.arc(55, 50, r, -0.85, 0.85); g.stroke(); } }
+  if (kind === 'key') { g.beginPath(); g.arc(50, 36, 17, 0, 7); g.fill(); g.beginPath(); g.moveTo(43, 44); g.lineTo(57, 44); g.lineTo(65, 82); g.lineTo(35, 82); g.fill(); }
+  return sheetTexture(g.canvas, size); }
 
 const F = 'Fredoka', A = 'Bhaijaan';
 /** Words on one square of clay. lines: [text, x, y, size, widest, stretch], in hundredths of the square. */

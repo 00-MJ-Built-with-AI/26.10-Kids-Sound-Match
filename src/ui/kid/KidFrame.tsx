@@ -1,3 +1,4 @@
+import { useDesign } from '../../design/kit';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { audioEngine } from '../../audio/audioEngine';
 import { useI18n } from '../../i18n/I18n';
@@ -46,6 +47,7 @@ export function KidFrame({
   children: ReactNode;
 }) {
   const { t } = useI18n();
+  const design = useDesign();
   const [gateOpen, setGateOpen] = useState(false);
   // How long to hold the corner, and whether leaving asks for the PIN or the 4 pictures (Settings).
   const [prefs] = useState(loadLockPrefs);
@@ -121,6 +123,7 @@ export function KidFrame({
 
   return (
     <div className={`kid stage-${stage}${resting ? ' resting' : ''}${bunnyBelow ? ' bunny-below' : ''}`} onClick={onAnyClick}>
+      {design && <design.Scenery stage={stage} />}
       <div className="kid-top">
         {resting ? <span /> : (left ?? <span />)}
         <GateButton
@@ -144,7 +147,7 @@ export function KidFrame({
       <MascotCheer />
       {resting && (
         <div className="rest-screen" role="img" aria-label={t('restTitle')} onPointerDown={sayRest}>
-          <RestArt />
+          {design ? <design.Rest /> : <RestArt />}
         </div>
       )}
       {gateOpen &&

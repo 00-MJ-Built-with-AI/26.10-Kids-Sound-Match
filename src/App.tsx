@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from './audio/audioEngine';
 import { FEEDBACK_SPEECH, findLine, voicedClip } from './audio/clips';
 import { forgetHeard, heardWords } from './audio/heard';
@@ -17,6 +17,7 @@ import { MIN_ITEMS_PER_PACK } from './content/validate';
 import { cloud } from './custom/cloud';
 import { applyOverrides, overrideMap } from './custom/overrides';
 import { applyLook } from './content/looks';
+import { DesignProvider, previewDesign, useDesignKit } from './design/kit';
 import { warmLook } from './ui/theme/looks';
 import { customStore } from './custom/store';
 import { customToLoaded } from './custom/toLoaded';
@@ -224,11 +225,19 @@ export function App() {
     };
   }, [settings.eveningCalm]);
 
-  // The look chosen for this child: the whole app reads it from <html data-look>.
-  useLayoutEffect(() => {
-    document.documentElement.dataset.look = settings.look;
-    warmLook(settings.look);
-  }, [settings.look]);
+  // The look chosen for this child: the whole app reads it from <html data-look> (and data-design for a complete design).
+  const [preview] = useState(previewDesign);
+  const { kit, look } = useDesignKit(preview ?? settings.look);
+  // Set while rendering, so the pictures inside are looked up in the right design from the first frame.
+  if (look) {
+    const root = document.documentElement;
+    root.dataset.look = look;
+    if (kit) root.dataset.design = kit.id;
+    else delete root.dataset.design;
+  }
+  useEffect(() => {
+    if (look) warmLook(look);
+  }, [look]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -286,17 +295,20 @@ export function App() {
 
   return (
     <I18nProvider lang={lang}>
-      <Shell settings={settings} update={update} profiles={controls} />
+      <DesignProvider value={kit}>{look && <Shell settings={settings} look={look} update={update} profiles={controls} />}</DesignProvider>
     </I18nProvider>
   );
 }
 
 function Shell({
   settings,
+  look,
   update,
   profiles,
 }: {
   settings: Settings;
+  /** The look on screen: the child's choice, once it has loaded. */
+  look: Look;
   update: (patch: Partial<Settings>) => void;
   profiles: ProfileControls;
 }) {
@@ -336,8 +348,8 @@ function Shell({
   // The parent's corrections from Check the Arabic, applied to word and rhyme names.
   const [arFixes, setArFixes] = useState(loadFixes);
   const { customViews, allPacks, oddPack } = useMemo(
-    () => composePacks(fixPacks(builtin?.packs ?? [], arFixes), custom, settings.look),
-    [builtin, custom, settings.look, arFixes],
+    () => composePacks(fixPacks(builtin?.packs ?? [], arFixes), custom, look),
+    [builtin, custom, look, arFixes],
   );
   // Home's cards that come and go (her week, a family message): re-read when one is closed.
   const [homeTick, setHomeTick] = useState(0);
@@ -523,7 +535,7 @@ function Shell({
       // Spec 3.4: fail loudly in development; in release, skip broken items and carry on.
       if (import.meta.env.DEV && loaded.issues.some((i) => i.level === 'error')) setScreen('problems');
       else {
-        const composed = composePacks(loaded.packs, own, settings.look);
+        const composed = composePacks(loaded.packs, own, look);
         // A reload during Odd one out finds its game too.
         afterLoad([...composed.allPacks.filter((p) => p.items.length >= MIN_ITEMS_PER_PACK), ...(composed.oddPack ? [composed.oddPack] : [])]);
       }

@@ -1,0 +1,360 @@
+/* Paper Town: cut coloured paper on a table, lit by one lamp from the upper left. Loaded only for a child who uses it. */
+@font-face { font-family: 'Paper Icons'; src: url('/assets/looks/paper/icons.woff') format('woff'); font-display: block; unicode-range: U+2139,U+2190,U+2191,U+2192,U+2193,U+21B6,U+23F1,U+23F9,U+25A0,U+25B6,U+25CF,U+2600,U+2601,U+2605,U+266A,U+266B,U+2699,U+2702,U+270D,U+270E,U+2713,U+2715,U+2726,U+2728,U+2B50,U+1F30A,U+1F319,U+1F31F,U+1F327,U+1F331,U+1F333,U+1F337,U+1F381,U+1F382,U+1F388,U+1F389,U+1F393,U+1F399,U+1F39E,U+1F3A7,U+1F3A8,U+1F3B5,U+1F3B9,U+1F3C3,U+1F442,U+1F446,U+1F466,U+1F467,U+1F46A,U+1F48C,U+1F49B,U+1F4A1,U+1F4AC,U+1F4C1,U+1F4C5,U+1F4CA,U+1F4CB,U+1F4D6,U+1F4DA,U+1F4E4,U+1F4F7,U+1F504,U+1F50A,U+1F512,U+1F513,U+1F5A8,U+1F5BC,U+1F5D1,U+1F5E3,U+1F600,U+1F642,U+1F6E4,U+1F91D,U+1F941,U+1F98B,U+1F9D1,U+1F9D2,U+1F9F8,U+1FA7A, U+FE0F; }
+@font-face { font-family: 'Lalezar'; src: url('/assets/looks/fonts/lalezar-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-02FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Lalezar'; src: url('/assets/looks/fonts/lalezar-arabic.woff2') format('woff2'); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Readex Pro'; src: url('/assets/looks/fonts/readex-pro-latin.woff2') format('woff2'); font-weight: 200 700; font-display: swap; unicode-range: U+0000-02FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Readex Pro'; src: url('/assets/looks/fonts/readex-pro-arabic.woff2') format('woff2'); font-weight: 200 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
+:root[data-design='paper'] {
+  /* Roles */
+  --page: #fcefd2; --surface: #fffdf8; --surface-2: #fdf6e4; --ink: #1d2a44; --muted: #55607a; --line: #e8d7b0; --on-strong: #fffdf8; --night: #182a63; --shade: #101230;
+  --main: #2b4fbf; --main-soft: #dfe7fb; --main-deep: #1f3b94;
+  --accent: #d93a22; --accent-soft: #fde0d6; --accent-deep: #a92a16;
+  --danger: #a3162b; --danger-soft: #fadfe2; --danger-deep: #7c0f20;
+  --leaf: #23774a; --leaf-soft: #dcf0d8; --leaf-deep: #1b5c39;
+  --pink: #f490a8; --pink-soft: #fde3e9; --pink-deep: #b8446a;
+  --sky: #8ccbe8; --sky-soft: #ddf0f9; --sky-deep: #1f6f93;
+  --sun: #f6a81c; --sun-soft: #ffeec4; --sun-deep: #8a5700;
+  --violet: #7a4fb8; --violet-soft: #ece3f8; --violet-deep: #573391;
+  --round-s: 5px; --round-m: 7px; --round-l: 8px; --round-full: 999px;
+  --depth-1: 0 1px 1px rgba(16, 18, 48, 0.16), 1px 3px 5px rgba(16, 18, 48, 0.14);
+  --depth-2: 0 1px 1px rgba(16, 18, 48, 0.18), 2px 5px 9px rgba(16, 18, 48, 0.17);
+  --depth-3: 0 2px 2px rgba(16, 18, 48, 0.2), 4px 12px 22px rgba(16, 18, 48, 0.28);
+  --text-1: 0.78rem; --text-2: 0.9rem; --text-3: 1rem; --text-4: 1.14rem; --text-5: 1.42rem; --text-6: 1.9rem; --text-7: 2.8rem;
+  /* Lettering. The icons are characters of a font of their own, so every one is cut from paper too. */
+  --title: 'Paper Icons', 'Lalezar', 'Readex Pro', Tahoma, sans-serif;
+  --font: 'Paper Icons', 'Readex Pro', system-ui, 'Segoe UI', Roboto, 'Noto Sans Arabic', Tahoma, sans-serif;
+  --emoji: 'Paper Icons', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --grain: url('/assets/looks/paper/ui/grain.webp');
+  /* A hundredth of the screen's shorter side: the measure for everything in the scenery. */
+  --m: min(1vw, 0.62vh);
+  --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+  --settle: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+:root[data-design='paper'] body { background: var(--page) var(--grain); }
+:root[data-design='paper'] :is(body, .hill > b, .town-sky, .scenery) { background-size: 200px; }
+:root[data-design='paper'] :is(h1, h2, .btn, .start-btn, .sheet-top h1, .games-title, .card-name, .qp-play) { font-family: var(--title); font-weight: 400; letter-spacing: 0; }
+:root[data-design='paper'] :is(h1, h2) { line-height: 1.2; }
+:root[data-design='paper'] .card h2 { font-size: 1.3rem; }
+
+/* ---------- One piece of card. Its edge, its light and its shadow are a picture (nine-slice), its middle the colour. ---------- */
+:root[data-design='paper'] :is(.card, .dialog, .btn, .town-card, .pack-card, .week-share, .talking-mention, .season-card, .plan-tile, .profile, .link-row, .milestone-game, .callout) {
+  --card: var(--surface); --edge: url('/assets/looks/paper/ui/card-white.webp');
+  border: 0; border-radius: 5px; box-shadow: none;
+  background: var(--card) var(--grain);
+  border-image: var(--edge) 68 / 28px / 16px stretch;
+}
+:root[data-design='paper'] .btn { min-height: 48px; padding-inline: 20px; font-size: 1.2rem; }
+:root[data-design='paper'] .btn.small { min-height: 40px; font-size: 1.02rem; }
+:root[data-design='paper'] .btn.primary { --card: #2b4fbf; --edge: url('/assets/looks/paper/ui/card-ultra.webp'); color: #fffdf8; }
+:root[data-design='paper'] .btn.ghost { --card: #c4e5f3; --edge: url('/assets/looks/paper/ui/card-pale.webp'); color: var(--ink); }
+:root[data-design='paper'] :is(.btn.danger, .btn.danger-outline) { --card: #e8452c; --edge: url('/assets/looks/paper/ui/card-tomato.webp'); color: #fffdf8; background-color: #c93a2a; }
+:root[data-design='paper'] .btn:active { translate: 1px 2px; }
+:root[data-design='paper'] .btn:disabled { opacity: 0.5; }
+:root[data-design='paper'] .card { margin: 18px 2px; }
+:root[data-design='paper'] .dialog { padding: 22px 20px; }
+:root[data-design='paper'] .topbar { background: var(--page) var(--grain); }
+:root[data-design='paper'] .topbar h1 { font-size: 1.8rem; }
+:root[data-design='paper'] .icon-btn { background: var(--surface); border-radius: 50%; box-shadow: var(--depth-1); }
+:root[data-design='paper'] .link-row { margin: 10px 2px; padding: 8px 14px; }
+:root[data-design='paper'] .links { padding: 0; background: none; box-shadow: none; }
+:root[data-design='paper'] .link-icon { background: none; font-size: 1.7rem; }
+:root[data-design='paper'] .pill, :root[data-design='paper'] .chip { border: 0; background: var(--surface); box-shadow: var(--depth-1); }
+:root[data-design='paper'] .chip.on { background: var(--main); color: var(--on-strong); }
+:root[data-design='paper'] .segmented { padding: 4px; border-radius: 6px; background: var(--main-soft); box-shadow: inset 0 1px 3px rgba(16, 18, 48, 0.2); }
+:root[data-design='paper'] .segmented button { border-radius: 4px; }
+:root[data-design='paper'] .segmented button.on { background: var(--surface); color: var(--ink); box-shadow: var(--depth-1); }
+:root[data-design='paper'] .toggle { border-radius: 8px; box-shadow: inset 0 1px 3px rgba(16, 18, 48, 0.3); }
+:root[data-design='paper'] .toggle .knob { border-radius: 5px; }
+:root[data-design='paper'] .toggle.on { background: var(--leaf); }
+:root[data-design='paper'] .build-stamp { margin: 14px 2px 0; border: 0; border-radius: 4px; background: rgba(255, 253, 248, 0.9); box-shadow: var(--depth-1); }
+:root[data-design='paper'] :focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+
+/* ---------- Sheets of paper with a cut edge ---------- */
+.hill { isolation: isolate; position: absolute; inset-inline: 0; bottom: 0; pointer-events: none; }
+.hill > b, .hill > i { position: absolute; left: 0; right: 0; }
+.hill > b { inset: -26px 0 0; background: var(--sheet) var(--grain); mask: var(--mask) 0 0 / max(1440px, 100%) 64px, linear-gradient(#000, #000) 0 62px / 100% calc(100% - 62px) no-repeat; -webkit-mask: var(--mask) 0 0 / max(1440px, 100%) 64px, linear-gradient(#000, #000) 0 62px / 100% calc(100% - 62px) no-repeat; }
+.hill > i { z-index: 1; top: -26px; height: 64px; background: var(--shadow-strip) 0 0 / max(1440px, 100%) 64px; }
+.edge-hill1 { --mask: url('/assets/looks/paper/ui/hill1-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/hill1-shade.webp'); }
+.edge-hill2 { --mask: url('/assets/looks/paper/ui/hill2-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/hill2-shade.webp'); }
+.edge-hill3 { --mask: url('/assets/looks/paper/ui/hill3-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/hill3-shade.webp'); }
+.edge-wave { --mask: url('/assets/looks/paper/ui/wave-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/wave-shade.webp'); }
+.edge-flat { --mask: url('/assets/looks/paper/ui/flat-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/flat-shade.webp'); }
+.edge-scallop { --mask: url('/assets/looks/paper/ui/scallop-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/scallop-shade.webp'); }
+.edge-city { --mask: url('/assets/looks/paper/ui/city-mask.webp'); --shadow-strip: url('/assets/looks/paper/ui/city-shade.webp'); }
+
+/* ---------- Hanging things and props ---------- */
+.hung { position: absolute; width: auto; max-width: none; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+.prop { position: absolute; width: auto; max-width: none; }
+.bunting, .valance { position: absolute; top: 0; left: 50%; translate: -50% 0; width: max(100%, 640px); max-width: none; }
+
+/* ---------- Bunny: every joint is a split pin ---------- */
+.puppet { position: relative; display: block; aspect-ratio: 160 / 262; }
+.puppet img { position: absolute; max-width: none; }
+.puppet .torso { left: 16.25%; top: 53%; width: 68.75%; }
+.puppet .head { left: 6.25%; top: 0; width: 87.5%; transform-origin: 50% 90%; }
+.puppet .arm { top: 57.5%; width: 27.5%; transform-origin: 47.7% 23%; }
+.puppet .arm-a { left: 20%; rotate: 24deg; }
+.puppet .arm-b { left: 53.5%; rotate: -24deg; }
+.puppet-wave .arm-b { rotate: -148deg; animation: wave-arm 1.5s ease-in-out infinite alternate; }
+.puppet-wave .head, .puppet-idle .head { animation: nod 4s ease-in-out infinite alternate; }
+.puppet-cheer .arm-a { rotate: 158deg; animation: cheer-a 0.42s ease-in-out infinite alternate; }
+.puppet-cheer .arm-b { rotate: -158deg; animation: cheer-b 0.42s ease-in-out infinite alternate; }
+.puppet-think .arm-b { rotate: 142deg; }
+.puppet-listen .arm-b { rotate: -166deg; }
+.puppet-point .arm-b { rotate: -96deg; }
+.puppet-sleep .head { rotate: 7deg; animation: doze 3.4s ease-in-out infinite alternate; }
+.puppet-sleep .arm-a { rotate: 10deg; }
+.puppet-sleep .arm-b { rotate: -10deg; }
+@keyframes wave-arm { from { rotate: -132deg; } to { rotate: -164deg; } }
+@keyframes cheer-a { from { rotate: 142deg; } to { rotate: 166deg; } }
+@keyframes cheer-b { from { rotate: -142deg; } to { rotate: -166deg; } }
+@keyframes nod { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+@keyframes doze { from { rotate: 5deg; } to { rotate: 10deg; } }
+
+/* ---------- Home: the street ---------- */
+.paper-home { --u: min(calc(100vw / 412), calc(100dvh / 872)); --g1: #5db374; --g2: #2f8f4e; --g3: #46a363; --road: #c99a66; min-height: 100dvh; overflow-x: clip; background: var(--g2) var(--grain); }
+.paper-home.night { --g1: #2b4fbf; --g2: #22387f; --g3: #2a4699; --road: #6f6a92; }
+.town { position: relative; height: calc(870 * var(--u)); overflow: clip; --m: calc(4.12 * var(--u)); }
+.town-sky { position: absolute; inset: 0; background: #8ccbe8 var(--grain); }
+.night .town-sky { background-color: #182a63; }
+.town-sun { position: absolute; left: calc(50% + 24 * var(--u)); top: calc(34 * var(--u)); width: calc(176 * var(--u)); max-width: none; animation: sun-turn 120s linear infinite; }
+@keyframes sun-turn { to { rotate: 360deg; } }
+.h1 { top: calc(216 * var(--u)); }
+.h2 { top: calc(330 * var(--u)); }
+.h3 { top: calc(520 * var(--u)); }
+.h4 { top: calc(592 * var(--u)); }
+.h5 { top: calc(812 * var(--u)); }
+.street { position: absolute; left: 50%; width: min(100%, calc(470 * var(--u))); translate: -50% 0; display: flex; justify-content: space-around; align-items: flex-end; }
+.street-back { top: calc(88 * var(--u)); height: calc(224 * var(--u)); --b: 148; }
+.street-front { top: calc(290 * var(--u)); height: calc(212 * var(--u)); --b: 126; }
+.building { position: relative; width: calc(var(--b) * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; transition: scale 0.25s var(--spring); }
+.building > img { display: block; width: calc(100% * 212 / 172); max-width: none; margin-inline: calc(-100% * 20 / 172); pointer-events: none; }
+.building:active { scale: 0.96; }
+.building-sign { position: absolute; left: -2%; right: -2%; bottom: calc(-19 * var(--u)); min-height: calc(30 * var(--u)); display: grid; place-items: center; padding: calc(3 * var(--u)) 4px; background: #fbfbf7 var(--grain); border-radius: 2px; border-image: url('/assets/looks/paper/ui/card-white.webp') 68 / 24px / 14px; font-family: var(--title); font-size: calc(18.5 * var(--u)); line-height: 1.1; color: var(--ink); }
+.street-back .building-sign { font-size: calc(20 * var(--u)); }
+.street-tree { width: calc(62 * var(--u)); height: auto; margin-bottom: calc(4 * var(--u)); }
+.road-line { position: absolute; left: 0; right: 0; top: calc(128 * var(--u)); height: calc(7 * var(--u)); background: repeating-linear-gradient(90deg, transparent 0 calc(20 * var(--u)), #f3dfba 0 calc(46 * var(--u)), transparent 0 calc(56 * var(--u))); }
+.bus { position: absolute; left: 50%; top: calc(574 * var(--u)); width: calc(384 * var(--u)); height: calc(150 * var(--u)); translate: -50% 0; padding: 0; border: 0; background: none; cursor: pointer; transition: translate 0.25s var(--spring); }
+.bus:active { translate: calc(-50% + 8 * var(--u)) 0; }
+[dir='rtl'] .bus:active { translate: calc(-50% - 8 * var(--u)) 0; }
+.bus > img { position: absolute; max-width: none; pointer-events: none; }
+.bus-body { left: 0; bottom: calc(16 * var(--u)); width: 100%; animation: idle-motor 1.1s ease-in-out infinite alternate; }
+@keyframes idle-motor { from { translate: 0 0; } to { translate: 0 -1px; } }
+[dir='rtl'] .bus-body { scale: -1 1; }
+.wheel { bottom: calc(2 * var(--u)); width: calc(54 * var(--u)); }
+.wheel.a { inset-inline-start: calc(46 * var(--u)); }
+.wheel.b { inset-inline-end: calc(48 * var(--u)); }
+.bus .puppet { position: absolute; inset-inline-end: calc(20 * var(--u)); bottom: calc(-8 * var(--u)); width: calc(96 * var(--u)); clip-path: inset(-10% -10% 42% -10%); }
+.bus-word::first-letter { text-transform: uppercase; }
+.bus-word { text-transform: lowercase; display: block; position: absolute; inset-inline-start: calc(24 * var(--u)); width: calc(240 * var(--u)); bottom: calc(46 * var(--u)); text-align: center; font-family: var(--title); font-size: calc(58 * var(--u)); line-height: 1; color: #fbfbf7; text-shadow: 0 1px 0 #cfcabb, 0 2px 0 #b9b3a2, 2px 5px 6px rgba(60, 10, 0, 0.5); }
+.bus:disabled { opacity: 0.6; }
+.town-cards { position: absolute; left: 50%; top: calc(740 * var(--u)); width: calc(384 * var(--u)); translate: -50% 0; display: flex; gap: calc(16 * var(--u)); }
+.town-card { flex: 1; min-width: 0; height: calc(102 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(5 * var(--u)); padding: calc(6 * var(--u)); font-family: var(--title); font-size: calc(18.5 * var(--u)); line-height: 1.1; color: var(--ink); cursor: pointer; }
+.town-card strong { font-weight: 400; }
+.town-card.words { flex: 1.35; }
+:root[data-design='paper'] .town-card.pick { --card: #f6a81c; --edge: url('/assets/looks/paper/ui/card-marigold.webp'); }
+.town-card.pick img { height: calc(42 * var(--u)); width: auto; }
+.town-pics { display: flex; gap: calc(8 * var(--u)); height: calc(56 * var(--u)); }
+.town-pics img { width: calc(58 * var(--u)); height: 100%; object-fit: contain; }
+.edge-flower { position: absolute; top: calc(752 * var(--u)); width: calc(48 * var(--u)); }
+.edge-flower.a { left: calc(50% - 226 * var(--u)); }
+.edge-flower.b { left: calc(50% + 182 * var(--u)); }
+.town-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.town-child, .town-door { position: absolute; top: calc(10 * var(--u) + env(safe-area-inset-top)); padding: 0; border: 0; background: none; }
+.town-child { left: 50%; margin-left: calc(-194 * var(--u)); display: grid; place-items: center; width: calc(66 * var(--u)); height: calc(66 * var(--u)); background: url('/assets/looks/paper/ui/disc-white.webp') center / 118%; }
+.town-child .avatar { width: 78% !important; height: 78% !important; box-shadow: none; }
+.town-door { left: 50%; margin-left: calc(136 * var(--u)); width: calc(58 * var(--u)); cursor: pointer; }
+.town-door img { display: block; width: 100%; }
+[dir='rtl'] .town-child { margin-left: calc(128 * var(--u)); }
+[dir='rtl'] .town-door { margin-left: calc(-196 * var(--u)); }
+.town-more { position: relative; max-width: 560px; margin: 0 auto; padding: 6px 18px calc(26px + env(safe-area-inset-bottom)); }
+.town-more .season-line { margin: 4px 0 10px; text-align: center; font-family: var(--title); font-size: 1.3rem; color: #fffdf8; }
+.for-you-list:not(.open) > * + * { display: none; }
+.for-you-list > .card { margin: 6px 0 14px; }
+.for-you-more { display: block; margin: 2px auto 14px; min-height: 44px; padding: 6px 18px; border: 0; background: none; color: #fffdf8; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Sideways, and on a computer: the whole street in one row. */
+@media (min-aspect-ratio: 1/1) {
+  .paper-home { --u: min(calc(100vw / 900), calc(100dvh / 520)); }
+  .town { height: calc(520 * var(--u)); }
+  .h1 { top: calc(170 * var(--u)); }
+  .h2, .edge-flower { display: none; }
+  .street { width: auto; justify-content: center; gap: calc(26 * var(--u)); }
+  .street-back { top: calc(66 * var(--u)); height: calc(200 * var(--u)); --b: 132; translate: 0; left: calc(50% + 116 * var(--u)); gap: calc(12 * var(--u)); }
+  .street-front { top: calc(78 * var(--u)); height: calc(200 * var(--u)); --b: 132; translate: 0; left: auto; right: calc(50% - 96 * var(--u)); gap: calc(24 * var(--u)); }
+  .street-tree { display: none; }
+  .street-back .building-sign { font-size: calc(18.5 * var(--u)); }
+  .h3 { top: calc(292 * var(--u)); }
+  .h4 { top: calc(338 * var(--u)); }
+  .h5 { top: calc(486 * var(--u)); }
+  .bus { left: calc(50% - 214 * var(--u)); top: calc(326 * var(--u)); }
+  .town-cards { left: calc(50% + 214 * var(--u)); top: calc(374 * var(--u)); width: calc(372 * var(--u)); }
+  .town-child { margin-left: calc(-430 * var(--u)); }
+  .town-door { margin-left: calc(376 * var(--u)); }
+  [dir='rtl'] .town-child { margin-left: calc(368 * var(--u)); }
+  [dir='rtl'] .town-door { margin-left: calc(-434 * var(--u)); }
+  .town-more { max-width: 900px; }
+}
+
+/* ---------- Inside a building, and behind the parents' door ---------- */
+.sheet-page { position: fixed; inset: 0; z-index: 30; overflow-y: auto; overscroll-behavior: contain; background: var(--room, var(--page)) var(--grain); outline: 0; animation: open-door 0.32s var(--settle); }
+@keyframes open-door { from { transform: translateY(24px); opacity: 0; } }
+.sheet-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; background: var(--roof, var(--page)) var(--grain); color: var(--roof-ink, var(--ink)); box-shadow: 0 3px 8px rgba(16, 18, 48, 0.28); }
+.sheet-top h1 { margin: 0; font-size: 1.9rem; }
+.sheet-top .icon-btn { margin: 0; color: var(--ink); }
+.sheet-body { max-width: 1080px; margin: 0 auto; padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }
+.sheet-page.parents .sheet-body { max-width: 600px; }
+.place-learn { --room: #ffd98a; --roof: #2f8f4e; --roof-ink: #fffdf8; }
+.place-her { --room: #fbe3dc; --roof: #c93a2a; --roof-ink: #fffdf8; }
+.place-together { --room: #c4e5f3; --roof: #2b4fbf; --roof-ink: #fffdf8; }
+.place-songs { --room: #fac3cf; --roof: #c93a2a; --roof-ink: #fffdf8; }
+.place-bed { --room: #b9c6ee; --roof: #22387f; --roof-ink: #fffdf8; }
+:root[data-design='paper'] .place .games-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 20px 12px; margin: 0; }
+:root[data-design='paper'] .place .tile-wrap { position: relative; }
+/* A game: its picture stands on a shelf, its name on the shelf's edge. */
+:root[data-design='paper'] .place .game-tile { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; translate: none; rotate: none; }
+:root[data-design='paper'] .place .tile-pic { position: relative; display: block; flex: none; width: 88px; height: 88px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+:root[data-design='paper'] .place .tile-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; border-radius: 0; }
+:root[data-design='paper'] .place .game-tile strong { flex: 1; display: grid; place-items: center; width: 100%; min-height: 44px; padding: 4px 6px; background: #fffdf8 var(--grain); border-radius: 2px; border-image: url('/assets/looks/paper/ui/card-white.webp') 68 / 24px / 14px; font-family: var(--title); font-weight: 400; font-size: 1.06rem; line-height: 1.12; }
+:root[data-design='paper'] .place .game-tile small { display: none; }
+:root[data-design='paper'] .place .tile-info { top: 0; inset-inline-end: 2px; border: 0; background: #fffdf8; color: var(--ink); font: 700 0.9rem/1 var(--font); box-shadow: var(--depth-1); }
+:root[data-design='paper'] .place .tile-age { position: absolute; top: 4px; inset-inline: 0 auto; background: var(--sun); color: var(--ink); border-radius: 3px; }
+:root[data-design='paper'] .place .games-title { margin: 4px 0 14px; display: flex; align-items: center; gap: 12px; font-size: 1.4rem; }
+:root[data-design='paper'] .place .games-group + .games-row, :root[data-design='paper'] .place .later-games { margin-top: 26px; }
+:root[data-design='paper'] .fav-edit { min-height: 40px; border: 0; background: var(--surface); color: var(--ink); box-shadow: var(--depth-1); }
+/* Over everything else on Home. */
+:root[data-design='paper'] .overlay { z-index: 50; background: rgba(16, 18, 48, 0.55); }
+
+/* Today's games */
+:root[data-design='paper'] .plan-tile { --card: #fdf6e4; --edge: url('/assets/looks/paper/ui/card-cream.webp'); background-color: #fcefd2; }
+:root[data-design='paper'] .plan-row { gap: 14px; }
+:root[data-design='paper'] .plan-tile .tile-pic, :root[data-design='paper'] .tip-head .tile-pic, :root[data-design='paper'] .fav-option .tile-pic { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+:root[data-design='paper'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+
+/* ---------- The games: the world behind them ---------- */
+:root[data-design='paper'] .kid { background: #c4e5f3; }
+:root[data-design='paper'] .kid::before, :root[data-design='paper'] .kid::after { display: none; }
+.scenery { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background-blend-mode: normal; }
+.scenery::before { content: ''; position: absolute; inset: 0; background: var(--grain); }
+.lamp-light { position: absolute; inset: 0; background: radial-gradient(120% 90% at 22% 6%, rgba(255, 246, 214, 0.22), transparent 55%, rgba(16, 18, 48, 0.16)); }
+.scenery .hung { opacity: 1; }
+.scenery-back { position: absolute; inset: 0 0 35%; }
+.scenery .g1 { top: 62%; }
+.scenery .g2 { top: 76%; }
+.scenery .g3 { top: 91%; }
+.scenery .skyline { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: max(100%, 900px); max-width: none; }
+.scenery .curtain { position: absolute; top: 0; height: 128%; width: auto; max-width: none; }
+.scenery .curtain.a { left: calc(-12 * var(--m)); }
+.scenery .curtain.b { right: calc(-12 * var(--m)); scale: -1 1; }
+.bob { animation: bob 5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes bob { from { rotate: -3deg; } to { rotate: 3deg; } }
+:root[data-design='paper'] .kid > :not(.scenery, .paper-stage) { position: relative; z-index: 1; }
+:root[data-design='paper'] .kid > :is(.scene, .overlay, .rest-screen, .her-menu, .paper-party, .paper-night, .sticker-reveal, .album, .end-screen, .mascot-cheer, .quick-picker, .find-real, .lock-screen, .gate-screen) { position: absolute; }
+:root[data-design='paper'] .kid > .kid-top { z-index: 4; }
+:root[data-design='paper'] .replay { width: 62px; height: 62px; background: url('/assets/looks/paper/ui/disc-white.webp') center / 116%; box-shadow: none; color: #d93a22; border: 0; }
+:root[data-design='paper'] .gate { background: rgba(255, 253, 248, 0.35); }
+
+/* The question: things stand on sheets of paper. */
+:root[data-design='paper'] .kid > .paper-stage { z-index: 1; position: absolute; inset: calc(60px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom); display: block; padding: 0; }
+.paper-row { position: absolute; inset: 0; pointer-events: none; }
+.paper-row .hill { bottom: calc(-1 * env(safe-area-inset-bottom)); }
+.paper-things { position: absolute; inset-inline: 0; display: flex; justify-content: space-evenly; align-items: flex-end; }
+.paper-row button, .paper-row .sign, .paper-row .name-tag { pointer-events: auto; }
+.paper-pair { flex: 1; display: flex; flex-direction: row; direction: ltr; justify-content: space-evenly; align-items: flex-end; }
+.paper-pair.flip { flex-direction: row-reverse; }
+:root[data-design='paper'] .option.stand { background: none; border-radius: 0; box-shadow: none; transform-origin: 50% 100%; animation: stand-up 0.45s var(--settle) backwards; filter: none; }
+.paper-row:nth-child(2) .option.stand { animation-delay: 0.07s; }
+.paper-row:nth-child(3) .option.stand { animation-delay: 0.14s; }
+:root[data-design='paper'] .option.stand img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+@keyframes stand-up { from { transform: perspective(700px) rotateX(-86deg); } }
+/* Wrong: it folds back like a pop-up page and stays quietly out of the way. */
+:root[data-design='paper'] .option.stand.faded { opacity: 0.55; filter: none; animation: fold 0.5s var(--settle) forwards; }
+@keyframes fold { 35% { transform: perspective(700px) rotateX(38deg); } to { transform: perspective(700px) rotateX(0) scale(0.9); } }
+:root[data-design='paper'] .option.stand.resting { opacity: 0.75; }
+:root[data-design='paper'] .option.stand.celebrate { z-index: 5; box-shadow: none; animation: pop-up 1.1s var(--settle) forwards; }
+@keyframes pop-up { 0% { transform: scale(1); } 14% { transform: scale(1.1, 0.84); } 34% { transform: scale(0.98, 1.16) translateY(-6%); } 52% { transform: scale(1.1, 1.06); } 70% { transform: scale(1.06, 1.12) rotate(-2.5deg); } 86% { transform: scale(1.09) rotate(2deg); } 100% { transform: scale(1.08); } }
+:root[data-design='paper'] .option.stand.celebrate img { animation: none; }
+.sign { position: relative; flex: none; aspect-ratio: 170 / 172; animation: stand-up 0.45s 0.1s var(--settle) backwards; transform-origin: 50% 100%; }
+.sign > img { width: 100%; height: 100%; }
+.flip .sign > img { scale: 1; }
+.paper-pair:not(.flip) .sign > img { scale: -1 1; }
+.sign-words { position: absolute; left: 9%; right: 17%; top: 9%; height: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--title); }
+.paper-pair:not(.flip) .sign-words { left: 17%; right: 9%; }
+.sign-words .ar { font-size: clamp(1.4rem, 8vmin, 2.5rem); line-height: 1; color: #cf3520; }
+.sign-words .en { font-size: clamp(0.95rem, 4.6vmin, 1.5rem); line-height: 1.05; color: var(--ink); }
+.paper-tagged { position: relative; height: 100%; }
+.name-tag { position: absolute; z-index: 3; top: calc(100% - 2px); left: 0; right: 0; display: grid; place-items: center; }
+.name-words { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 0.4em; max-width: 100%; padding: 2px 10px; background: #fffdf8 var(--grain); border-image: url('/assets/looks/paper/ui/card-white.webp') 68 / 22px / 13px; font-family: var(--title); line-height: 1.05; text-align: center; }
+.name-words .ar { font-size: clamp(1.05rem, 4.6vmin, 1.7rem); color: #cf3520; }
+.name-words .en { font-size: clamp(0.85rem, 3.4vmin, 1.2rem); color: var(--ink); }
+.paper-pop { position: absolute; inset: 0; pointer-events: none; }
+:root[data-design='paper'] .option .paper-pop img { position: absolute; left: 50%; top: 45%; height: auto; width: auto; margin: -14px; animation: burst-out 0.9s cubic-bezier(0.15, 0.8, 0.4, 1) forwards; }
+@keyframes burst-out { from { transform: scale(0.2); } 55% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: 0; } }
+
+/* One big picture: it stands on the ground with its name on a banner below. */
+:root[data-design='paper'] :is(.point-card, .peekaboo-card, .big-card):not(.stand) { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+:root[data-design='paper'] .point-card img { width: 100%; height: 100%; object-fit: contain; }
+:root[data-design='paper'] .point-card.named img { height: 80%; margin-bottom: 20%; }
+:root[data-design='paper'] .option:not(.stand) { background: none; box-shadow: none; border-radius: 0; }
+:root[data-design='paper'] .option:not(.stand).celebrate { box-shadow: none; }
+:root[data-design='paper'] .option:not(.stand) img { width: 94%; height: 94%; }
+:root[data-design='paper'] .option.named:not(.stand) img { height: 78%; width: 100%; margin-bottom: 20%; }
+:root[data-design='paper'] .option:not(.stand) .card-name { top: auto; bottom: 0; height: 1.5em; display: flex; align-items: center; max-width: 50%; padding: 0 0.5em; background: #fffdf8 var(--grain); font-size: 11cqmin; line-height: 1; color: var(--ink); box-shadow: var(--depth-1); border-radius: 2px; }
+:root[data-design='paper'] .option:not(.stand) .card-name.en { right: 50%; left: auto; }
+:root[data-design='paper'] .option:not(.stand) .card-name.ar { left: 50%; right: auto; color: #cf3520; font-size: 12.5cqmin; height: 1.32em; }
+:root[data-design='paper'] :is(.point-skip, .point-found) { border: 0; box-shadow: none; }
+:root[data-design='paper'] .point-found { background: url('/assets/looks/paper/ui/disc-leaf.webp') center / 114%; color: #fffdf8; }
+:root[data-design='paper'] .point-skip { background: url('/assets/looks/paper/ui/disc-white.webp') center / 114%; color: var(--ink); }
+
+/* Bunny looks in to cheer */
+:root[data-design='paper'] .mascot-cheer { width: clamp(96px, 26vmin, 190px); }
+:root[data-design='paper'] .mascot { transform: none; }
+
+/* ---------- The end of a game ---------- */
+.paper-party { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #f6a81c; }
+.paper-party .rays { position: absolute; left: 50%; top: 42%; width: 220vmax; height: 220vmax; max-width: none; margin: -110vmax; animation: sun-turn 60s linear infinite; }
+.party-burst { position: absolute; left: 50%; top: 42%; width: calc(96 * var(--m)); max-width: none; translate: -50% -50%; animation: spring-in 0.7s var(--spring) backwards; }
+.party-hill { top: 72%; }
+.party-bunny { position: absolute !important; left: 50%; top: 42%; width: calc(48 * var(--m)); translate: -50% -46%; animation: hop-in 0.8s 0.12s var(--spring) backwards, hop 0.6s 0.95s ease-in-out infinite alternate; }
+.party-balloon { position: absolute; bottom: -4%; width: calc(17 * var(--m)); animation: balloon-up 2.6s 0.3s ease-out backwards; }
+.party-balloon.a { left: 6%; }
+.party-balloon.b { right: 6%; animation-delay: 0.6s; bottom: 6%; }
+.bit { position: absolute; top: -8%; animation: bit-fall 2s linear infinite; }
+@keyframes spring-in { from { transform: scale(0) rotate(-40deg); } }
+@keyframes hop-in { from { transform: translateY(60%) scaleY(0.6); opacity: 0; } }
+@keyframes hop { to { transform: translateY(-7%); } }
+@keyframes balloon-up { from { transform: translateY(90vh); } }
+@keyframes bit-fall { to { transform: translateY(118vh) rotate(var(--turn)); } }
+
+.paper-night { position: absolute; inset: 0; overflow: hidden; background: #182a63 var(--grain); }
+.paper-night .n1 { top: 56%; }
+.paper-night .n2 { top: 70%; }
+.paper-night .n3 { top: 87%; }
+.night-bunny { position: absolute !important; left: 12%; bottom: 11%; width: calc(34 * var(--m)); }
+.paper-night.rest { z-index: 1; }
+:root[data-design='paper'] .rest-screen { background: #182a63; }
+
+:root[data-design='paper'] .end-play { border: 0; border-radius: 0; background: url('/assets/looks/paper/ui/disc-tomato.webp') center / 114%; box-shadow: none; color: #fffdf8; }
+:root[data-design='paper'] .resume { background: url('/assets/looks/paper/ui/disc-tomato.webp') center / 114%; box-shadow: none; color: #fffdf8; }
+:root[data-design='paper'] :is(.end-pick, .end-look, .album-btn.end-album, .album-close) { border: 0; background: url('/assets/looks/paper/ui/disc-white.webp') center / 116%; box-shadow: none; color: var(--ink); }
+
+/* Her own menu: four pictures standing in four windows */
+:root[data-design='paper'] .her-menu { background: #8ccbe8 var(--grain); gap: 26px; padding: 78px 26px 30px; }
+:root[data-design='paper'] .her-menu-tile { overflow: visible; border-radius: 4px; box-shadow: none; background: var(--card) var(--grain) !important; border-image: var(--edge) 68 / 28px / 16px; }
+:root[data-design='paper'] .her-menu-tile:nth-child(1) { --card: #e8452c; --edge: url('/assets/looks/paper/ui/card-tomato.webp'); }
+:root[data-design='paper'] .her-menu-tile:nth-child(2) { --card: #f6a81c; --edge: url('/assets/looks/paper/ui/card-marigold.webp'); }
+:root[data-design='paper'] .her-menu-tile:nth-child(3) { --card: #2f8f4e; --edge: url('/assets/looks/paper/ui/card-leaf.webp'); }
+:root[data-design='paper'] .her-menu-tile:nth-child(4) { --card: #f490a8; --edge: url('/assets/looks/paper/ui/card-pink.webp'); }
+
+/* ---------- Evening calm: lamps low ---------- */
+:root[data-design='paper'][data-calm] .kid { background: #182a63; }
+.scenery.dark .prop, .scenery.dark .curtain, .scenery.dark .skyline { opacity: 0.45; }
+.scenery.dark .lamp-light { background: radial-gradient(120% 90% at 22% 6%, rgba(255, 220, 150, 0.14), transparent 50%, rgba(8, 10, 34, 0.35)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hung, .town-sun, .bus-body, .puppet *, .bob, .rays, .party-bunny, .bit { animation: none !important; }
+  .bit:nth-of-type(n) { top: 20%; }
+  :root[data-design='paper'] .option.stand, .sign, .sheet-page { animation: none; }
+}

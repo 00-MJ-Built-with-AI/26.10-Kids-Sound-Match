@@ -21,13 +21,15 @@ The brief is `docs/REDESIGN-PROMPT.md`. Tick things here as they land, so work c
 ## Steps
 
 - [x] 1 Tokens: shared CSS without fixed colours, all 5,160 rules identical to before
-- [ ] 2 Design loader, settings, `?design=`, coverage script, tests. Written but not joined up: `src/design/kit.ts`
-      (loader and preview) and `src/design/roles.css` are not imported by anything yet; `App.tsx` still has to call
-      `useDesignKit`, set `data-design`, and import the roles. `looks.ts` and `loader.ts` already pick up a design's
-      pictures. The coverage script, tests and `src/design/README.md` (the list of roles) are still to write.
-- [ ] Remove the Lantern tools, frames and Reem Kufi font
-- [ ] 3 Paper Town: words, UI kit, icons, Bunny, game screen, Home, menu, celebration, end, rest, welcome, other games,
-      parent screens, seasons, Evening calm, tablet and computer, check, publish
+- [x] 2 Design loader, settings, `?design=`, coverage script, tests, `src/design/README.md` (the list of roles)
+- [x] Remove the Lantern tools, frames and Reem Kufi font
+- [ ] 3 Paper Town (try it with `/?design=paper`):
+  - [x] every word, tile and avatar picture; scenery; Bunny; icon font (`node tools/looks/coverage.mjs paper`: no gaps)
+  - [x] Home in both languages, the five buildings, the question game with 2 to 10 pictures
+  - [ ] redo the weakest photo cut-outs (parrot, whale, wolf, peacock, tiger, cat)
+  - [ ] all other games, the celebration, end and rest screens, her menu
+  - [ ] parent screens, welcome steps, stickers, seasons, Evening calm
+  - [ ] tablet, sideways and computer; look chooser and the Home card; then `READY_DESIGNS`
 - [ ] 4 Clay Studio: the same list
 - [ ] 5 Cartoon World: the same list
 - [ ] 6 Final pass and the "Done means" list in the brief

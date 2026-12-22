@@ -11,7 +11,7 @@ import { ProfileRow } from './ProfileRow';
 const AREAS: { id: Milestone['area']; label: StringKey; emoji: string }[] = [
   { id: 'talk', label: 'areaTalk', emoji: '🗣️' },
   { id: 'understand', label: 'areaUnderstand', emoji: '👂' },
-  { id: 'move', label: 'areaMove', emoji: '🏃‍♀️' },
+  { id: 'move', label: 'areaMove', emoji: '🏃' },
   { id: 'play', label: 'areaPlay', emoji: '🧸' },
 ];
 

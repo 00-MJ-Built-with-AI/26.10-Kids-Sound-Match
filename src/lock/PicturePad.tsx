@@ -1,3 +1,4 @@
+import { pic } from '../design/pics';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n/I18n';
 import { Overlay } from '../ui/parent/components';
@@ -11,7 +12,7 @@ import {
 } from './lockPrefs';
 import { afterAttempt, loadGuard, lockRemainingMs, saveGuard } from './pin';
 
-const pictureUrl = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
+const pictureUrl = pic;
 
 /**
  * 9 big pictures; tap 4 in order. There is no delete key: after the 4th tap the pad checks and

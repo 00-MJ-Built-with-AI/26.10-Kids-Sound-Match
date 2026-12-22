@@ -118,7 +118,7 @@ export function SnapScreen({
 
       {family.length > 0 && (
         <section className="card family-card">
-          <h2>👨‍👩‍👧 {t('familyTitle')}</h2>
+          <h2>👪 {t('familyTitle')}</h2>
           <p className="hint">{t('familyHint')}</p>
           <div className="family-grid">
             {family.map((item) => {

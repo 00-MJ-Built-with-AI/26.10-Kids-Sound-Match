@@ -1,3 +1,4 @@
+import { wordArt } from '../design/pics';
 import { feedbackAssetPath, itemAssetPath, placeholderPathFor } from './paths';
 import {
   FEEDBACK_LINE_IDS,
@@ -70,11 +71,17 @@ export async function loadContent(opts: LoadOptions): Promise<LoadedContent> {
   };
 
   // The same picture for the looks that redraw it: assets/looks/<look>/<pack>/<name>.webp (Settings > Look).
+  const lessMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lookArt = (assetPath: string): Pick<ResolvedAsset, 'art'> => {
     const art: { -readonly [K in keyof NonNullable<ResolvedAsset['art']>]: string } = {};
     for (const look of ['sticker', 'puffy', 'paper', 'clay', 'cartoon'] as const) {
-      const words = look === 'sticker' || look === 'puffy' ? '' : 'words/';
-      const file = assetPath.replace(/^packs\//, `looks/${look}/${words}`).replace(/\.\w+$/, '.webp');
+      const file = look === 'sticker' || look === 'puffy' ? assetPath.replace(/^packs\//, `looks/${look}/`).replace(/\.\w+$/, '.webp') : wordArt(look, assetPath);
+      // The same picture as a flip-book, for actions she copies (a still one when the phone asks for less motion).
+      const moving = file.replace(/\.webp$/, '.move.webp');
+      if (!lessMotion && realFiles.has(moving)) {
+        art[look] = `${opts.baseUrl}assets/${encodePath(moving)}`;
+        continue;
+      }
       if (realFiles.has(file)) art[look] = `${opts.baseUrl}assets/${encodePath(file)}`;
     }
     return Object.keys(art).length ? { art } : {};

@@ -1,3 +1,4 @@
+import { useDesign } from '../../design/kit';
 import { useMemo, type CSSProperties } from 'react';
 import { Mascot } from './Mascot';
 
@@ -5,6 +6,11 @@ const CONFETTI_COLORS = ['#FFB703', '#FB8500', '#8ECAE6', '#219EBC', '#90BE6D', 
 
 /** Spec 6.5: a simple celebration at the end of a game. Pictures and motion only, no text. */
 export function SessionEndScene() {
+  const design = useDesign();
+  return design ? <design.Celebrate /> : <Party />;
+}
+
+function Party() {
   const confetti = useMemo(
     () =>
       Array.from({ length: 40 }, (_, i) => ({
@@ -50,6 +56,8 @@ export function SessionEndScene() {
 
 /** After the game: a calm scene that waits for a parent (only the corner circle works here). */
 export function IdleScene() {
+  const design = useDesign();
+  if (design) return <design.Idle />;
   return (
     <div className="scene idle" aria-hidden="true">
       <span className="moon">🌙</span>

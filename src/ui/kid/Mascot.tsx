@@ -1,3 +1,4 @@
+import { useDesign } from '../../design/kit';
 import { useEffect, useState } from 'react';
 
 /** What the bunny is doing. */
@@ -13,6 +14,8 @@ const o = { stroke: INK, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap:
  * at the end of a game, and sleeps in a nightcap at bedtime. Drawn here so it can move.
  */
 export function Mascot({ mood = 'wave', className = '' }: { mood?: MascotMood; className?: string }) {
+  const design = useDesign();
+  if (design) return <design.Bunny mood={mood} className={`mascot ${className}`} />;
   const sleep = mood === 'sleep';
   const cheer = mood === 'cheer';
   return (

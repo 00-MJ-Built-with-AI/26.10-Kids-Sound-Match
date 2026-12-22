@@ -1,3 +1,4 @@
+import { pic } from '../../design/pics';
 import { useState } from 'react';
 import { useI18n } from '../../i18n/I18n';
 import { addPotty, loadPotty, pottyWeek, undoPotty, type PottyEntry } from '../../settings/potty';
@@ -8,7 +9,7 @@ import { Burst } from '../kid/OptionGrid';
 import { Overlay, Screen } from './components';
 import { ProfileRow } from './ProfileRow';
 
-const pic = (f: string) => `${import.meta.env.BASE_URL}assets/packs/potty/${f}.svg`;
+const pottyPic = (f: string) => pic(`packs/potty/${f}.svg`);
 
 /**
  * Potty time: the potty story to read together, and a sticker chart for the week. A star for every
@@ -43,7 +44,7 @@ export function PottyScreen({ profiles, onStory, onBack }: { profiles: ProfileSt
         />
       )}
       <section className="card potty-intro">
-        <img src={pic('potty')} alt="" />
+        <img src={pottyPic('potty')} alt="" />
         <p>{t('pottyIntro')}</p>
         <button type="button" className="btn wide" onClick={onStory}>
           📖 {t('pottyStory')}
@@ -53,11 +54,11 @@ export function PottyScreen({ profiles, onStory, onBack }: { profiles: ProfileSt
       <section className="card potty-chart">
         <div className="potty-buttons">
           <button type="button" className="potty-btn try" onClick={() => add('try')}>
-            <img src={pic('potty')} alt="" />
+            <img src={pottyPic('potty')} alt="" />
             <span>{t('pottyTried')}</span>
           </button>
           <button type="button" className="potty-btn done" onClick={() => add('done')}>
-            <img src={pic('sticker')} alt="" />
+            <img src={pottyPic('sticker')} alt="" />
             <span>{t('pottyDid')}</span>
           </button>
         </div>
@@ -92,7 +93,7 @@ export function PottyScreen({ profiles, onStory, onBack }: { profiles: ProfileSt
             <span className="potty-hooray-burst">
               <Burst size={170} kind="stars" quiet />
             </span>
-            <img src={pic('sticker')} alt="" />
+            <img src={pottyPic('sticker')} alt="" />
             <Mascot mood="cheer" />
             <h2>🎉 {t('pottyHooray')}</h2>
           </div>

@@ -1,3 +1,4 @@
+import { pic } from '../../design/pics';
 import { useMemo, useRef, useState } from 'react';
 import { findLine } from '../../audio/clips';
 import type { LoadedItem, LoadedPack } from '../../content/types';
@@ -157,7 +158,7 @@ export function KidCups(props: {
             >
               {i === hidden && toy && <img className="cup-toy" src={pictures[toy.key]} alt="" draggable={false} />}
               {i === hidden && found && <Burst size={180} quiet />}
-              <img className="cup-cup" src={`${import.meta.env.BASE_URL}assets/tiles/cup_${COLOURS[i % COLOURS.length]}.svg`} alt="" draggable={false} />
+              <img className="cup-cup" src={pic(`tiles/cup_${COLOURS[i % COLOURS.length]}.svg`)} alt="" draggable={false} />
             </button>
           ))}
         </div>

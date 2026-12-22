@@ -105,7 +105,7 @@ export function FamilyCircle({
         <>
           {failed && <p className="msg error">{t('familyFailed')}</p>}
           <section className="card">
-            <h2>👨‍👩‍👧 {t('familyLinks')}</h2>
+            <h2>👪 {t('familyLinks')}</h2>
             {links && !links.length && <p className="hint">{t('familyNoLinks')}</p>}
             <ul className="family-links">
               {links?.map((l) => (

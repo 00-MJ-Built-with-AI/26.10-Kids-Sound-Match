@@ -1,3 +1,4 @@
+import { useDesign } from '../../design/kit';
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { cheer } from './Mascot';
 import type { LocalizedText } from '../../content/types';
@@ -56,7 +57,28 @@ export function aliveMotion(packId: string): string {
   }
 }
 
-export function OptionGrid({ options, pictures, faded, celebratedKey, hint, names, aliveFor, onTap }: Props) {
+export function OptionGrid(props: Props) {
+  const design = useDesign();
+  const { options, pictures, faded, celebratedKey, hint, names, aliveFor, onTap } = props;
+  if (!design) return <CardGrid {...props} />;
+  const celebrated = (key: string) => (typeof celebratedKey === 'string' ? celebratedKey === key : Boolean(celebratedKey?.includes(key)));
+  const stateOf = (key: string) =>
+    celebrated(key) ? ` celebrate ${aliveFor?.(key) ?? ''}` : faded.includes(key) ? ' faded' : celebratedKey ? ' resting' : hint?.key === key ? (hint.pulse % 2 ? ' hint-a' : ' hint-b') : '';
+  return (
+    <>
+      <design.Stage options={options} pictures={pictures} names={names} stateOf={stateOf} celebrated={celebrated} onTap={onTap} />
+      {celebratedKey && <Cheer />}
+    </>
+  );
+}
+
+/** Bunny pops in on a right answer. */
+function Cheer() {
+  useEffect(() => cheer(), []);
+  return null;
+}
+
+function CardGrid({ options, pictures, faded, celebratedKey, hint, names, aliveFor, onTap }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const box = useBoxSize(ref);
   // Puffy toys: up to four pictures are wide bars, one under the other.

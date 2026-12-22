@@ -1,13 +1,38 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ComponentType } from 'react';
 import { isDesign, type Design, type Look } from '../settings/settings';
+import type { HomeModel } from './common/home';
+import type { LocalizedText } from '../content/types';
 
-/** What a design brings, loaded with its styles only for a child who uses it. Its own screens join here as they are built. */
-export interface DesignKit {
-  readonly id: Design;
+/** What Bunny is doing. */
+export type Pose = 'wave' | 'cheer' | 'sleep' | 'think' | 'idle' | 'listen' | 'point';
+
+/** The question's pictures, standing in the design's own world. */
+export interface StageProps {
+  options: readonly string[];
+  pictures: Readonly<Record<string, string>>;
+  names?: Readonly<Record<string, LocalizedText>>;
+  /** ' celebrate', ' faded', ' resting', ' hint-a' or nothing: the same classes in every design. */
+  stateOf: (key: string) => string;
+  celebrated: (key: string) => boolean;
+  onTap: (key: string) => void;
 }
 
-/** Each design's code, fetched on demand: `paper: () => import('./paper')`. Empty until the first one is built. */
-const LOADERS: Partial<Record<Design, () => Promise<{ kit: DesignKit }>>> = {};
+/** What a design brings, loaded with its styles only for a child who uses it. */
+export interface DesignKit {
+  readonly id: Design;
+  Home: ComponentType<HomeModel>;
+  Bunny: ComponentType<{ mood: Pose; className?: string }>;
+  /** What stands behind a game: the farm, the sea, a stage... `stage` is the game or moment on screen. */
+  Scenery: ComponentType<{ stage: string }>;
+  Stage: ComponentType<StageProps>;
+  /** The end of a game, the quiet after it, and time to rest. */
+  Celebrate: ComponentType;
+  Idle: ComponentType;
+  Rest: ComponentType;
+}
+
+/** Each design's code, fetched on demand. */
+const LOADERS: Partial<Record<Design, () => Promise<{ kit: DesignKit }>>> = { paper: () => import('./paper') };
 
 const PREVIEW_KEY = 'ksm.designPreview';
 /** `/?design=paper` shows an unfinished design in this tab only; nothing is saved to the child. */
@@ -27,8 +52,23 @@ export const DesignProvider = Kit.Provider;
 /** The complete design on screen, or null for an older look. */
 export const useDesign = (): DesignKit | null => useContext(Kit);
 
-/** The chosen design once its code and styles are here. `ready` is false only while they load. */
-export function useDesignKit(look: Look): { kit: DesignKit | null; ready: boolean } {
+/**
+ * The look to show: the chosen one, once a design's code and styles are here. `look` is null only while the first one loads
+ * (a switch in Settings keeps the old look until the new one is ready).
+ */
+export function useDesignKit(want: Look): { kit: DesignKit | null; look: Look | null } {
+  const { kit, ready } = useLoaded(want);
+  const [last, setLast] = useState<Look | null>(null);
+  const [lastKit, setLastKit] = useState<DesignKit | null>(null);
+  const look = !isDesign(want) ? want : kit ? want : ready ? 'now' : null;
+  if (look !== null && (look !== last || kit !== lastKit)) {
+    setLast(look);
+    setLastKit(kit);
+  }
+  return look === null ? { kit: lastKit, look: last } : { kit, look };
+}
+
+function useLoaded(look: Look): { kit: DesignKit | null; ready: boolean } {
   const [kit, setKit] = useState<DesignKit | null>(null);
   const [failed, setFailed] = useState<Look | null>(null);
   useEffect(() => {
@@ -47,6 +87,3 @@ export function useDesignKit(look: Look): { kit: DesignKit | null; ready: boolea
   if (!isDesign(look) || failed === look) return { kit: null, ready: true };
   return kit?.id === look ? { kit, ready: true } : { kit: null, ready: false };
 }
-
-/** A picture of the design on screen, e.g. art('paper', 'bunny/wave.webp'). */
-export const art = (design: Design, file: string) => `${import.meta.env.BASE_URL}assets/looks/${design}/${file}`;

@@ -1,0 +1,4 @@
+import { launch, serve } from './chrome.mjs';
+const [design, out] = process.argv.slice(2), sv = await serve(), b = await launch(), p = await b.page(sv.origin + '/blank', { width: 1100, height: 620, dpr: 1.5 });
+await p.run(`const {ICONS}=await import('/tools/looks/icons.js');const f=new FontFace('KI','url(/public/assets/looks/${design}/icons.woff)');await f.load().then(()=>document.fonts.add(f),e=>console.log('font',e.message));document.body.style.cssText='margin:12px;background:#FCEFD2;font:52px KI;color:#1D2A44;line-height:1.35';document.body.innerHTML=Object.keys(ICONS).map(k=>String.fromCodePoint(parseInt(k,16))+(parseInt(k,16)>0x1F000||['2699','2600','2601','2139'].includes(k)?'\\uFE0F':'')).join(' ')+'<p style="font:18px KI,sans-serif">'+'🎙️ Record a word 📷 Snap 🌱 Milestones ⚙️ Settings ✓ Done'+'</p>'`);
+await new Promise((r) => setTimeout(r, 300)); await p.shot(out); await b.close(); sv.close();

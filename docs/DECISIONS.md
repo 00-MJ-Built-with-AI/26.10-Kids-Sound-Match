@@ -567,3 +567,9 @@ Interview answers: bundle the camera model (approved download); the camera speak
 - First step done, with nothing visible changed: every fixed colour, shadow, corner and text size in `styles.css`
   now comes from `src/ui/theme/tokens.css`. All 5,160 rules were compared with the old file and are identical.
 - A design appears in Settings only when it is in `READY_DESIGNS` (`src/settings/settings.ts`). None is yet.
+- Second step done: a design's own screens now load for the child who uses it, and Paper Town's Home, buildings and
+  question game work in both languages. Not offered in Settings yet. The app's current looks are unchanged.
+- On Paper Town's Home the 49 games are in five buildings (Learn, Her games, Play together, Songs & stories, Bedtime),
+  so Home is about 2 screens long instead of 7, and every game is two taps away.
+- In Paper Town, each picture stands on the ground instead of in a card, with its name on a signpost. With 3 pictures
+  they take about half the screen, up from about a third.

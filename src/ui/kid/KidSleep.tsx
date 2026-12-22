@@ -48,7 +48,7 @@ export function SleepScene({ sound, minutes }: { sound: Ambient; minutes: number
       <div className="sleep-moon">
         <span className="sleep-glow" />
         <span className="sleep-moon-face">
-          <svg viewBox="-60 -60 120 120">
+          <svg className="drawn" viewBox="-60 -60 120 120">
             <circle r="56" fill="#FFE9A8" />
             <path d="M-30 -2 q10 9 20 0 M10 -2 q10 9 20 0" fill="none" stroke="#5A3B2B" strokeWidth="4" strokeLinecap="round" />
             <path d="M-8 20 q8 6 16 0" fill="none" stroke="#5A3B2B" strokeWidth="3.5" strokeLinecap="round" />

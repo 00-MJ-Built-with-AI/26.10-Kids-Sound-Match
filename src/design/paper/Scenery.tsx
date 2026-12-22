@@ -32,6 +32,19 @@ export const sheetVars = (): CSSProperties => {
   return Object.fromEntries(s.map((c, i) => [`--s${i + 1}`, c])) as CSSProperties;
 };
 
+/** Ramadan and Eid: lanterns and a crescent hang over every game. */
+function Lanterns() {
+  const season = document.documentElement.dataset.season;
+  if (!season) return null;
+  return (
+    <>
+      <Hung file="sky/lantern1" x={24} h={44} delay={1} />
+      <Hung file="sky/crescent" x={47} h={26} delay={4} />
+      <Hung file="sky/lantern1" x={66} h={34} delay={6} />
+    </>
+  );
+}
+
 /** Games that fill the screen with something of their own; the scenery stays out of the way. */
 const OWN = new Set(['paint', 'camera', 'sleep']);
 export function Scenery({ stage }: { stage: string }) {
@@ -42,6 +55,7 @@ export function Scenery({ stage }: { stage: string }) {
   return (
     <div className={`scenery at-${stage}${dark ? ' dark' : ''}`} style={{ background: `${dark ? NIGHT.sky : w.sky}`, ...sheetVars() }} aria-hidden="true">
       {dark ? stars : w.hung}
+      <Lanterns />
       {!own && (
         <>
           <div className="scenery-back">{w.back}</div>
@@ -78,7 +92,7 @@ function NightTown({ children }: { children?: ReactNode }) {
   return (
     <>
       {stars}
-      <Hung file="sky/moon" x={52} h={62} delay={2} />
+      <Hung file="sky/moon" x={36} h={62} delay={2} />
       <Hill edge="hill1" color="#2b4fbf" className="n1" />
       <Hill edge="hill3" color="#22387f" className="n2" />
       {children}

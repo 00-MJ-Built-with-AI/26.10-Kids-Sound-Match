@@ -80,7 +80,7 @@ function FarmArt({ w, h }: { w: number; h: number }) {
   const posts: number[] = [];
   for (let x = g.barn.x + g.barn.w + w * 0.02; x < w; x += Math.max(26, w * 0.07)) posts.push(x);
   return (
-    <svg className="scene-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+    <svg className="drawn scene-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       <defs>
         <linearGradient id="farm-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8fd3ff" />
@@ -271,7 +271,7 @@ function HouseArt({ w, h }: { w: number; h: number }) {
   for (let x = ba.x0 + rw(ba) / 8; x < ba.x1; x += rw(ba) / 8) tiles.push(x);
   const counterTop = k.y0 + rh(k) * 0.62;
   return (
-    <svg className="scene-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+    <svg className="drawn scene-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       <defs>
         <linearGradient id="house-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#8fd3ff" />

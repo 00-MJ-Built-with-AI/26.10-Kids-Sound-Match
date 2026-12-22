@@ -132,7 +132,7 @@ function Bin({ id, open }: { id: BinId; open: boolean }) {
   const o = { stroke: ink, strokeWidth: 5, strokeLinejoin: 'round' } as const;
   if (id === 'toys')
     return (
-      <svg viewBox="0 0 200 170" aria-hidden="true">
+      <svg className="drawn" viewBox="0 0 200 170" aria-hidden="true">
         <g className="bin-lid" style={{ transform: open ? 'rotate(-28deg)' : undefined }}>
           <rect x="18" y="30" width="164" height="30" rx="12" fill="#F05A8C" {...o} />
         </g>
@@ -143,7 +143,7 @@ function Bin({ id, open }: { id: BinId; open: boolean }) {
     );
   if (id === 'food')
     return (
-      <svg viewBox="0 0 200 170" aria-hidden="true">
+      <svg className="drawn" viewBox="0 0 200 170" aria-hidden="true">
         <rect x="44" y="6" width="112" height="158" rx="18" fill="#DDF1FF" {...o} />
         <path d="M44 62 H156" fill="none" {...o} />
         <g className="bin-door" style={{ transform: open ? 'scaleX(0.55)' : undefined }}>
@@ -154,7 +154,7 @@ function Bin({ id, open }: { id: BinId; open: boolean }) {
       </svg>
     );
   return (
-    <svg viewBox="0 0 200 170" aria-hidden="true">
+    <svg className="drawn" viewBox="0 0 200 170" aria-hidden="true">
       <rect x="30" y="8" width="140" height="156" rx="14" fill="#C98E5A" {...o} />
       <g className="bin-door" style={{ transform: open ? 'scaleX(0.6)' : undefined }}>
         <rect x="38" y="16" width="60" height="140" rx="8" fill="#E2AE7A" {...o} />

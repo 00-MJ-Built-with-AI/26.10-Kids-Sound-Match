@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { layoutRows, useBoxSize } from '../../ui/kid/layout';
+import { NameWords } from '../common/names';
 import type { StageProps } from '../kit';
 import { Hill, paper } from './parts';
 import { sheetVars, worldNow } from './Scenery';
@@ -47,16 +48,7 @@ export function Stage({ options, pictures, names, stateOf, celebrated, onTap }: 
                   );
                   const name = names?.[key];
                   if (!name) return thing;
-                  const words = (
-                    <span className={single ? 'sign-words' : 'name-words'}>
-                      <span lang="ar" dir="rtl" className="ar">
-                        {name.ar}
-                      </span>
-                      <span lang="en" dir="ltr" className="en">
-                        {name.en}
-                      </span>
-                    </span>
-                  );
+                  const words = <NameWords name={name} className={single ? 'sign-words' : 'name-words'} />;
                   return single ? (
                     <div key={key} className={`paper-pair${r % 2 ? ' flip' : ''}`}>
                       {thing}

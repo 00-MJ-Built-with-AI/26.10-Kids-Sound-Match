@@ -1,3 +1,5 @@
+import { designNow } from '../design/pics';
+import type { Design } from '../settings/settings';
 import type { LoadedItem, LoadedPack } from '../content/types';
 import { wordId } from '../report/words';
 
@@ -56,12 +58,22 @@ export function wordRefs(packs: readonly LoadedPack[]): Map<string, WordRef> {
  * The different pictures of one word as shipped: its photos, its drawing and its 3D picture. A
  * parent's own photo isn't used, so this works the same for every family.
  */
-export function variants(item: LoadedItem | undefined): string[] {
+export function variants(item: LoadedItem | undefined, design: Design | null = designNow()): string[] {
   if (!item) return [];
-  const photos = item.images.filter((a) => a.photo && a.real && !a.url.startsWith('blob:')).map((a) => a.url);
-  const drawn = [...item.images.filter((a) => a.real && !a.photo).map((a) => a.url), ...(item.drawings ?? []).map((a) => a.url)];
-  const three = item.images.map((a) => a.art?.puffy).find((u): u is string => Boolean(u));
-  return [...new Set([...photos.slice(0, 2), ...drawn.slice(0, 1), ...(three ? [three] : [])])];
+  const [photos, ...rest] = [photosOf(item, design), drawnOf(item, design)];
+  return [...new Set([...photos.slice(0, 2), ...rest.flat()])];
+}
+
+/** The word's photos: cut out in a complete design, as they are in the older looks. */
+function photosOf(item: LoadedItem, design: Design | null): string[] {
+  return item.images.filter((a) => a.photo && a.real && !a.url.startsWith('blob:')).map((a) => (design === 'paper' ? a.art?.paper : design ? a.art?.sticker : undefined) ?? a.url);
+}
+/** Its drawing, and its 3D picture where there is one: in a complete design, that design's own picture of it. */
+function drawnOf(item: LoadedItem, design: Design | null): string[] {
+  const drawings = [...item.images.filter((a) => a.real && !a.photo), ...(item.drawings ?? [])], all = design && design !== 'paper' ? [...drawings, ...item.images] : drawings;
+  const drawn = all.map((a) => (design && a.art?.[design]) || a.url).slice(0, 1);
+  const three = design ? undefined : item.images.map((a) => a.art?.puffy).find((u): u is string => Boolean(u));
+  return [...drawn, ...(three ? [three] : [])];
 }
 
 export function shuffled<T>(list: readonly T[], random: () => number): T[] {
@@ -78,8 +90,9 @@ const pickOne = <T>(list: readonly T[], random: () => number): T => list[Math.fl
 /** Same word, different pictures: two looks of the word and one other word. */
 export function varietyStep(ref: WordRef, raw: ReadonlyMap<string, WordRef>, others: readonly WordRef[], random: () => number): Step | null {
   // A photo whenever there is one, next to a drawing or the 3D toy: the two looks are as different as can be.
-  const all = variants(raw.get(ref.id)?.item);
-  const photo = all.find((u) => /\.jpe?g$/i.test(u) && !u.includes('/looks/'));
+  const mine = raw.get(ref.id)?.item;
+  const all = variants(mine);
+  const photo = mine && photosOf(mine, designNow())[0];
   const rest = shuffled(all.filter((u) => u !== photo), random);
   const looks = shuffled(photo ? [photo, rest[0]].filter(Boolean) : rest.slice(0, 2), random);
   const other = shuffled(others.filter((o) => o.id !== ref.id && variants(raw.get(o.id)?.item).length), random)[0];

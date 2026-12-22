@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { findLine } from '../../audio/clips';
+import { pic } from '../../design/pics';
 import type { LoadedPack } from '../../content/types';
 import type { PickerOptions } from './EndScreen';
 import type { KidConfig, KidSnapshot } from './kidSnapshot';
@@ -94,7 +95,7 @@ export function KidHide(props: {
   return (
     <ShellFrame shell={shell} kind="hide" {...props}>
       <div className="hide">
-        <div className="hide-room" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}backgrounds/hide-room.svg")` }}>
+        <div className="hide-room" style={{ backgroundImage: `url("${pic('backgrounds/hide-room.svg')}")` }}>
           {spots.map((s, i) => (
             <button
               type="button"
@@ -107,7 +108,7 @@ export function KidHide(props: {
           ))}
           {spot && !found && wrong >= HINT_AFTER && (
             <span className="hide-ears" style={{ left: `${spot.x}%`, top: `${spot.y - spot.h / 2}%` }} aria-hidden="true">
-              <svg viewBox="-40 -80 80 80">
+              <svg className="drawn" viewBox="-40 -80 80 80">
                 <ellipse cx="-14" cy="-44" rx="10" ry="30" fill="#fff" stroke="#5A3B2B" strokeWidth="4" transform="rotate(-10 -14 -44)" />
                 <ellipse cx="-14" cy="-44" rx="4.5" ry="20" fill="#FFC7D6" transform="rotate(-10 -14 -44)" />
                 <ellipse cx="14" cy="-44" rx="10" ry="30" fill="#fff" stroke="#5A3B2B" strokeWidth="4" transform="rotate(10 14 -44)" />

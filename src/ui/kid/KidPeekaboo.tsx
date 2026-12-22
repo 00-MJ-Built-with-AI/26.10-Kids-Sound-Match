@@ -296,7 +296,7 @@ function Blanket() {
     [82, 66],
   ];
   return (
-    <svg className="blanket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="drawn blanket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="blanket-cloth" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#9fd0ff" />

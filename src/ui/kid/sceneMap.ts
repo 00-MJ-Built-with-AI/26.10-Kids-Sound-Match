@@ -1,3 +1,4 @@
+import { pic } from '../../design/pics';
 /** The illustrated background behind a game, by its picture set (see tools/art/draw-scenes.mjs). */
 const SCENE_OF: Record<string, string> = {
   animals: 'farm',
@@ -36,5 +37,5 @@ export function sceneFor(packId: string): string {
 
 /** The scene's picture (public/backgrounds). */
 export function sceneUrl(packId: string): string {
-  return `${import.meta.env.BASE_URL}backgrounds/${sceneFor(packId)}.svg`;
+  return pic(`backgrounds/${sceneFor(packId)}.svg`);
 }

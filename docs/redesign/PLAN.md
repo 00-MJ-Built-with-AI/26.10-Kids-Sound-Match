@@ -26,9 +26,10 @@ The brief is `docs/REDESIGN-PROMPT.md`. Tick things here as they land, so work c
 - [ ] 3 Paper Town (try it with `/?design=paper`):
   - [x] every word, tile and avatar picture; scenery; Bunny; icon font (`node tools/looks/coverage.mjs paper`: no gaps)
   - [x] Home in both languages, the five buildings, the question game with 2 to 10 pictures
-  - [ ] redo the weakest photo cut-outs (parrot, whale, wolf, peacock, tiger, cat)
-  - [ ] all other games, the celebration, end and rest screens, her menu
-  - [ ] parent screens, welcome steps, stickers, seasons, Evening calm
+  - [x] redo the weakest photo cut-outs (parrot, whale, wolf, peacock, tiger, cat)
+  - [x] all other games, the celebration and end screens, her menu, Eid greeting (the pictures drawn in code are recoloured by `node tools/looks/recolour.mjs paper`)
+  - [ ] rest screen and stickers
+  - [ ] parent screens, welcome steps, seasons, Evening calm
   - [ ] tablet, sideways and computer; look chooser and the Home card; then `READY_DESIGNS`
 - [ ] 4 Clay Studio: the same list
 - [ ] 5 Cartoon World: the same list

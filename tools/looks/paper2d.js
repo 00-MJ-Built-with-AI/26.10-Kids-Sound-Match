@@ -57,8 +57,12 @@ export function print(g, im, x, y, w, h, { edge = 8, lift = 5 } = {}) {
   g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(im, x, y, w, h); g.restore();
 }
 /** One of the app's drawings, made again as a paper collage. Returns canvases (one for each step of its movement). */
-export async function collage(url, { size = 400, pad = 16, margin = true, tileCard = true } = {}) {
+/** The old landscapes were washes of pale colour. Here each big sheet, from the back to the front, is a sheet of card. */
+const SHEETS = { farm: ['#8CCBE8', '#F8BD4A', '#5DB374'], garden: ['#C4E5F3', '#A9D88F', '#5DB374'], park: ['#8CCBE8', '#F6A81C', '#5DB374'], road: ['#C4E5F3', '#6D7686'], kitchen: ['#FFDF9B', '#2C9C9A', '#F6A81C'], playroom: ['#FAC3CF', '#F6A81C'], space: ['#22387F'], stage: ['#FCEFD2', '#E8452C', '#C99A66'], sea: ['#5C86E0', '#C4E5F3', '#F8BD4A'] };
+export async function collage(url, { size = 400, pad = 16, margin = true, tileCard = true, whole = false } = {}) {
   const s = await piecesOf(url), shots = [], k = size / 512; let area = null;
+  const sheets = SHEETS[/backgrounds\/([\w-]+)\.svg/.exec(url)?.[1]]; let nth = 0;
+  if (sheets) for (const p of s.pieces) if (p.subs && p.fill && p.box.w > 490 && p.box.h > 14 && sheets[nth]) p.sheet = sheets[nth++];
   for (let f = 0; f < s.frames; f++) {
     reseed(url.length + 5); const g = canvas(512 + pad * 2, 512 + pad * 2, k); g.translate(pad, pad); const full = s.tile?.full && tileCard;
     if (full) { piece(g, (t) => { t.beginPath(); t.roundRect(6, 6, 500, 500, 40); t.fill(); }, card(s.tile.color), { lift: 5 }); g.save(); g.beginPath(); g.roundRect(7, 7, 498, 498, 39); g.clip(); }
@@ -70,7 +74,7 @@ export async function collage(url, { size = 400, pad = 16, margin = true, tileCa
       if (!p.subs) continue; const big = Math.max(p.box.w, p.box.h), eps = Math.min(1.5, 0.05 + big * 0.0068), wander = Math.min(0.9, big * 0.008), lift = Math.min(6, 1.1 + big * 0.014);
       const inked = p.line && (hex(p.line.c) === LINE || (p.fill && hex(p.line.c) === hex(p.fill)));
       if (p.fill && p.fill[3] > 0.04) {
-        const c = /letters\//.test(url) && hex(p.fill) === '#FFFFFF' ? '#C4E5F3' : card(p.fill), grow = inked ? p.line.w : (p.inked ?? 0), alpha = p.fill[3] > 0.7 ? 1 : p.fill[3];
+        const c = p.sheet ?? (/letters\//.test(url) && hex(p.fill) === '#FFFFFF' ? '#C4E5F3' : card(p.fill)), grow = inked ? p.line.w : (p.inked ?? 0), alpha = p.fill[3] > 0.7 ? 1 : p.fill[3];
         piece(g, cutTo((t) => trace(t, p.subs, { eps, wander, even: p.even, line: grow })), c, { lift: alpha < 1 ? 0 : lift, alpha, edge: Math.min(1.5, 0.5 + big * 0.006) });
       }
       if (p.line && !(p.fill && inked)) {
@@ -80,6 +84,7 @@ export async function collage(url, { size = 400, pad = 16, margin = true, tileCa
     }
     if (full) g.restore(); finish(g); shots.push(g.canvas); const b = alphaBox(g.canvas); area = area ? { x: Math.min(area.x, b.x), y: Math.min(area.y, b.y), r: Math.max(area.r, b.r), b: Math.max(area.b, b.b) } : b;
   }
+  if (whole) return { shots: shots.map((c) => crop(c, { x: Math.round(pad * k), y: Math.round(pad * k), r: Math.round((pad + s.w) * k) - 1, b: Math.round((pad + s.h) * k) - 1 })) };
   return { shots: margin ? shots.map((c) => crop(c, area)) : shots, sec: s.sec };
 }
 export function alphaBox(c) { const { width: W, height: H } = c, d = c.getContext('2d').getImageData(0, 0, W, H).data; let x = W, y = H, r = 0, b = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 6) { if (i < x) x = i; if (i > r) r = i; if (j < y) y = j; if (j > b) b = j; } return { x, y, r, b }; }
@@ -91,13 +96,38 @@ function flood(d, W, H, starts, ok) { const seen = new Uint8Array(W * H), todo =
 /** Only the pieces worth keeping: crumbs of background go. */
 function big(d, W, H) { const mark = new Int32Array(W * H), size = [0]; for (let s = 0; s < W * H; s++) { if (mark[s] || d[s * 4 + 3] < 128) continue; const k = size.length; let n = 0; const todo = [s]; mark[s] = k; while (todo.length) { const i = todo.pop(); n++; const x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !mark[j] && d[j * 4 + 3] >= 128) { mark[j] = k; todo.push(j); } } size.push(n); } const top = Math.max(...size); for (let i = 0; i < W * H; i++) if (size[mark[i]] < top * 0.06) d[i * 4 + 3] = 0; }
 /** Photos whose cut-out lost a pale part: every gap inside them is paper, not air. */
-const SOLID = ['animals/cat', 'animals/peacock', 'animals/wolf', 'food/water', 'instruments/harp', 'toys/trampoline', 'food/milk'];
+const SOLID = ['animals/wolf', 'food/water', 'instruments/harp', 'toys/trampoline', 'food/milk'];
+/** The photo doesn't show the thing (a parrot and a fish without their heads, a whale's belly): the paper one stands in. */
+const DRAWN = ['animals/parrot', 'animals/fish', 'animals/whale'];
+/** A clean round print from the photo itself: [middle x, middle y, radius], as shares of its size. */
+const ROUND = { 'animals/tiger': [0.5, 0.52, 0.31], 'food/orange': [0.5, 0.41, 0.335] };
+const packPhoto = (rel) => load(`/public/assets/packs/${rel}.jpg`).catch(() => load(`/public/assets/packs/${rel}.webp`));
+const REDO = {
+  /** Cut again from the first photo, where the white chest is whole: only the pale blue disc goes. */
+  'animals/cat': async () => {
+    const im = await packPhoto('animals/cat'), W = im.width, H = im.height, g = im.getContext('2d'), id = g.getImageData(0, 0, W, H), d = id.data, edge = [];
+    for (let x = 0; x < W; x++) edge.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) edge.push(y * W, y * W + W - 1);
+    const out = (j) => (d[j + 2] - d[j] > 7 && d[j + 2] > 150) || Math.hypot(((j / 4) % W) - W / 2, Math.floor(j / 4 / W) - H / 2) > W * 0.475;
+    flood(d, W, H, edge, out); big(d, W, H); g.putImageData(id, 0, 0); return im;
+  },
+  /** The torn right side of the fan is the good left side again. */
+  'animals/peacock': async () => {
+    const im = await load('/public/assets/looks/sticker/animals/peacock.webp'), W = im.width, H = im.height, m = Math.round(W * 0.6), o = canvas(m * 2, H);
+    o.drawImage(im, 0, 0, m, H, 0, 0, m, H); o.save(); o.translate(m * 2, 0); o.scale(-1, 1); o.drawImage(im, 0, 0, m, H, 0, 0, m, H); o.restore();
+    o.save(); o.beginPath(); o.ellipse(W * 0.62, H * 0.76, W * 0.1, H * 0.31, 0, 0, 7); o.clip(); o.clearRect(W * 0.5, H * 0.8, W * 0.3, H); o.drawImage(im, 0, 0); o.restore(); return o.canvas;
+  },
+};
 /** A photo word: printed on white card and cut out with scissors, or a round print when the photo fills its frame. */
 export async function photoWord(rel, { size = 420, pad = 12 } = {}) {
-  let im, cutout = true; try { im = await load(`/public/assets/looks/sticker/${rel}.webp`); } catch { cutout = false; im = await load(`/public/assets/packs/${rel}.jpg`).catch(() => load(`/public/assets/packs/${rel}.webp`)); }
+  if (DRAWN.includes(rel)) { const c = (await collage(`/public/assets/packs/${rel}.svg`, { size, tileCard: false })).shots[0]; return c; }
+  let im, cutout = true;
+  if (ROUND[rel]) { const p = await packPhoto(rel), [u, v, q] = ROUND[rel], R = Math.round(q * p.width), o = canvas(R * 2, R * 2); o.beginPath(); o.arc(R, R, R, 0, 7); o.clip(); o.drawImage(p, R - u * p.width, R - v * p.height); im = o.canvas; }
+  else if (REDO[rel]) im = await REDO[rel]();
+  else try { im = await load(`/public/assets/looks/sticker/${rel}.webp`); } catch { cutout = false; im = await packPhoto(rel); }
+  const ready = Boolean(ROUND[rel] || REDO[rel]);
   let W = im.width, H = im.height, edge = 0; const at = (x, y) => (Math.round(y) * W + Math.round(x)) * 4;
   if (cutout) {
-    const g = im.getContext('2d'), id = g.getImageData(0, 0, W, H), d = id.data, ring = []; let round = Math.abs(W - H) < W * 0.03 ? 0 : -99;
+    const g = im.getContext('2d'), id = g.getImageData(0, 0, W, H), d = id.data, ring = []; let round = Math.abs(W - H) < W * 0.03 && !ready ? 0 : -99;
     for (let i = 0; i < 40; i++) { const a = (i / 40) * 6.2832, j = at(W / 2 + Math.cos(a) * W * 0.468, H / 2 + Math.sin(a) * H * 0.468), k = at(Math.max(0, Math.min(W - 1, W / 2 + Math.cos(a) * W * 0.53)), Math.max(0, Math.min(H - 1, H / 2 + Math.sin(a) * H * 0.53))); if (d[j + 3] > 200 && Math.min(d[j], d[j + 1], d[j + 2]) > 226 && (d[k + 3] < 60 || Math.min(d[k], d[k + 1], d[k + 2]) > 225)) round++; }
     if (round > 34) { // the old round frame: keep only the photo inside it, and cut the thing out if it stood on white
       const R = W * 0.425; let pale = 0; for (let i = 0; i < 90; i++) { const a = (i / 90) * 6.2832, j = at(W / 2 + Math.cos(a) * R * 0.97, H / 2 + Math.sin(a) * R * 0.97); if (Math.min(d[j], d[j + 1], d[j + 2]) > 236) { pale++; ring.push(j / 4); } }
@@ -108,6 +138,7 @@ export async function photoWord(rel, { size = 420, pad = 12 } = {}) {
     } else if (SOLID.includes(rel)) { const m = canvas(W, H); for (let i = 0; i < 48; i++) { const a = (i / 48) * 6.2832; m.drawImage(im, Math.cos(a) * 16, Math.sin(a) * 16); } const md = m.getImageData(0, 0, W, H), keep = new Uint8Array(W * H); const q = md.data; const big = q.map((v) => v); const edgePx = []; for (let x = 0; x < W; x++) edgePx.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) edgePx.push(y * W, y * W + W - 1); const air = new Uint8Array(W * H); const todo = edgePx.filter((i) => big[i * 4 + 3] < 128); while (todo.length) { const i = todo.pop(); if (air[i]) continue; if (big[i * 4 + 3] >= 128) continue; air[i] = 1; const x = i % W; if (x) todo.push(i - 1); if (x < W - 1) todo.push(i + 1); if (i >= W) todo.push(i - W); if (i < W * (H - 1)) todo.push(i + W); }
       // shrink the filled shape back by the same amount, so only the gaps change
       const airC = canvas(W, H), ai = airC.createImageData(W, H); for (let i = 0; i < W * H; i++) ai.data[i * 4 + 3] = air[i] ? 255 : 0; airC.putImageData(ai, 0, 0); const grown = canvas(W, H); for (let i = 0; i < 48; i++) { const a = (i / 48) * 6.2832; grown.drawImage(airC.canvas, Math.cos(a) * 16, Math.sin(a) * 16); } const out = canvas(W, H); out.fillStyle = '#FBFBF7'; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'destination-out'; out.drawImage(grown.canvas, 0, 0); out.globalCompositeOperation = 'source-over'; out.drawImage(im, 0, 0); im = out.canvas; }
+    if (ready) edge = 0.03;
     im = crop(im, alphaBox(im)); W = im.width; H = im.height;
   } else edge = 0.03;
   const L = Math.max(W, H), k = (size - pad * 2) / (L * (1 + edge * 2)), e = L * edge * k, w = W * k, h = H * k, g = canvas(w + 2 * (e + pad), h + 2 * (e + pad)), x = e + pad, y = e + pad;

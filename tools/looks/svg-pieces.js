@@ -37,6 +37,7 @@ export async function piecesOf(url) {
   holder.innerHTML = await (await fetch(url)).text(); const svg = holder.querySelector('svg'); for (const s of svg.querySelectorAll('style')) s.textContent = s.textContent.replace(/animation[^;}]*[;}]/g, (x) => (x.endsWith('}') ? '}' : '')).replace(/\.\w+:not\([^)]*\)\s*\{[^}]*\}/g, '');
   // A shape used twice (the child, and the same child under the magnifying glass) is copied out in full.
   for (let n = 0, u; n < 40 && (u = [...svg.querySelectorAll('use')].find((e) => !e.closest('defs'))); n++) { const from = svg.querySelector(u.getAttribute('href') ?? u.getAttribute('xlink:href')), g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `${u.getAttribute('transform') ?? ''} translate(${u.getAttribute('x') ?? 0} ${u.getAttribute('y') ?? 0})`); if (from) { const c = from.cloneNode(true); c.removeAttribute('id'); g.append(c); } u.replaceWith(g); }
+  if (/slice/.test(svg.getAttribute('preserveAspectRatio') ?? '') || /backgrounds\//.test(url)) svg.setAttribute('preserveAspectRatio', 'xMinYMin meet'); // a whole scene
   svg.setAttribute('width', 512); svg.setAttribute('height', 512); await new Promise((r) => setTimeout(r, 0));
   const css = [...svg.querySelectorAll('style')].map((s) => s.textContent).join(''); const sec = +(/\.fr\s*\{[^}]*\}/.exec(css) && /(\d*\.?\d+)s steps/.exec(await (await fetch(url)).text())?.[1]) || 0;
   const vb = svg.viewBox.baseVal, scale = 512 / Math.max(vb.width || 512, vb.height || 512), pieces = [], fluent = vb.width < 100; let tile = null, frames = 1; const seen = new Map();
@@ -64,7 +65,7 @@ export async function piecesOf(url) {
   const out = []; for (let i = 0; i < pieces.length; i++) { const p = pieces[i]; if (!p.subs) { out.push(p); continue; } if (!p.fill && isLine(p) && pieces.slice(i + 1, i + 9).some((q) => q.line && !q.fill && !isLine(q) && same(p, q) && (q.inked = p.line.w))) continue; if (p.fill && hex(p.fill) === LINE && !p.line && pieces.slice(i + 1, i + 9).some((q) => q.fill && !q.line && Math.abs(q.box.x + q.box.w / 2 - p.box.x - p.box.w / 2) < 1 && q.box.w < p.box.w && q.box.w > p.box.w * 0.6 && (q.inked = p.box.w - q.box.w))) continue; out.push(p); }
   if (tile) tile.full = out.some((p) => p.box && p.fill && !p.clip && p.box.w > 485 && p.box.h > 60);
   if (fluent) await trueColours(url, out);
-  return { pieces: out, frames, sec, tile, scale, fluent };
+  return { pieces: out, frames, sec, tile, scale, fluent, w: (vb.width || 512) * scale, h: (vb.height || 512) * scale };
 }
 /** The glossy drawings mix several washes on one shape: take the colour you actually see where the shape shows. */
 async function trueColours(url, list) {

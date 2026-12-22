@@ -573,3 +573,7 @@ Interview answers: bundle the camera model (approved download); the camera speak
   so Home is about 2 screens long instead of 7, and every game is two taps away.
 - In Paper Town, each picture stands on the ground instead of in a card, with its name on a signpost. With 3 pictures
   they take about half the screen, up from about a third.
+- All 49 games now play in Paper Town. The jigsaw, doll's house, baby, toy boxes, xylophone, story and album
+  backgrounds are cut from paper too. A long name is written smaller on its label instead of being cut off.
+- Three animal photos that show no head or only a belly (parrot, fish, whale) use a paper drawing in Paper Town until
+  a better photo is chosen.

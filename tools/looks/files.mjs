@@ -13,6 +13,7 @@ export function wordFiles(design) {
   }
   for (const f of ls(path.join(A, 'tiles'))) add(`tiles/${f}`, `tiles/${f.replace(/\.svg$/, '.webp')}`);
   for (const f of ls(path.join(PUB, 'avatars'))) add(`../avatars/${f}`, `avatars/${f.replace(/\.svg$/, '.webp')}`);
+  for (const f of ls(path.join(PUB, 'backgrounds'))) add(`../backgrounds/${f}`, `backgrounds/${f.replace(/\.svg$/, '.webp')}`);
   return [...out.values()];
 }
 /** What a design's own screens show besides the words: its scenery, buildings, Bunny, cards and icons, as named in its code and styles. */

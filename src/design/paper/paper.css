@@ -251,7 +251,7 @@
 .bob { animation: bob 5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
 @keyframes bob { from { rotate: -3deg; } to { rotate: 3deg; } }
 :root[data-design='paper'] .kid > :not(.scenery, .paper-stage) { position: relative; z-index: 1; }
-:root[data-design='paper'] .kid > :is(.scene, .overlay, .rest-screen, .her-menu, .paper-party, .paper-night, .sticker-reveal, .album, .end-screen, .mascot-cheer, .quick-picker, .find-real, .lock-screen, .gate-screen) { position: absolute; }
+:root[data-design='paper'] .kid > :is(.scene, .overlay, .rest-screen, .her-menu, .paper-party, .paper-night, .sticker-reveal, .album, .mascot-cheer, .quick-picker, .find-real, .lock-screen, .gate-screen) { position: absolute; }
 :root[data-design='paper'] .kid > .kid-top { z-index: 4; }
 :root[data-design='paper'] .replay { width: 62px; height: 62px; background: url('/assets/looks/paper/ui/disc-white.webp') center / 116%; box-shadow: none; color: #d93a22; border: 0; }
 :root[data-design='paper'] .gate { background: rgba(255, 253, 248, 0.35); }
@@ -282,13 +282,18 @@
 .paper-pair:not(.flip) .sign > img { scale: -1 1; }
 .sign-words { position: absolute; left: 9%; right: 17%; top: 9%; height: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--title); }
 .paper-pair:not(.flip) .sign-words { left: 17%; right: 9%; }
-.sign-words .ar { font-size: clamp(1.4rem, 8vmin, 2.5rem); line-height: 1; color: #cf3520; }
-.sign-words .en { font-size: clamp(0.95rem, 4.6vmin, 1.5rem); line-height: 1.05; color: var(--ink); }
+.sign, .name-tag { container-type: inline-size; }
+:is(.sign-words, .name-words) > span { white-space: nowrap; }
+.sign-words .ar { font-size: min(clamp(1.4rem, 8vmin, 2.5rem), 70cqw / (var(--n) * 0.42)); line-height: 1; color: #cf3520; }
+.sign-words .en { font-size: min(clamp(0.95rem, 4.6vmin, 1.5rem), 70cqw / (var(--n) * 0.5)); line-height: 1.05; color: var(--ink); }
 .paper-tagged { position: relative; height: 100%; }
 .name-tag { position: absolute; z-index: 3; top: calc(100% - 2px); left: 0; right: 0; display: grid; place-items: center; }
 .name-words { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 0.4em; max-width: 100%; padding: 2px 10px; background: #fffdf8 var(--grain); border-image: url('/assets/looks/paper/ui/card-white.webp') 68 / 22px / 13px; font-family: var(--title); line-height: 1.05; text-align: center; }
-.name-words .ar { font-size: clamp(1.05rem, 4.6vmin, 1.7rem); color: #cf3520; }
-.name-words .en { font-size: clamp(0.85rem, 3.4vmin, 1.2rem); color: var(--ink); }
+.name-words .ar { font-size: min(clamp(1.05rem, 4.6vmin, 1.7rem), 84cqw / (var(--t) * 0.44)); color: #cf3520; }
+.name-words .en { font-size: min(clamp(0.85rem, 3.4vmin, 1.2rem), 84cqw / (var(--t) * 0.5)); color: var(--ink); }
+.name-words.two { flex-direction: column; flex-wrap: nowrap; padding-block: 1px; line-height: 1; }
+.name-words.two .ar { font-size: min(clamp(0.95rem, 4.2vmin, 1.5rem), 84cqw / (var(--n) * 0.42)); }
+.name-words.two .en { font-size: min(clamp(0.8rem, 3.2vmin, 1.1rem), 84cqw / (var(--n) * 0.5)); }
 .paper-pop { position: absolute; inset: 0; pointer-events: none; }
 :root[data-design='paper'] .option .paper-pop img { position: absolute; left: 50%; top: 45%; height: auto; width: auto; margin: -14px; animation: burst-out 0.9s cubic-bezier(0.15, 0.8, 0.4, 1) forwards; }
 @keyframes burst-out { from { transform: scale(0.2); } 55% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: 0; } }
@@ -301,9 +306,10 @@
 :root[data-design='paper'] .option:not(.stand).celebrate { box-shadow: none; }
 :root[data-design='paper'] .option:not(.stand) img { width: 94%; height: 94%; }
 :root[data-design='paper'] .option.named:not(.stand) img { height: 78%; width: 100%; margin-bottom: 20%; }
-:root[data-design='paper'] .option:not(.stand) .card-name { top: auto; bottom: 0; height: 1.5em; display: flex; align-items: center; max-width: 50%; padding: 0 0.5em; background: #fffdf8 var(--grain); font-size: 11cqmin; line-height: 1; color: var(--ink); box-shadow: var(--depth-1); border-radius: 2px; }
-:root[data-design='paper'] .option:not(.stand) .card-name.en { right: 50%; left: auto; }
-:root[data-design='paper'] .option:not(.stand) .card-name.ar { left: 50%; right: auto; color: #cf3520; font-size: 12.5cqmin; height: 1.32em; }
+:root[data-design='paper'] .option:not(.stand) .name-tag { top: auto; bottom: 0; }
+:root[data-design='paper'] .option:not(.stand) .name-words { padding: 3px 14px; column-gap: 0.6em; }
+:root[data-design='paper'] .option:not(.stand) .name-words .ar { font-size: min(clamp(1.05rem, 11.5cqw, 2.5rem), 88cqw / (var(--n) * 0.44)); }
+:root[data-design='paper'] .option:not(.stand) .name-words .en { font-size: min(clamp(0.85rem, 9cqw, 1.9rem), 88cqw / (var(--n) * 0.52)); }
 :root[data-design='paper'] :is(.point-skip, .point-found) { border: 0; box-shadow: none; }
 :root[data-design='paper'] .point-found { background: url('/assets/looks/paper/ui/disc-leaf.webp') center / 114%; color: #fffdf8; }
 :root[data-design='paper'] .point-skip { background: url('/assets/looks/paper/ui/disc-white.webp') center / 114%; color: var(--ink); }
@@ -348,6 +354,67 @@
 :root[data-design='paper'] .her-menu-tile:nth-child(3) { --card: #2f8f4e; --edge: url('/assets/looks/paper/ui/card-leaf.webp'); }
 :root[data-design='paper'] .her-menu-tile:nth-child(4) { --card: #f490a8; --edge: url('/assets/looks/paper/ui/card-pink.webp'); }
 
+/* ---------- Pictures drawn in code (class "drawn"): no ink line round them, each part a piece of card ---------- */
+:root[data-design='paper'] .drawn { overflow: visible; }
+:root[data-design='paper'] .drawn [stroke='#5A3B2B' i] { stroke: none; }
+:root[data-design='paper'] .drawn [fill='none'][stroke='#5A3B2B' i] { stroke: var(--ink); }
+:root[data-design='paper'] .drawn [fill='none'][stroke='#5A3B2B' i][stroke-width='38'] { stroke: none; }
+:root[data-design='paper'] .drawn [fill='#5A3B2B' i] { fill: var(--ink); }
+:root[data-design='paper'] .drawn :is(path, circle, ellipse, rect):not([fill='none'], [opacity]) { filter: drop-shadow(0.6px 1.6px 1.3px rgba(14, 18, 52, 0.38)); }
+:root[data-design='paper'] .scene-art > g { filter: drop-shadow(1px 2px 2px rgba(14, 18, 52, 0.3)); }
+:root[data-design='paper'] .scene-art > g * { filter: none !important; }
+
+/* ---------- Boards and boxes in the games ---------- */
+/* Things stand by themselves: a cut-out needs no card behind it. */
+:root[data-design='paper'] :is(.count-thing, .shelf-spot, .tidy-thing, .feel-face, .care-tool, .sing-card) { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-design='paper'] :is(.count-thing, .shelf-spot, .tidy-thing, .feel-face, .opp-card, .care-tool, .sing-card) > img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+/* Full and empty, day and night: these stay on white card, whatever the sky behind them. */
+:root[data-design='paper'] .opp-card { border: 0; border-radius: 6px; background: #fffdf8 var(--grain); box-shadow: var(--depth-3); }
+:root[data-design='paper'] .opp-card > img { width: 88%; height: 88%; border-radius: 0; object-fit: contain; }
+:root[data-design='paper'] .shelf-spot > img { object-position: 50% 100%; }
+:root[data-design='paper'] .shelf-board { height: 22px; border-radius: 3px; background: #c99a66 var(--grain); box-shadow: 0 8px 0 -2px #9a6a3e, var(--depth-3); }
+:root[data-design='paper'] .shelf-blanket { border-radius: 6px 6px 10px 10px; background-color: #7a4fb8; box-shadow: var(--depth-3); }
+:root[data-design='paper'] :is(.count-badge, .sing-gap) { border-radius: 5px; font-family: var(--title); }
+/* Songs and the sound garden: coloured discs of card. */
+:root[data-design='paper'] :is(.sing-song, .garden-thing, .rhyme-again, .rhyme-action) { border: 0; background: url('/assets/looks/paper/ui/disc-white.webp') center / 116% no-repeat; box-shadow: none; overflow: visible; }
+:root[data-design='paper'] :is(.sing-song, .garden-thing) { display: grid; grid-template: 100% / 100%; place-items: center; }
+:root[data-design='paper'] .sing-song { width: min(43vw, 32vh, 270px); }
+:root[data-design='paper'] .rhymes-pick .sing-song { width: min(43vw, 25vh, 230px); }
+:root[data-design='paper'] :is(.sing-song, .garden-thing):nth-child(4n + 1) { background-image: url('/assets/looks/paper/ui/disc-marigold.webp'); }
+:root[data-design='paper'] :is(.sing-song, .garden-thing):nth-child(4n + 2) { background-image: url('/assets/looks/paper/ui/disc-white.webp'); }
+:root[data-design='paper'] :is(.sing-song, .garden-thing):nth-child(4n + 3) { background-image: url('/assets/looks/paper/ui/disc-pink.webp'); }
+:root[data-design='paper'] :is(.sing-song, .garden-thing):nth-child(4n + 4) { background-image: url('/assets/looks/paper/ui/disc-leaf.webp'); }
+:root[data-design='paper'] :is(.sing-song, .garden-thing) > img { width: 80%; height: 80%; border-radius: 0; object-fit: contain; }
+:root[data-design='paper'] .story-choose { align-content: safe center; }
+:root[data-design='paper'] .story-pictures img { object-fit: contain; border-radius: 0; }
+/* Cards that turn over */
+:root[data-design='paper'] .memory-card .face { border-radius: 6px; box-shadow: var(--depth-2); }
+:root[data-design='paper'] .memory-card .back { background: url('/assets/looks/paper/sky/star1.webp') center 90% / auto 120% no-repeat, var(--grain), #2b4fbf; }
+:root[data-design='paper'] .memory-card:nth-child(3n + 2) .back { background-color: #e8452c; }
+:root[data-design='paper'] .memory-card:nth-child(3n) .back { background-color: #2f8f4e; }
+:root[data-design='paper'] .memory-card .front { background: #fffdf8 var(--grain); }
+:root[data-design='paper'] .memory-card .front img { width: 90%; height: 90%; }
+/* The xylophone */
+:root[data-design='paper'] .xylo-rails { top: 27%; bottom: 27%; border-color: #9a6a3e; border-width: 16px 0; border-radius: 0; filter: drop-shadow(1px 4px 3px rgba(14, 18, 52, 0.35)); }
+:root[data-design='paper'] .xylo-face { border: 0; border-radius: 5px; background: var(--grain), linear-gradient(var(--bar), var(--bar)); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), var(--depth-3); }
+:root[data-design='paper'] .xylo-pin { width: 16px; height: 16px; background: radial-gradient(circle at 35% 30%, #fff6d8, #d8a23a 55%, #8a5a10); box-shadow: 0 2px 2px rgba(14, 18, 52, 0.4); }
+:root[data-design='paper'] .music-mode { border-radius: 5px; background: #fffdf8 var(--grain); box-shadow: var(--depth-1); }
+:root[data-design='paper'] .music-mode.on { background-color: #f6a81c; box-shadow: var(--depth-2); }
+/* Shapes, cups, puzzle, painting */
+:root[data-design='paper'] .sorter-box { border: 0; border-radius: 6px; background: #c99a66 var(--grain); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.3), 0 12px 0 -1px #9a6a3e, var(--depth-3); }
+:root[data-design='paper'] .cups-table { border-radius: 6px; background: linear-gradient(180deg, transparent 62%, #c99a66 62% 92%, #9a6a3e 92%); }
+:root[data-design='paper'] :is(.puzzle-board, .puzzle-piece, .paint-page, .story-page, .story-cover, .book-page, .hide-room) { border-radius: 6px; box-shadow: var(--depth-3); }
+:root[data-design='paper'] :is(.puzzle-board, .paint-page, .book-page) { background-color: #fffdf8; }
+:root[data-design='paper'] :is(.story-page, .story-cover, .hide-room) { border: 7px solid #fffdf8; }
+:root[data-design='paper'] .story-cover > img { top: 3%; width: 58%; max-height: 82%; border-radius: 0; }
+:root[data-design='paper'] .paint-swatch { border: 0; box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), var(--depth-2); }
+:root[data-design='paper'] .paint-page canvas { border-radius: 6px; }
+:root[data-design='paper'] :is(.story-her, .book-cover) { box-shadow: 0 0 0 6px #fffdf8, var(--depth-2); }
+:root[data-design='paper'] :is(.story-her img, .book-cover-pic) { width: 86%; height: 86%; margin: auto; border-radius: 0; object-fit: contain; }
+:root[data-design='paper'] .book-picture img { border-radius: 0; }
+:root[data-design='paper'] .book-turn { border: 0; background: url('/assets/looks/paper/ui/disc-marigold.webp') center / 114%; box-shadow: none; color: var(--ink); }
+:root[data-design='paper'] :is(.explore-turn, .page-turn, .album-turn) { border: 0; background: url('/assets/looks/paper/ui/disc-white.webp') center / 114%; box-shadow: none; }
+
 /* ---------- Evening calm: lamps low ---------- */
 :root[data-design='paper'][data-calm] .kid { background: #182a63; }
 .scenery.dark .prop, .scenery.dark .curtain, .scenery.dark .skyline { opacity: 0.45; }
@@ -358,3 +425,17 @@
   .bit:nth-of-type(n) { top: 20%; }
   :root[data-design='paper'] .option.stand, .sign, .sheet-page { animation: none; }
 }
+
+/* The sticker lands on the hill, in front of Bunny's feet. */
+:root[data-design='paper'] .sticker-reveal { inset: auto 0 5%; }
+:root[data-design='paper'] .sticker.big { width: min(34vw, 24vh); height: min(34vw, 24vh); border-radius: 0; background: none; box-shadow: none; }
+:root[data-design='paper'] .sticker.big img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Eid Mubarak ---------- */
+:root[data-design='paper'] .eid-friends .puppet { position: relative; width: 150px; }
+:root[data-design='paper'] .eid-celebration { background: #f490a8 var(--grain); }
+:root[data-design='paper'] :is(.eid-ar, .eid-en) { font-family: var(--title); font-weight: 400; color: #fffdf8; text-shadow: 0 2px 0 rgba(29, 42, 68, 0.35), 0 5px 8px rgba(29, 42, 68, 0.3); }
+:root[data-design='paper'] .eid-ar { font-size: 4rem; line-height: 1.1; }
+:root[data-design='paper'] .eid-en { font-size: 2.2rem; }
+:root[data-design='paper'] .eid-avatar { box-shadow: none; }
+:root[data-design='paper'] .eid-sweets img { border-radius: 0; object-fit: contain; }

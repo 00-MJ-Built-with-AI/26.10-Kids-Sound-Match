@@ -31,7 +31,9 @@ import { resultPack } from './report/types';
 import { memoryReady, oddLevel, type MemoryNext, type OddLevel } from './report/levels';
 import { readyForMore, type NextLevel } from './report/practice';
 import { knownWords, wordEvidence, wordId } from './report/words';
+import { pic } from './design/pics';
 import {
+  animalPicture,
   characterUrl,
   forProfile,
   loadProfiles,
@@ -444,7 +446,7 @@ function Shell({
   const season = currentSeason(seasonPref);
   useEffect(() => {
     const root = document.documentElement;
-    const url = (name: string) => `url("${import.meta.env.BASE_URL}backgrounds/season-${name}.svg")`;
+    const url = (name: string) => `url("${pic(`backgrounds/season-${name}.svg`)}")`;
     root.style.setProperty('--season-eid', url('eid'));
     if (season) {
       root.setAttribute('data-season', season);
@@ -820,7 +822,7 @@ function Shell({
         ...(kind === 'sleep' || (kind === 'bedtime' && sleepPrefs.afterBedtime)
           ? { sleep: { sound: sleepPrefs.sound, minutes: sleepPrefs.minutes } }
           : {}),
-        ...((kind === 'turns' || kind === 'book' || kind === 'bedtime' || kind === 'story') && profile ? { avatar: { animal: profile.animal, color: profile.color, picture: characterUrl(profile) } } : {}),
+        ...((kind === 'turns' || kind === 'book' || kind === 'bedtime' || kind === 'story') && profile ? { avatar: { animal: profile.animal, color: profile.color, picture: characterUrl(profile) ?? animalPicture(profile) } } : {}),
         language: s.language,
         repeatIntervalSec: s.repeatIntervalSec,
         hints: s.hints,

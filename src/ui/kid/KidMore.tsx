@@ -1,3 +1,5 @@
+import { squarePicture } from '../../design/jigsaw';
+import { designNow } from '../../design/pics';
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { findLine, type Clip } from '../../audio/clips';
 import type { ArGender, LoadedItem, LoadedPack } from '../../content/types';
@@ -213,9 +215,11 @@ export function KidPuzzle(props: GameProps) {
     const count = cols * rows;
     const xs = shuffle(Array.from({ length: count }, (_, i) => i));
     const chosen = choosePictures([item])[item.key];
+    const own = item.images.find((a) => a.url === chosen);
+    if (designNow() && !chosen.startsWith('blob:')) void squarePicture(chosen, n).then((picture) => setRound((r) => (r && r.item === item && r.n === n ? { ...r, picture } : r)), () => undefined);
     setRound({
       item,
-      picture: item.images.find((a) => a.url === chosen)?.square ?? chosen,
+      picture: own?.square ?? chosen,
       n,
       pieces: xs.map((slot, i) => ({ slot, x: (100 / count) * i + 50 / count })),
     });
@@ -373,7 +377,7 @@ const SHAPE_ROUNDS: ShapeId[][] = [
 
 function Shape({ id, hole }: { id: ShapeId; hole?: boolean }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
+    <svg className="drawn" viewBox="0 0 100 100" aria-hidden="true">
       <path
         d={SHAPE_PATHS[id]}
         fill={hole ? '#5A3B2B' : SHAPE_COLOURS[id]}

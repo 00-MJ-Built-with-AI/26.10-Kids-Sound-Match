@@ -14,6 +14,9 @@ const S = {
   game2: { size: PHONE, set: { choiceCount: 2 }, play: 'start' }, game3: { size: PHONE, set: { choiceCount: 3 }, play: 'start' }, game4: { size: PHONE, set: { choiceCount: 4 }, play: 'start' }, game6: { size: PHONE, set: { choiceCount: 6 }, play: 'start' }, game10: { size: PHONE, set: { choiceCount: 10 }, play: 'start' },
   game3Side: { size: SIDE, set: { choiceCount: 3 }, play: 'start' }, game4Pc: { size: PC, set: { choiceCount: 4 }, play: 'start' }, game3Plain: { size: PHONE, set: { choiceCount: 3, cardNames: false }, play: 'start' }, game3Calm: { size: PHONE, set: { choiceCount: 3, eveningCalm: 0 }, play: 'start', calm: true },
   right: { size: PHONE, set: { choiceCount: 3 }, play: 'start', do: ['right', 380] }, wrong: { size: PHONE, set: { choiceCount: 3 }, play: 'start', do: ['wrong', 600] },
+  party: { size: PHONE, set: { questionsPerSession: 5, choiceCount: 2, repeatIntervalSec: 1 }, play: 'start', do: ['finish', 350] }, end: { size: PHONE, set: { questionsPerSession: 5, choiceCount: 2, repeatIntervalSec: 1 }, play: 'start', do: ['finish', 9000] }, partyPc: { size: PC, set: { questionsPerSession: 5, choiceCount: 2, repeatIntervalSec: 1 }, play: 'start', do: ['finish', 1500] },
+  gate: { size: PHONE, play: 'start', do: ['hold:.gate', 700] }, first: { size: PHONE, pin: false }, rest: { size: PHONE, play: 'start', js: "document.querySelector('.kid')" },
+  settingsLook: { size: PHONE, do: ['.town-door', 400, 'link:4', 900], full: true }, homeOpen: { size: PHONE, do: ['.town-door', 500], lang: 'ar' },
   menu: { size: PHONE, do: ['.town-card.pick', 900] }, settings: { size: PHONE, do: ['.town-door', 400, 'link:4', 900] }, report: { size: PHONE, do: ['.town-door', 400, 'link:0', 900] }, words: { size: PHONE, do: ['.town-door', 400, 'link:1', 900] },
 };
 const PLACE = { learn: ['lesson', 'variety', 'newone', 'verbs', 'showme', 'instructions', 'places', 'feelings'], songs: ['rhymes', 'sing', 'music', 'garden', 'story', 'mystory', 'book', 'daybook'], bed: ['bedtime', 'sleep', 'routine', 'potty'], together: ['talk', 'phrases', 'manners', 'sounds', 'bring', 'camera', 'point', 'actions', 'hunt', 'feel', 'turns'], her: ['peekaboo', 'paint', 'hide', 'cups', 'bubbles', 'care', 'explore', 'puzzle', 'shapes', 'big', 'opposites', 'count', 'missing', 'tidy', 'scene', 'memory', 'odd'] };
@@ -25,7 +28,7 @@ async function one(b, name) {
   const now = s.date ? `${s.date}T10:00:00` : s.hour !== undefined ? `2026-12-23T${s.hour}:00:00` : '2026-12-23T10:00:00';
   const settings = { look: 'now', language: 'both', uiLanguageOverride: s.lang ?? 'en', cardNames: true, choiceCount: 3, adaptive: false, ...s.set };
   await p.send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{const O=Date,t0=new O(${JSON.stringify(now)}).getTime()-O.now();window.Date=class extends O{constructor(...a){a.length?super(...a):super(O.now()+t0)}static now(){return O.now()+t0}};
-    if(!sessionStorage.getItem('seeded')){localStorage.clear();sessionStorage.setItem('seeded','1');localStorage.setItem('ksm.pin.v1',JSON.stringify({v:1,salt:'x',hash:'x'}));localStorage.setItem('ksm.profiles.v1',JSON.stringify({profiles:[{id:'p1',animal:'🦊',color:'#e76f51'}],activeId:'p1'}));localStorage.setItem('ksm.settings.v1',${JSON.stringify(JSON.stringify(settings))});localStorage.setItem('ksm.settings.v1.child.p1',${JSON.stringify(JSON.stringify(settings))});}
+    if(!sessionStorage.getItem('seeded')){localStorage.clear();sessionStorage.setItem('seeded','1');${s.pin === false ? '' : "localStorage.setItem('ksm.pin.v1',JSON.stringify({v:1,salt:'x',hash:'x'}));"}localStorage.setItem('ksm.profiles.v1',JSON.stringify({profiles:[{id:'p1',animal:'🦊',color:'#e76f51',arGender:'f'}],activeId:'p1'}));localStorage.setItem('ksm.settings.v1',${JSON.stringify(JSON.stringify(settings))});localStorage.setItem('ksm.settings.v1.child.p1',${JSON.stringify(JSON.stringify(settings))});}
     let full=null;Object.defineProperty(Document.prototype,'fullscreenElement',{configurable:true,get:()=>full});Element.prototype.requestFullscreen=function(){full=this;return Promise.resolve()};Document.prototype.exitFullscreen=()=>{full=null;return Promise.resolve()};})()` });
   await p.goto(`${BASE}/?design=${design}`);
   if (s.calm) await p.run(`document.documentElement.setAttribute('data-calm','')`);
@@ -35,12 +38,16 @@ async function one(b, name) {
   /** Past the sound check and the full-screen notice, as a parent would. */
   const into = async (ms = 4000) => { for (let t = 0; t < ms; t += 150) { if (await p.run(`Boolean(document.querySelector('.kid'))`)) return; if (await p.run(`Boolean(document.querySelector('.sound-check-art'))`)) await tap('.btn.primary'); await wait(150); } };
   if (s.play === 'start') { await tap('.bus,.start-btn'); await into(); await until('.option'); await wait(900); }
-  for (const d of s.do ?? []) {  if (typeof d === 'number') { await wait(Math.min(d, 400)); await into(300); await wait(d); } else if (d === 'right' || d === 'wrong') { // try the pictures until one is what we want
+  for (const d of s.do ?? []) {  if (typeof d === 'number') { await wait(Math.min(d, 400)); await into(300); await wait(d); } else if (d === 'finish') { // plays the whole game, right answers and wrong ones, to its party
+    for (let i = 0; i < 260 && !(await p.run(`Boolean(document.querySelector('.paper-party,.party,.scene,.end-screen'))`)); i++) { const keys = await p.run(`document.querySelector('.option.celebrate')?[]:[...document.querySelectorAll('.option[data-key]:not(.faded)')].map(e=>e.dataset.key)`); if (keys.length) await tap(`.option[data-key="${keys[i % keys.length]}"]`); await wait(200); }
+  } else if (d.startsWith?.('hold:')) { await p.run(`(()=>{const e=document.querySelector(${JSON.stringify(d.slice(5))});const r=e.getBoundingClientRect();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:r.x+20,clientY:r.y+20,pointerId:1}))})()`); await wait(3600); }
+  else if (d === 'right' || d === 'wrong') { // try the pictures until one is what we want
     const want = d === 'right' ? '.option.celebrate' : '.option.faded';
     for (let i = 0; i < 40 && !(await p.run(`Boolean(document.querySelector('${want}'))`)); i++) {
       const keys = await p.run(`[...document.querySelectorAll('.option[data-key]:not(.faded)')].map(e=>e.dataset.key)`);
       if (d === 'wrong' && (await p.run(`Boolean(document.querySelector('.option.celebrate'))`))) { await wait(400); continue; }
       await tap(`.option[data-key="${keys[i % keys.length]}"]`); await wait(220); } } else await tap(d); }
+  await p.run(`document.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager'})`); await wait(120);
   await p.run(`Promise.all([...document.images].map(i=>i.complete||new Promise(r=>{i.onload=i.onerror=r})))`); await wait(250);
   const info = await p.run(`(()=>{const o=[...document.querySelectorAll('.option')].map(e=>e.getBoundingClientRect()),broken=[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src.slice(-60)),wide=document.documentElement.scrollWidth-innerWidth;return {cover:o.length?Math.round(o.reduce((s,r)=>s+r.width*r.height,0)/innerWidth/innerHeight*100)+'%':undefined,tall:(document.documentElement.scrollHeight/innerHeight).toFixed(2),broken,wide}})()`);
   console.log(name.padEnd(12), [info.cover && `pictures ${info.cover}`, `${info.tall} screens`, info.wide > 0 && `TOO WIDE by ${info.wide}`, info.broken.length && `BROKEN ${info.broken.slice(0, 4)}`].filter(Boolean).join(', '));
@@ -48,5 +55,5 @@ async function one(b, name) {
   const h = s.full ? await p.run('document.documentElement.scrollHeight') : 0; if (h) { await p.size(s.size[0], h); await wait(300); }
   await p.shot(path.join(out, `${name}.webp`)); await p.close();
 }
-const todo = [...names], t0 = Date.now(), workers = Array.from({ length: Math.min(4, todo.length) }, async () => { const b = await launch(); for (let n = todo.shift(); n; n = todo.shift()) await Promise.race([one(b, n).catch((e) => console.log(n, 'failed', String(e.message).slice(0, 160))), wait(25000).then(() => console.log(n, 'gave up'))]); await b.close(); });
+const todo = [...names], t0 = Date.now(), workers = Array.from({ length: Math.min(4, todo.length) }, async () => { const b = await launch(); for (let n = todo.shift(); n; n = todo.shift()) { let late; await Promise.race([one(b, n).catch((e) => console.log(n, 'failed', String(e.message).slice(0, 160))), new Promise((r) => (late = setTimeout(() => r(console.log(n, 'gave up')), 70000)))]); clearTimeout(late); } await b.close(); });
 await Promise.all(workers); console.log(`${names.length} shots, ${((Date.now() - t0) / 1000).toFixed(0)}s`); process.exit(0);

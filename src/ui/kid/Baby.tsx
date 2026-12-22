@@ -86,7 +86,7 @@ export function Baby({ mood, doing, no }: { mood: BabyNeed | null; doing: BabyCa
   const holding = doing === 'rattle';
 
   return (
-    <svg className={`baby-svg${no ? ' no' : ''}${doing ? ` doing-${doing}` : ''}${need ? ` need-${need}` : ''}`} viewBox="0 0 400 400" aria-hidden="true">
+    <svg className={`drawn baby-svg${no ? ' no' : ''}${doing ? ` doing-${doing}` : ''}${need ? ` need-${need}` : ''}`} viewBox="0 0 400 400" aria-hidden="true">
       {/* around the baby: weather, a window, a pram */}
       {need === 'cold' && (
         <g className="baby-snow" fill="none" stroke="#9CC9F2" strokeWidth="4" strokeLinecap="round">

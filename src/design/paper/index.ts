@@ -1,5 +1,6 @@
 import '../roles.css';
 import './paper.css';
+import './drawn.css';
 import type { DesignKit } from '../kit';
 import { Home } from './Home';
 import { Bunny } from './parts';

@@ -54,17 +54,17 @@ Each has its own material, light, lettering, layout and way of moving. Someone s
 - **Game screen:** two to four big objects sitting on the studio floor with real shadows. Press: it squashes. Right: it hops and lands with weight. Movement runs at 12 steps a second, like stop-motion, for character animation only.
 - **Home:** a round clay table seen from above at an angle, with a toy for each group of games. Bunny is a clay figure with real poses, not one picture tilted.
 
-### 3. Lantern Garden (`lantern`)
+### 3. Cartoon World (`cartoon`, عالم الكرتون)
 
-**Idea:** a courtyard garden at blue hour, lit by coloured glass lanterns. It takes its patterns from Arabic geometric art, and it is the design where Arabic leads.
+Chosen by the parent on 23 December 2026 in place of Lantern Garden, which felt too close to Paper Town.
 
-- **Material:** coloured glass held in thin dark metal, pierced brass, glazed tile, still water that reflects. Light comes from inside the things she can touch, so whatever glows is tappable.
-- **Colour:** night blue `#10204A`, deep teal `#0E5A63`, pomegranate `#C72C48`, saffron `#FFB52E`, glass green `#2FB67C`, moon `#FFF3CF`. Dark surroundings, warm bright subjects. It must feel cosy and safe, never spooky: open sky, warm windows, soft plants, no black.
-- **Pattern:** real eight-fold and twelve-fold star patterns constructed by code from their geometry, with lines that join correctly at the edges. Use them on frames, floors and lantern sides, and leave plain space around them.
-- **Lettering:** Reem Kufi for titles and words, Readex Pro for parent text. Arabic is set first and larger; English supports it.
-- **Her pictures:** each thing sits in an arched glass lantern, brightly and evenly lit so its true colours show.
-- **Game screen:** two to four hanging lanterns. Asking a question warms them all equally. A right answer blooms with light that spills over the courtyard; a wrong one swings gently and settles.
-- **Home:** a courtyard with arched doorways, one per group of games. Bunny carries a small lantern. Parent screens use a light version of the palette (moon background, teal ink) so they stay readable by day.
+**Idea:** a bright inked cartoon that she steps into. Drawings only, no photos.
+
+- **Recipe:** `tools/looks/toon.js`. A dark aubergine line `#2B1440` that swells on the shaded side, one crisp shadow, a highlight. Characters are inked; the scenery behind them has no line, so what can be tapped stands out.
+- **Lettering:** Baloo Bhaijaan 2 and Baloo 2, fat and inked. Readex Pro for parent text.
+- **Her pictures:** every word drawn in the same hand, with friendly faces on the animals only.
+- **Home:** one big tree with an animal friend for each group of games, and Bunny beside Start.
+- The four agreed pictures are in `docs/redesign/frames/cartoon-*.webp`.
 
 ## Rules that protect her learning
 
@@ -83,7 +83,7 @@ The artwork decides whether this succeeds, so build the picture-making tools fir
 - **Render, then ship pictures.** Build each design's objects and scenes as high-quality renders on this PC (it has an RTX 4070), then save them as WebP or AVIF at 2x and 3x with transparent layers. The phone moves finished layers around with `transform` and `opacity`; it doesn't run live blurs, SVG filters or 3D.
 - **Paper:** draw layers as shapes, then render edges, fibre and stacked shadows in a headless browser.
 - **Clay:** model with smooth-blended signed distance fields or three.js, and render offline with soft area lights, many samples and one shared scene file.
-- **Lantern:** construct the geometry in code, then render glass colour, metal and glow offline.
+- **Cartoon:** draw through `tools/looks/toon.js`, offline, and ship the finished pictures.
 - **One recipe per design.** Camera, light, palette, edge and shadow live in one file. Every picture goes through it, so consistency comes from the tool and not from care.
 - **People** are drawn by `tools/art/child-lib.mjs` and `people-lib.mjs`. Give each design its own version of the child, the family and Bunny, with several real poses each: idle, listening, pointing, cheering, thinking, sleeping.
 - **Cover everything.** Write a script that lists, for each design, every word, game tile, scene, icon, sticker and season decoration, and whether it has art. Photo cut-outs exist for 287 cards and 3D pictures for 223. Packs such as actions, body, care, family, feelings, jobs, learn, manners, routine and shapes have only outlined drawings and need new art in every design. Finish when the list shows no gaps.
@@ -113,7 +113,7 @@ The artwork decides whether this succeeds, so build the picture-making tools fir
 2. **Style frames.** For each design, make three finished frames at 412 x 892 with final-quality art: Home, a three-picture animal game, and the celebration. Set one of each three in Arabic. Put all nine on one page beside the current screens. Critique them with the list below, then rebuild the weakest, at least twice.
 3. **Show the parent the page and stop.** This is the only planned stop. Ask what they like and dislike in each design. All three go ahead; the answers steer them.
 4. **Tokens and structure**, with the older looks still working and the tests passing.
-5. **Paper Town in full, then Clay Studio, then Lantern Garden.** For each: art pipeline, all art, signature screens, every other game and parent screen, seasons (Ramadan and Eid), Evening calm, tablet and computer. Commit in working steps, and publish a design only when it is complete, so that nobody meets a half-finished look on the live app.
+5. **Paper Town in full, then Clay Studio, then Cartoon World.** For each: art pipeline, all art, signature screens, every other game and parent screen, seasons (Ramadan and Eid), Evening calm, tablet and computer. Commit in working steps, and publish a design only when it is complete, so that nobody meets a half-finished look on the live app.
 6. **Final pass** across all three together.
 
 ## How to judge your own work

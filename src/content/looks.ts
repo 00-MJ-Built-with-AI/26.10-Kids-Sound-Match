@@ -1,4 +1,4 @@
-import type { Look } from '../settings/settings';
+import { isDesign, type Design, type Look } from '../settings/settings';
 import type { LoadedItem, LoadedPack, ResolvedAsset } from './types';
 
 /** A parent's own picture is never redrawn by a look. */
@@ -11,6 +11,7 @@ const builtInPhoto = (a: ResolvedAsset) => Boolean(a.photo) && !a.url.startsWith
  */
 function itemFor(item: LoadedItem, look: Look): LoadedItem {
   const next = (() => {
+    if (isDesign(look)) return designItem(item, look);
     if (look === 'sticker') {
       return { ...item, images: item.images.map((a) => (a.art?.sticker ? { ...a, url: a.art.sticker, square: a.url } : a)) };
     }
@@ -29,6 +30,19 @@ function itemFor(item: LoadedItem, look: Look): LoadedItem {
     return item;
   })();
   return item.prompts ? { ...next, prompts: item.prompts.map((p) => itemFor(p, look)) } : next;
+}
+
+/**
+ * A complete design has its own picture for every word. Paper Town keeps photos and drawings apart, as
+ * they are; in Clay Studio and Cartoon World everything is one kind, so any words can share a screen.
+ * Two pictures of one word can share a model, so each is kept once.
+ */
+function designItem(item: LoadedItem, design: Design): LoadedItem {
+  const redraw = (list: readonly ResolvedAsset[]) => {
+    const seen = new Set<string>();
+    return list.map((a) => (a.art?.[design] && !a.url.startsWith('blob:') ? { ...a, url: a.art[design]!, square: a.url, ...(design === 'paper' ? {} : { photo: false }) } : a)).filter((a) => !seen.has(a.url) && seen.add(a.url));
+  };
+  return { ...item, images: redraw(item.images), ...(item.drawings ? { drawings: redraw(item.drawings) } : {}) };
 }
 
 /** The packs with each card's pictures for this look. */

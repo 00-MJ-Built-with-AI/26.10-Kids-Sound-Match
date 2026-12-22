@@ -70,10 +70,11 @@ export async function loadContent(opts: LoadOptions): Promise<LoadedContent> {
   };
 
   // The same picture for the looks that redraw it: assets/looks/<look>/<pack>/<name>.webp (Settings > Look).
-  const lookArt = (assetPath: string): { art?: { sticker?: string; puffy?: string } } => {
-    const art: { sticker?: string; puffy?: string } = {};
-    for (const look of ['sticker', 'puffy'] as const) {
-      const file = assetPath.replace(/^packs\//, `looks/${look}/`).replace(PHOTO_FILE, '.webp');
+  const lookArt = (assetPath: string): Pick<ResolvedAsset, 'art'> => {
+    const art: { -readonly [K in keyof NonNullable<ResolvedAsset['art']>]: string } = {};
+    for (const look of ['sticker', 'puffy', 'paper', 'clay', 'cartoon'] as const) {
+      const words = look === 'sticker' || look === 'puffy' ? '' : 'words/';
+      const file = assetPath.replace(/^packs\//, `looks/${look}/${words}`).replace(/\.\w+$/, '.webp');
       if (realFiles.has(file)) art[look] = `${opts.baseUrl}assets/${encodePath(file)}`;
     }
     return Object.keys(art).length ? { art } : {};
@@ -119,7 +120,7 @@ export async function loadContent(opts: LoadOptions): Promise<LoadedContent> {
         const paths = itemPictures(item).map(itemAssetPath);
         // Built-in photos (.jpg / .webp) count as photos, like a parent's own: a screen shows photos
         // only when every picture on it has one.
-        const pictures = paths.map(usable).filter(isAsset).map((a) => (a.real && PHOTO_FILE.test(a.path) ? { ...a, photo: true, ...lookArt(a.path) } : a));
+        const pictures = paths.map(usable).filter(isAsset).map((a) => (a.real ? { ...a, ...(PHOTO_FILE.test(a.path) ? { photo: true } : {}), ...lookArt(a.path) } : a));
         const photos = pictures.filter((a) => a.real);
         const drawing = item.drawing ? usable(itemAssetPath(item.drawing)) : null;
         const point = pointLines(item, (p) => resolve(itemAssetPath(p)));
@@ -138,7 +139,7 @@ export async function loadContent(opts: LoadOptions): Promise<LoadedContent> {
           picturePath: itemAssetPath(item.image ?? item.images![0]),
           arFeminine: arabicFeminine(item),
           ...(point ? { point } : {}),
-          ...(drawing?.real ? { drawings: [drawing] } : {}),
+          ...(drawing?.real ? { drawings: [{ ...drawing, ...lookArt(drawing.path) }] } : {}),
         };
       });
 

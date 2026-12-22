@@ -54,8 +54,16 @@ export const MODES = ['SOUND_AND_NAME', 'SOUND_ONLY', 'NAME_ONLY'] as const;
 export const GAME_LANGUAGES = ['ar', 'en', 'both', 'both_en'] as const;
 export const PLAY_MINUTES = [0, 5, 10, 15, 20, 30] as const;
 export type PlayMinutes = (typeof PLAY_MINUTES)[number];
-export const LOOKS = ['now', 'sticker', 'storybook', 'puffy', 'bunny'] as const;
+/** The complete designs (December 2026): their own layouts, pictures and lettering. See docs/redesign/PLAN.md. */
+export const DESIGNS = ['paper', 'clay', 'cartoon'] as const;
+export type Design = (typeof DESIGNS)[number];
+/** The designs a parent can choose. One joins only when every screen of it is finished. */
+export const READY_DESIGNS: readonly Design[] = [];
+/** The looks before them: new colours and pictures over the first layout. */
+export const OLDER_LOOKS = ['now', 'sticker', 'storybook', 'puffy', 'bunny'] as const;
+export const LOOKS = [...OLDER_LOOKS, ...DESIGNS] as const;
 export type Look = (typeof LOOKS)[number];
+export const isDesign = (look: Look): look is Design => (DESIGNS as readonly string[]).includes(look);
 export const EVENING_CALM = [0, 18, 19, 20] as const;
 export type EveningCalm = (typeof EVENING_CALM)[number];
 /** Evening calm ends at this hour in the morning. */

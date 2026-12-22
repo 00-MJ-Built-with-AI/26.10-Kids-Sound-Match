@@ -558,3 +558,12 @@ Interview answers: bundle the camera model (approved download); the camera speak
 - Emoji pictures depend on the phone's emoji font. The donkey (a 2022 emoji) is dropped automatically on phones that can't draw it.
 - A release build (`npm run build`) shows "Nothing to play yet" until real pictures and name recordings exist, as the spec requires.
 - The 23 photos from `Test-1` (cat, dog, duck) may be from the web. Confirm you're allowed to use them before publishing or releasing; the Dress and Glasses photos were skipped (no such animals).
+
+## 23 December 2026: the three designs are confirmed
+
+- The parent confirmed all three: **Paper Town** (real photos), **Clay Studio** (clay models, not photos) and
+  **Cartoon World** (drawings). Built in that order. Lantern Garden is dropped.
+- Progress is kept in `docs/redesign/PLAN.md`.
+- First step done, with nothing visible changed: every fixed colour, shadow, corner and text size in `styles.css`
+  now comes from `src/ui/theme/tokens.css`. All 5,160 rules were compared with the old file and are identical.
+- A design appears in Settings only when it is in `READY_DESIGNS` (`src/settings/settings.ts`). None is yet.

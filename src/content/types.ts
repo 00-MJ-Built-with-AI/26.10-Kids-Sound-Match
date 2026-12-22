@@ -179,7 +179,7 @@ export interface ResolvedAsset {
   /** A photo (a parent's own, or a photo in a My packs item), as opposed to a drawing. */
   readonly photo?: boolean;
   /** A built-in photo redrawn for the looks that have their own pictures (Settings > Look). */
-  readonly art?: { readonly sticker?: string; readonly puffy?: string };
+  readonly art?: { readonly sticker?: string; readonly puffy?: string; readonly paper?: string; readonly clay?: string; readonly cartoon?: string };
   /** The square photo behind a cut-out sticker: the jigsaw needs a square picture. */
   readonly square?: string;
 }

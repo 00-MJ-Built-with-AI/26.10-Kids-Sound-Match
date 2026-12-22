@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three new looks</title>
-<meta name="claude:search" content="A design review page for a toddler's sound and picture game. It shows three complete new visual styles, cut paper, modelled clay and glass lanterns, each with a home screen, a three-picture game and a celebration, next to the screens as they are today. The reader taps any phone to see it full size and decides what they like and dislike. Style frames, mood board, before and after.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Fredoka:wght@500;600&family=Reem+Kufi:wght@600&family=Readex+Pro:wght@400;600&display=swap">
+<meta name="claude:search" content="A design review page for a toddler's sound and picture game. It shows three complete new visual styles, cut paper, modelled clay and an inked cartoon, each with a home screen, a three-picture game and a celebration, next to the screens as they are today. The reader taps any phone to see it full size and decides what they like and dislike. Style frames, mood board, before and after.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Fredoka:wght@500;600&family=Baloo+2:wght@800&family=Baloo+Bhaijaan+2:wght@800&family=Readex+Pro:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -20,12 +20,14 @@ img{display:block;width:100%;height:auto;aspect-ratio:412/892;object-fit:cover;o
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px);margin-top:28px;align-items:start}
 .row span{display:block;margin-top:10px;font-size:15px}
 .top{background:#F6A81C;padding-bottom:0;overflow:hidden}
-.top .row{margin-bottom:-9%;align-items:end}
+.top .row{margin-top:clamp(34px,7vw,84px);margin-bottom:-9%;align-items:end}
 .top .row button:nth-child(2){transform:translateY(-5%)}
 .now{background:#fff}
 .paper{background:#8CCBE8}.paper h2{font-family:Lalezar;font-weight:400}
 .clay{background:#FF9C8C;color:#2A2350}.clay h2{font-family:Fredoka;font-weight:600}
-.lantern{background:#10204A;color:#FFF3CF}.lantern h2{font-family:'Reem Kufi';font-weight:600}
+.cartoon{background:#5136C9;color:#fff}.cartoon h2{font-family:'Baloo 2','Baloo Bhaijaan 2';font-weight:800}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,28px)}
+@media(max-width:720px){.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 40px}
 .ask{background:#FBFBF7}.ask ol{padding-inline-start:22px;max-width:66ch}.ask li{margin-bottom:10px}
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}
@@ -35,12 +37,12 @@ dialog button{cursor:zoom-out}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <section class="top"><div class="in"><h1>Three new looks for her game</h1>
-<p>The same game in three materials: cut paper, modelled clay and glass lanterns. Tap any phone to see it full size.</p><div class="row" data-f="paper-game,clay-game,lantern-game" data-n="Paper Town game,Clay Studio game,Lantern Garden game"></div></div></section>
+<p>The same game drawn three ways: cut paper, modelled clay and a cartoon. The cartoon is new, and replaces Lantern Garden. Tap any phone to see it full size.</p><div class="row" data-f="paper-game,clay-game,cartoon-game" data-n="Paper Town game,Clay Studio game,Cartoon World game"></div></div></section>
+<section class="cartoon"><div class="in"><h2>Cartoon World <bdi lang="ar">عالم الكرتون</bdi></h2><div class="two"><p>New. Everything is drawn as a cartoon, with ink lines, bright colours and big happy faces. There are no photos in this one.</p><p>On Home, she taps a friend instead of a building: the owl is Learn, the sleeping bear is Bedtime, the frog is Songs. In the game, each animal has its own comic panel. A right answer sets off a cartoon party.</p></div><div class="row four" data-f="cartoon-homeEn,cartoon-homeAr,cartoon-game,cartoon-celebrate" data-n="Home,Home in Arabic,Game,Right answer"></div></div></section>
 <section class="now"><div class="in"><h2>Today</h2><p>Small pictures inside white cards, on a drawn sky. Home runs to seven phone screens.</p><div class="row" data-f="now-home,now-game,now-celebrate" data-n="Home (top part),Game,Right answer"></div></div></section>
 <section class="paper"><div class="in"><h2>Paper Town</h2><div class="two"><p>A little theatre cut from coloured paper, lit by one lamp. Her photos become cut-outs that stand in the scene. Bunny is a paper puppet with pinned arms, and the bus is the Start button.</p><p>In the game, a right answer will pop up like a page in a pop-up book. A wrong one will bend and spring back.</p></div><div class="row" data-f="paper-homeEn,paper-game,paper-celebrate" data-n="Home,Game in Arabic,Right answer"></div></div></section>
 <section class="clay"><div class="in"><h2>Clay Studio</h2><div class="two"><p>Everything is modelled in soft clay and photographed under big studio lights. Each toy on the table opens a group of games, and names are pressed into the clay.</p><p>These animals are models, not photos. They are the friendliest of the three and the least like the real animal.</p></div><div class="row" data-f="clay-homeEn,clay-game,clay-celebrate" data-n="Home,Game,Right answer in Arabic"></div></div></section>
-<section class="lantern"><div class="in"><h2>Lantern Garden <bdi lang="ar">حديقة الفوانيس</bdi></h2><div class="two"><p>A courtyard at dusk, lit by the things she can touch. Whatever glows can be tapped. The star patterns are built from real eight-point and twelve-point geometry, and Arabic leads.</p><p>Her photos stand in lit lanterns, so their true colours show. Parent screens will use a light, daytime version.</p></div><div class="row" data-f="lantern-homeAr,lantern-game,lantern-celebrate" data-n="Home in Arabic,Game,Right answer"></div></div></section>
-<section class="ask"><div class="in"><h2 style="font-family:Lalezar;font-weight:400">What I need from you</h2><p>All three will be built in full, and you will switch between them in Settings. Your answers steer the details.</p><ol><li>In each look, what do you like, and what do you dislike?</li><li>Which one should I finish first?</li><li>In Clay Studio, are you happy for her to learn from clay animals, or should the photos stay there too?</li></ol><p>These are finished pictures of the screens, not the working app yet.</p></div></section>
+<section class="ask"><div class="in"><h2 style="font-family:Lalezar;font-weight:400">What I need from you</h2><p>All three will be built in full, and you will switch between them in Settings. The first question is the one I am waiting for.</p><ol><li>Is Cartoon World right as the third look? Is there anything you would change?</li><li>Which look should I finish first?</li><li>In Clay Studio, are you happy for her to learn from clay animals, or should the photos stay there too?</li></ol><p>These are finished pictures of the screens, not the working app yet.</p></div></section>
 <dialog id="big" aria-label="Full size screen"><button type="button" id="shut"><img alt=""></button></dialog>
 <script>{
 const big=document.getElementById('big'),pic=big.querySelector('img');

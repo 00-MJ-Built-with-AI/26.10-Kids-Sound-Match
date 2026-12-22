@@ -509,6 +509,11 @@ Interview answers: bundle the camera model (approved download); the camera speak
   The brief is `docs/REDESIGN-PROMPT.md`; the older looks stay until the parent says to delete them.
 - Style frames and the page comparing them with today's screens are in `docs/redesign`. They are pictures, made by
   `tools/looks` (`sh tools/looks/frames.sh docs/redesign/frames`). The app itself has not changed yet.
+- 23 December 2026: the parent likes the designs but finds Lantern Garden too close to Paper Town, and asked for a
+  cartoon as the third one. **Cartoon World** (`cartoon`) is proposed in its place: ink lines, drawn characters and no
+  photos; on Home each group of games is a friend (owl, sleeping bear, toy box, puppy and kitten, frog); the game is
+  three comic panels. Its frames are on the comparison page. It is not confirmed yet, so the Lantern Garden files stay
+  in `tools/looks` and the brief still describes it. Its drawing tool is `tools/looks/toon.js`.
 - Lalezar, Readex Pro and Reem Kufi (SIL Open Font License) are packed for these designs.
 - Every change is pushed to GitHub as it is made. A design stays out of Settings until it is complete.
 

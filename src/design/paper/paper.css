@@ -316,7 +316,7 @@
 :root[data-design='paper'] .point-skip { background: url('/assets/looks/paper/ui/disc-white.webp') center / 114%; color: var(--ink); }
 
 /* Bunny looks in to cheer */
-:root[data-design='paper'] .mascot-cheer { width: clamp(96px, 26vmin, 190px); }
+:root[data-design='paper'] div.mascot-cheer { width: clamp(96px, 26vmin, 190px); }
 :root[data-design='paper'] .kid:has(.paper-party, .paper-night) div.mascot-cheer { display: none; }
 :root[data-design='paper'] .mascot { transform: none; }
 

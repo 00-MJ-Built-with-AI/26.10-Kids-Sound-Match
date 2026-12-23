@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import type { LoadedPack } from '../../content/types';
+import { designNow } from '../../design/pics';
 import { useI18n } from '../../i18n/I18n';
 import { activeGroup, groupPlayable, pickPatch } from '../../settings/quickPick';
 import type { Look, Settings } from '../../settings/settings';
@@ -39,6 +40,7 @@ import { choosePictures } from './layout';
 import { AlbumIcon } from './Stickers';
 import { FindReal, type FindRealAsk } from './FindReal';
 import { MenuGrid } from './KidMenu';
+import { gamePicture } from '../parent/games';
 import type { RealThing } from '../../content/realThings';
 
 /** What the end screen's quick picker can offer, from App. */
@@ -275,7 +277,7 @@ function QuickPicker({ packs, settings, kind, available, onPlay, onClose }: Pick
               className={game === g.id ? 'qp-game on' : 'qp-game'}
               onClick={() => setGame(g.id)}
             >
-              <span className="qp-game-icon">{g.icon}</span>
+              <span className="qp-game-icon">{designNow() ? <img src={gamePicture(g.id)} alt="" loading="lazy" /> : g.icon}</span>
               <span>{g.label}</span>
             </button>
           ))}

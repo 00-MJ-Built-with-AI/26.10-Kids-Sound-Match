@@ -29,7 +29,7 @@ export async function word(from, { size = 460, lw = 9 } = {}) {
   if (/backgrounds\//.test(from)) return view(from);
   if (/letters\/letter_/.test(from)) return letter(from, size);
   const id = from.replace(/^packs\//, '').replace(/\.\w+$/, ''); if (BY_HAND[id]) return { shots: trim([byHand(BY_HAND[id], size, lw)]), sec: 0, quality: 0.8 };
-  const s = await wordPieces(from), o = { size, lw, ...spot(id) }; if (/shapes\//.test(from)) o.own = () => un('#3D6BFF');
+  const s = await wordPieces(from), o = { size, lw, ...spot(id) }; if (/shapes\//.test(from)) o.own = () => un('#3D6BFF'); if (id === 'animals/bee') o.own = (p) => (p.fill?.[0] > 200 && p.fill[2] < 110 ? un('#FFC72E') : null);
   const shots = []; for (let f = 0; f < s.frames; f++) shots.push(ink(s, f, o));
   return { shots: trim(shots), sec: s.sec, quality: 0.8 };
 }

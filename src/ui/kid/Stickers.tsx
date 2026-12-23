@@ -175,5 +175,5 @@ function homeSpot(id: string): { x: number; y: number } {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
   h >>>= 0;
-  return { x: 4 + (h % 1000) / 1000 * 80, y: 8 + ((h >>> 10) % 1000) / 1000 * 70 };
+  return { x: 4 + (h % 1000) / 1000 * 72, y: 8 + ((h >>> 10) % 1000) / 1000 * 68 };
 }

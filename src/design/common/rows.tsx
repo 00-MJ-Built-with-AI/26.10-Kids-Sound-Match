@@ -3,12 +3,20 @@ import { layoutRows, useBoxSize } from '../../ui/kid/layout';
 import type { StageProps } from '../kit';
 import { NameWords } from './names';
 
+/** The whole question: its width, the height of one row, and how many rows and columns there are. */
+export interface Box {
+  w: number;
+  h: number;
+  rows: number;
+  cols: number;
+}
+
 interface Props extends StageProps {
   /** Names the classes: 'paper' gives paper-stage, paper-row and so on. */
   kind: string;
   style?: CSSProperties;
   /** The ground of a row, drawn behind its things or in front of them. y: where their feet are. */
-  behind?: (row: number, y: number, size: number) => ReactNode;
+  behind?: (row: number, y: number, size: number, box: Box) => ReactNode;
   front?: (row: number, y: number, size: number) => ReactNode;
   /** What carries a name beside a big picture. */
   sign: ReactNode;
@@ -23,13 +31,26 @@ interface Props extends StageProps {
 export function QuestionRows({ options, pictures, names, stateOf, celebrated, onTap, kind, style, behind, front, sign, pop }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const box = useBoxSize(ref);
-  const n = options.length, upright = box.h >= box.w, single = upright && n <= 3;
+  const n = options.length,
+    upright = box.h >= box.w,
+    single = upright && n <= 3;
   const rows = single ? options.map((_, i) => [i]) : layoutRows(n, upright ? 'portrait' : 'landscape');
-  const cols = Math.max(...rows.map((r) => r.length)), rowH = box.h / rows.length;
-  const label = names && !single ? Math.max(30, Math.min(54, rowH * 0.17)) : 0, foot = Math.max(10, rowH * 0.07);
+  const cols = Math.max(...rows.map((r) => r.length)),
+    rowH = box.h / rows.length;
+  const label = names && !single ? Math.max(30, Math.min(54, rowH * 0.17)) : 0,
+    foot = Math.max(10, rowH * 0.07);
   const size = Math.floor(Math.min(rowH - label - foot + (single ? 6 : 0), box.w / cols - 18, single ? box.w * 0.62 : Infinity));
   const thing = (key: string) => (
-    <button type="button" key={key} className={`option stand${stateOf(key)}`} style={{ width: size, height: size }} data-key={key} tabIndex={-1} aria-hidden="true" onPointerDown={() => onTap(key)}>
+    <button
+      type="button"
+      key={key}
+      className={`option stand${stateOf(key)}`}
+      style={{ width: size, height: size }}
+      data-key={key}
+      tabIndex={-1}
+      aria-hidden="true"
+      onPointerDown={() => onTap(key)}
+    >
       <img src={pictures[key]} alt="" draggable={false} />
       {celebrated(key) && pop(size)}
     </button>
@@ -41,10 +62,11 @@ export function QuestionRows({ options, pictures, names, stateOf, celebrated, on
           const ground = Math.round((r + 1) * rowH - foot - label);
           return (
             <div key={r} className={`${kind}-row`} style={{ zIndex: r }}>
-              {behind?.(r, ground, size)}
+              {behind?.(r, ground, size, { w: box.w, h: rowH, rows: rows.length, cols: row.length })}
               <div className={`${kind}-things`} style={{ top: ground - size + 5, height: size }}>
                 {row.map((i) => {
-                  const key = options[i], name = names?.[key];
+                  const key = options[i],
+                    name = names?.[key];
                   if (!name) return thing(key);
                   return single ? (
                     <div key={key} className={`${kind}-pair${r % 2 ? ' flip' : ''}`}>
@@ -77,8 +99,23 @@ export function Pop({ size, src, className }: { size: number; src: (i: number) =
   return (
     <span className={className}>
       {Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * Math.PI * 2 + 0.2, d = size * (0.5 + (i % 3) * 0.09);
-        return <img key={i} src={src(i)} alt="" style={{ '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d}px`, '--turn': `${(i % 2 ? -1 : 1) * 200}deg`, width: Math.max(22, size * 0.14) } as CSSProperties} />;
+        const a = (i / 12) * Math.PI * 2 + 0.2,
+          d = size * (0.5 + (i % 3) * 0.09);
+        return (
+          <img
+            key={i}
+            src={src(i)}
+            alt=""
+            style={
+              {
+                '--dx': `${Math.cos(a) * d}px`,
+                '--dy': `${Math.sin(a) * d}px`,
+                '--turn': `${(i % 2 ? -1 : 1) * 200}deg`,
+                width: Math.max(22, size * 0.14),
+              } as CSSProperties
+            }
+          />
+        );
       })}
     </span>
   );

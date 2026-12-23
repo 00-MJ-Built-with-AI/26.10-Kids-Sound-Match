@@ -1,0 +1,494 @@
+/* Cartoon World: thick ink, bright flat paint and big glossy letters; every game a page of a comic. Loaded only for a child who uses it. */
+@font-face { font-family: 'Toon Icons'; src: url('/assets/looks/cartoon/icons.woff') format('woff'); font-display: block; unicode-range: U+2139,U+2190,U+2191,U+2192,U+2193,U+21B6,U+23F1,U+23F9,U+25A0,U+25B6,U+25CF,U+2600,U+2601,U+2605,U+266A,U+266B,U+2699,U+2702,U+270D,U+270E,U+2713,U+2715,U+2726,U+2728,U+2B50,U+1F30A,U+1F319,U+1F31F,U+1F327,U+1F331,U+1F333,U+1F337,U+1F381,U+1F382,U+1F388,U+1F389,U+1F393,U+1F399,U+1F39E,U+1F3A7,U+1F3A8,U+1F3B5,U+1F3B9,U+1F3C3,U+1F442,U+1F446,U+1F466,U+1F467,U+1F46A,U+1F48C,U+1F49B,U+1F4A1,U+1F4AC,U+1F4C1,U+1F4C5,U+1F4CA,U+1F4CB,U+1F4D6,U+1F4DA,U+1F4E4,U+1F4F7,U+1F504,U+1F50A,U+1F512,U+1F513,U+1F5A8,U+1F5BC,U+1F5D1,U+1F5E3,U+1F600,U+1F642,U+1F6E4,U+1F91D,U+1F941,U+1F98B,U+1F9D1,U+1F9D2,U+1F9F8,U+1FA7A, U+FE0F; }
+@font-face { font-family: 'Toon Text'; src: url('/assets/looks/fonts/readex-pro-latin.woff2') format('woff2'); font-weight: 200 700; font-display: swap; unicode-range: U+0000-02FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Toon Text'; src: url('/assets/looks/fonts/readex-pro-arabic.woff2') format('woff2'); font-weight: 200 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
+:root[data-design='cartoon'] {
+  /* Roles */
+  --page: #dff3ff; --surface: #ffffff; --surface-2: #fff6dd; --ink: #2b1440; --muted: #64517a; --line: #dccdea; --on-strong: #ffffff; --night: #2a2577; --shade: #1a0c2b;
+  --main: #3355e0; --main-soft: #e0e8ff; --main-deep: #2238a8;
+  --accent: #d42c3c; --accent-soft: #ffe2e2; --accent-deep: #a31528;
+  --danger: #b3122f; --danger-soft: #ffdfe4; --danger-deep: #860a22;
+  --leaf: #117a4b; --leaf-soft: #d5f6e2; --leaf-deep: #0b5a37;
+  --pink: #ff7fb0; --pink-soft: #ffe3ee; --pink-deep: #b02266;
+  --sky: #36b6f5; --sky-soft: #dbf3ff; --sky-deep: #0b5f92;
+  --sun: #ffd02e; --sun-soft: #fff2bf; --sun-deep: #7d4c00;
+  --violet: #8c5bf0; --violet-soft: #ede4ff; --violet-deep: #5a2fb8;
+  --round-s: 12px; --round-m: 16px; --round-l: 22px; --round-full: 999px;
+  /* Ink, not soft shadow: things stand off the page by a solid edge. */
+  --line-ink: #2b1440;
+  --depth-1: 0 0 0 2px var(--line-ink), 0 3px 0 1.5px var(--line-ink);
+  --depth-2: 0 0 0 2.5px var(--line-ink), 0 5px 0 2px var(--line-ink);
+  --depth-3: 0 0 0 3px var(--line-ink), 0 7px 0 2.5px var(--line-ink);
+  --text-1: 0.78rem; --text-2: 0.9rem; --text-3: 1rem; --text-4: 1.14rem; --text-5: 1.42rem; --text-6: 1.9rem; --text-7: 2.8rem;
+  /* Lettering. The icons are characters of a font of their own, so every one is inked too. */
+  --title: 'Toon Icons', 'KSM Round', Tahoma, sans-serif;
+  --font: 'Toon Icons', 'Toon Text', system-ui, 'Segoe UI', Roboto, 'Noto Sans Arabic', Tahoma, sans-serif;
+  --emoji: 'Toon Icons', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  /* Letters with an ink outline all round and an ink edge below. */
+  --inked: 0.085em 0.000em 0 var(--line-ink), 0.079em 0.033em 0 var(--line-ink), 0.060em 0.060em 0 var(--line-ink), 0.033em 0.079em 0 var(--line-ink), 0.000em 0.085em 0 var(--line-ink), -0.033em 0.079em 0 var(--line-ink), -0.060em 0.060em 0 var(--line-ink), -0.079em 0.033em 0 var(--line-ink), -0.085em 0.000em 0 var(--line-ink), -0.079em -0.033em 0 var(--line-ink), -0.060em -0.060em 0 var(--line-ink), -0.033em -0.079em 0 var(--line-ink), 0em -0.085em 0 var(--line-ink), 0.033em -0.079em 0 var(--line-ink), 0.060em -0.060em 0 var(--line-ink), 0.079em -0.033em 0 var(--line-ink), 0.085em 0.075em 0 var(--line-ink), 0.079em 0.108em 0 var(--line-ink), 0.060em 0.135em 0 var(--line-ink), 0.033em 0.154em 0 var(--line-ink), 0.000em 0.160em 0 var(--line-ink), -0.033em 0.154em 0 var(--line-ink), -0.060em 0.135em 0 var(--line-ink), -0.079em 0.108em 0 var(--line-ink), -0.085em 0.075em 0 var(--line-ink), -0.079em 0.042em 0 var(--line-ink), -0.060em 0.015em 0 var(--line-ink), -0.033em -0.004em 0 var(--line-ink), 0em -0.010em 0 var(--line-ink), 0.033em -0.004em 0 var(--line-ink), 0.060em 0.015em 0 var(--line-ink), 0.079em 0.042em 0 var(--line-ink);
+  --inked-thin: 0.070em 0.020em 0 var(--line-ink), 0.049em 0.069em 0 var(--line-ink), 0.000em 0.090em 0 var(--line-ink), -0.049em 0.069em 0 var(--line-ink), -0.070em 0.020em 0 var(--line-ink), -0.049em -0.029em 0 var(--line-ink), 0em -0.050em 0 var(--line-ink), 0.049em -0.029em 0 var(--line-ink);
+  --grain: none;
+  /* A hundredth of the screen's shorter side: the measure for everything in a scene. */
+  --m: min(1vw, 0.62vh);
+  --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+  --settle: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --paper-dots: radial-gradient(circle, rgba(51, 85, 224, 0.13) 1.7px, transparent 2.2px) 0 0 / 13px 13px;
+}
+:root[data-design='cartoon'] body { background: var(--paper-dots), var(--page); font-weight: 400; }
+:root[data-design='cartoon'] :is(h1, h2, .btn, .start-btn, .sheet-top h1, .games-title, .card-name, .qp-play) { font-family: var(--title); font-weight: 800; letter-spacing: 0; }
+:root[data-design='cartoon'] :is(h1, h2) { line-height: 1.2; }
+:root[data-design='cartoon'] .card h2 { font-size: 1.28rem; }
+:where(:root[data-design='cartoon']) .tn-ink { font-family: var(--title); font-weight: 800; color: #fff; text-shadow: var(--inked); }
+
+/* ---------- Panels and buttons ---------- */
+:root[data-design='cartoon'] :is(.card, .dialog, .town-card, .pack-card, .week-share, .talking-mention, .season-card, .plan-tile, .profile, .link-row, .milestone-game, .callout) { border: 3px solid var(--line-ink); border-radius: 22px; background: var(--card, var(--surface)); box-shadow: 0 5px 0 var(--line-ink); }
+:root[data-design='cartoon'] .btn, :root[data-design='cartoon'] .record-btn { --face: linear-gradient(#ffffff, #eef1ff); --side: #b9c4f5; min-height: 50px; padding: 4px 22px 9px; border: 3px solid var(--line-ink); border-radius: 20px; background: var(--face); box-shadow: inset 0 -6px 0 var(--side), inset 0 3px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--line-ink); color: var(--ink); font-size: 1.14rem; }
+:root[data-design='cartoon'] .btn.small { min-height: 42px; padding: 2px 16px 6px; border-radius: 16px; font-size: 1rem; box-shadow: inset 0 -4px 0 var(--side), inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 2px 0 var(--line-ink); }
+:root[data-design='cartoon'] .btn.primary { --face: linear-gradient(#5377ff, #3355e0); --side: #2238a8; color: #fff; }
+:root[data-design='cartoon'] .btn.ghost { --face: linear-gradient(#ffffff, #e6ecff); --side: #b9c4f5; }
+:root[data-design='cartoon'] :is(.btn.danger, .btn.danger-outline), :root[data-design='cartoon'] .record-btn { --face: linear-gradient(#e8424f, #c9263a); --side: #8f1026; color: #fff; }
+:root[data-design='cartoon'] .btn.primary, :root[data-design='cartoon'] .btn.danger, :root[data-design='cartoon'] .btn.danger-outline, :root[data-design='cartoon'] .record-btn { box-shadow: inset 0 -6px 0 var(--side), inset 0 3px 0 rgba(255, 255, 255, 0.34), 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] .btn:active { transform: translateY(3px) scale(1.02, 0.95); }
+:root[data-design='cartoon'] .btn:disabled { opacity: 0.5; }
+:root[data-design='cartoon'] .card { margin: 18px 2px; }
+:root[data-design='cartoon'] .dialog { padding: 22px 20px; }
+:root[data-design='cartoon'] .topbar { background: var(--paper-dots), var(--page); }
+:root[data-design='cartoon'] .topbar h1 { font-size: 1.7rem; }
+:root[data-design='cartoon'] .icon-btn { border: 3px solid var(--line-ink); border-radius: 50%; background: linear-gradient(#ffe34d, #ffb52e); box-shadow: inset 0 -4px 0 #f07a1a, 0 2px 0 var(--line-ink); color: var(--ink); }
+:root[data-design='cartoon'] .link-row { margin: 12px 2px; padding: 8px 14px; }
+:root[data-design='cartoon'] .links { padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+:root[data-design='cartoon'] .link-icon { background: none; font-size: 1.8rem; }
+:root[data-design='cartoon'] .pill, :root[data-design='cartoon'] .chip { border: 2.5px solid var(--line-ink); background: var(--surface); box-shadow: 0 2px 0 var(--line-ink); }
+:root[data-design='cartoon'] .chip.on { background: var(--main); color: var(--on-strong); }
+:root[data-design='cartoon'] .segmented { padding: 4px; border: 2.5px solid var(--line-ink); border-radius: 17px; background: #cdd9ff; }
+:root[data-design='cartoon'] .segmented button { border-radius: 11px; }
+:root[data-design='cartoon'] .segmented button.on { background: #ffd02e; color: var(--ink); box-shadow: 0 0 0 2px var(--line-ink); }
+:root[data-design='cartoon'] .toggle { box-shadow: 0 0 0 2.5px var(--line-ink); }
+:root[data-design='cartoon'] .toggle .knob { box-shadow: 0 0 0 2.5px var(--line-ink); }
+:root[data-design='cartoon'] .toggle.on { background: #1fa866; }
+:root[data-design='cartoon'] .build-stamp { margin: 14px 2px 0; border: 2.5px solid var(--line-ink); border-radius: 16px; background: rgba(255, 255, 255, 0.94); box-shadow: none; }
+:root[data-design='cartoon'] :focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+
+/* ---------- Painted places ---------- */
+:where(:root[data-design='cartoon']) .tn-place { position: absolute; inset: 0; background: var(--tall) 50% 100% / cover no-repeat; }
+@media (min-aspect-ratio: 4/5) { :where(:root[data-design='cartoon']) .tn-place { background-image: var(--wide); background-position: 50% 78%; } }
+:where(:root[data-design='cartoon']) .dark .tn-place { filter: brightness(0.6) saturate(0.95); }
+:where(:root[data-design='cartoon']) .tn-cloud { position: absolute; left: 0; top: 7%; width: calc(34 * var(--m)); max-width: none; animation: tn-drift 70s linear infinite; }
+:where(:root[data-design='cartoon']) .tn-cloud.c1 { top: 19%; width: calc(24 * var(--m)); animation-duration: 95s; animation-delay: -50s; }
+@keyframes tn-drift { from { transform: translateX(-60vmin); } to { transform: translateX(calc(100vw + 10vmin)); } }
+:where(:root[data-design='cartoon']) .tn-garland { --wide-g: max(min(100vw, 112vh), 412px); position: absolute; inset: 0 0 auto; height: calc(0.427 * var(--wide-g)); background: 50% 0 / var(--wide-g) auto repeat-x; pointer-events: none; }
+
+/* ---------- Bunny: six pictures to a pose ---------- */
+:where(:root[data-design='cartoon']) .toon-bunny { display: block; aspect-ratio: 330 / 440; background: 0 0 / 600% 100% no-repeat; animation: tn-film 0.9s steps(6, jump-none) infinite alternate; }
+@keyframes tn-film { to { background-position: 100% 0; } }
+:where(:root[data-design='cartoon']) .toon-wave { background-image: url('/assets/looks/cartoon/bunny/wave.webp'); animation-duration: 0.5s; }
+:where(:root[data-design='cartoon']) .toon-idle { background-image: url('/assets/looks/cartoon/bunny/idle.webp'); animation-duration: 1.8s; }
+:where(:root[data-design='cartoon']) .toon-listen { background-image: url('/assets/looks/cartoon/bunny/listen.webp'); animation-duration: 1.4s; }
+:where(:root[data-design='cartoon']) .toon-point { background-image: url('/assets/looks/cartoon/bunny/point.webp'); animation-duration: 0.6s; }
+:where(:root[data-design='cartoon']) .toon-think { background-image: url('/assets/looks/cartoon/bunny/think.webp'); animation-duration: 1.6s; }
+:where(:root[data-design='cartoon']) .toon-cheer { background-image: url('/assets/looks/cartoon/bunny/cheer.webp'); animation-duration: 0.36s; }
+:where(:root[data-design='cartoon']) .toon-sleep { aspect-ratio: 380 / 400; background-image: url('/assets/looks/cartoon/bunny/sleep.webp'); animation-duration: 2.2s; }
+
+/* ---------- Home: the big tree. Drawn on a sheet 412 wide; --u is one of its units. ---------- */
+:where(:root[data-design='cartoon']) .toon-home { --u: min(calc(100vw / 412), calc(100dvh / 886)); min-height: 100dvh; overflow-x: clip; background: #2a9c4b; }
+:where(:root[data-design='cartoon']) .tn-land { position: relative; height: calc(886 * var(--u)); overflow: clip; --m: calc(4.12 * var(--u)); }
+:where(:root[data-design='cartoon']) .tn-painted { position: absolute; inset: 0; isolation: isolate; background: linear-gradient(#1fa9f0 0, #6fd6f7 calc(180 * var(--u)), #d6f6ee calc(310 * var(--u)), #fff6cf calc(390 * var(--u))); }
+:where(:root[data-design='cartoon']) .tn-painted::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(400 * var(--u)); background: repeating-conic-gradient(from 4deg at calc(50% + 124 * var(--u)) calc(70 * var(--u)), rgba(255, 255, 255, 0.3) 0 9deg, rgba(255, 255, 255, 0) 10deg 27deg, rgba(255, 255, 255, 0.3) 28deg); }
+:where(:root[data-design='cartoon']) .tn-painted > i { position: absolute; }
+:where(:root[data-design='cartoon']) .tn-far { inset-inline: 0; top: calc(208 * var(--u)); height: calc(170 * var(--u)); background: url('/assets/looks/cartoon/home/far.webp') 50% 0 / calc(824 * var(--u)) 100% repeat-x; }
+:where(:root[data-design='cartoon']) .tn-meadow { inset-inline: 0; top: calc(326 * var(--u)); height: calc(561 * var(--u)); background: url('/assets/looks/cartoon/home/meadow.webp') 50% 0 / calc(824 * var(--u)) 100% repeat-x; }
+:where(:root[data-design='cartoon']) .tn-path { left: calc(50% - 206 * var(--u)); top: calc(449 * var(--u)); width: calc(412 * var(--u)); height: calc(450 * var(--u)); background: url('/assets/looks/cartoon/home/path.webp') 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(#000 78%, transparent 96%); mask-image: linear-gradient(#000 78%, transparent 96%); }
+:where(:root[data-design='cartoon']) .tn-tree { left: calc(50% - 206 * var(--u)); top: 0; width: calc(412 * var(--u)); height: calc(476 * var(--u)); background: url('/assets/looks/cartoon/home/tree.webp') 0 0 / 100% 100% no-repeat; }
+:where(:root[data-design='cartoon']) .tn-leaves { inset-inline: 0; top: 0; height: calc(164 * var(--u)); background: url('/assets/looks/cartoon/home/canopy.webp') 50% 0 / calc(412 * var(--u)) 100% repeat-x; }
+/* Evening: the same painting under a blue light, with the moon out. */
+:where(:root[data-design='cartoon']) .toon-home.night { background: #154845; }
+:where(:root[data-design='cartoon']) .night .tn-painted::after { content: ''; position: absolute; inset: 0; background: #7d76ea; mix-blend-mode: multiply; }
+:where(:root[data-design='cartoon']) .night .tn-friends::before { content: ''; position: absolute; left: calc(-206 * var(--u)); top: calc(118 * var(--u)); width: calc(412 * var(--u)); height: calc(150 * var(--u)); background: radial-gradient(circle, #fff3b0 1.6px, transparent 2.2px) 12px 20px / 83px 61px, radial-gradient(circle, #ffffff 1.2px, transparent 1.8px) 50px 4px / 57px 47px; }
+:where(:root[data-design='cartoon']) .toon-home .tn-garland { --wide-g: calc(330 * var(--u)); top: calc(-2 * var(--u)); background-repeat: no-repeat; }
+:where(:root[data-design='cartoon']) .tn-friends, :where(:root[data-design='cartoon']) .tn-controls { position: absolute; left: 50%; top: 0; width: 0; height: 0; }
+:where(:root[data-design='cartoon']) .tn-friends > *, :where(:root[data-design='cartoon']) .tn-controls > * { position: absolute; }
+:where(:root[data-design='cartoon']) :is(.tn-friends, .tn-controls) img { max-width: none; pointer-events: none; }
+:where(:root[data-design='cartoon']) .tn-friend { left: calc((var(--x) - var(--w) / 2) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+:where(:root[data-design='cartoon']) .tn-friend img { width: 100%; height: auto; transform-origin: 50% 90%; }
+:where(:root[data-design='cartoon']) .tn-friend .tn-ink { position: relative; margin-top: calc(var(--up, -9) * var(--u)); font-size: calc(min(25, 136 / (var(--n) * 0.5)) * var(--u)); line-height: 1.15; white-space: nowrap; }
+:where(:root[data-design='cartoon']) .at-learn { --x: -114; --y: 119; --w: 112; }
+:where(:root[data-design='cartoon']) .at-bed { --x: 96; --y: 130; --w: 204; --up: -13; }
+/* The hammock's far rope goes on up to the branch. */
+:where(:root[data-design='cartoon']) .at-bed::before { content: ''; position: absolute; right: 0.6%; top: calc(-42 * var(--u)); width: calc(3.4 * var(--u)); height: calc(60 * var(--u)); border-radius: 9px; background: #8a4b22; rotate: 7deg; }
+:where(:root[data-design='cartoon']) .at-her { --x: -134; --y: 328; --w: 116; }
+:where(:root[data-design='cartoon']) .at-together { --x: 0; --y: 344; --w: 151; }
+:where(:root[data-design='cartoon']) .at-songs { --x: 134; --y: 300; --w: 120; }
+:where(:root[data-design='cartoon']) .tn-friends > .tn-zz { left: calc(134 * var(--u)); top: calc(102 * var(--u)); width: calc(52 * var(--u)); animation: tn-doze 2.4s ease-in-out infinite alternate; }
+@keyframes tn-doze { from { transform: translateY(2px) scale(0.94); } to { transform: translateY(-5px) scale(1.05); } }
+:where(:root[data-design='cartoon']) .tn-friend:active img, :where(:root[data-design='cartoon']) .tn-card:active, :where(:root[data-design='cartoon']) .tn-start:active { animation: tn-squash 0.25s var(--spring) forwards; }
+@keyframes tn-squash { from { transform: none; } 40% { transform: scale(1.09, 0.86); } to { transform: scale(1.04, 0.94); } }
+/* Start: a big button of glossy yellow, with Bunny showing it. */
+:where(:root[data-design='cartoon']) .tn-start, :where(:root[data-design='cartoon']) .tn-card { padding: 0; border: calc(3.8 * var(--u)) solid var(--line-ink); background: var(--face); cursor: pointer; box-shadow: inset 0 calc(-1 * var(--d) * var(--u)) 0 var(--side), inset 0 calc(4 * var(--u)) 0 rgba(255, 255, 255, 0.65); }
+:where(:root[data-design='cartoon']) .tn-start { --d: 14; --face: linear-gradient(#ffe95c, #ffb01f 86%); --side: #e8661a; left: calc(-68 * var(--u)); top: calc(592 * var(--u)); width: calc(258 * var(--u)); height: calc(126 * var(--u)); border-radius: calc(46 * var(--u)); filter: drop-shadow(0 calc(7 * var(--u)) 0 rgba(110, 60, 10, 0.36)); transform-origin: 50% 80%; }
+:where(:root[data-design='cartoon']) .tn-start::before { content: ''; position: absolute; left: 11%; top: 9%; width: 24%; height: 9%; border-radius: 99px; background: rgba(255, 255, 255, 0.8); }
+:where(:root[data-design='cartoon']) .tn-start .tn-ink { position: absolute; left: 22%; right: 3%; top: 0; bottom: calc(var(--d) * var(--u)); text-align: center; font-size: calc(min(72, 172 / (var(--n) * 0.48)) * var(--u)); line-height: calc(100 * var(--u)); white-space: nowrap; text-transform: lowercase; --line-ink: #7a2408; }
+:where(:root[data-design='cartoon']) .tn-start .tn-ink::first-letter { text-transform: uppercase; }
+:where(:root[data-design='cartoon']) .tn-start:disabled { opacity: 0.6; }
+:where(:root[data-design='cartoon']) .tn-host { left: calc(-233 * var(--u)); top: calc(453 * var(--u)); width: calc(218 * var(--u)); pointer-events: none; }
+:where(:root[data-design='cartoon']) .tn-host::before { content: ''; position: absolute; z-index: -1; left: 24%; right: 24%; bottom: 0; height: 6%; border-radius: 50%; background: rgba(110, 60, 10, 0.36); }
+:where(:root[data-design='cartoon']) .tn-pair { left: calc(-198 * var(--u)); top: calc(762 * var(--u)); width: calc(396 * var(--u)); display: flex; justify-content: center; gap: calc(12 * var(--u)); }
+:where(:root[data-design='cartoon']) .tn-card { --d: 8; position: relative; flex: none; height: calc(112 * var(--u)); border-radius: calc(28 * var(--u)); transform-origin: 50% 90%; }
+:where(:root[data-design='cartoon']) .tn-card.today { width: calc(248 * var(--u)); --face: linear-gradient(#ffffff, #fff0cf); --side: #f0609c; }
+:where(:root[data-design='cartoon']) .tn-card.choose { width: calc(136 * var(--u)); --face: linear-gradient(#b49aff, #7c55f0); --side: #5128b8; }
+:where(:root[data-design='cartoon']) .tn-card strong { position: absolute; inset: auto 0 calc(10 * var(--u)); font-size: calc(min(25, var(--fit) / (var(--n) * 0.49)) * var(--u)); line-height: 1.1; white-space: nowrap; }
+:where(:root[data-design='cartoon']) .tn-card.today strong { --fit: 214; }
+:where(:root[data-design='cartoon']) .tn-card.choose strong { --fit: 116; }
+:where(:root[data-design='cartoon']) .tn-words { position: absolute; left: 5%; right: 5%; top: calc(-16 * var(--u)); height: calc(82 * var(--u)); display: flex; justify-content: center; gap: calc(4 * var(--u)); }
+:where(:root[data-design='cartoon']) .tn-words img { flex: 1; min-width: 0; height: 100%; object-fit: contain; object-position: 50% 100%; }
+:where(:root[data-design='cartoon']) .tn-picks { position: absolute; left: 7%; top: calc(16 * var(--u)); width: 86%; }
+:where(:root[data-design='cartoon']) .tn-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:where(:root[data-design='cartoon']) .tn-disc { position: absolute; left: 50%; top: calc(11 * var(--u) + env(safe-area-inset-top)); display: grid; place-items: center; width: calc(62 * var(--u)); height: calc(62 * var(--u)); padding: 0 0 calc(4 * var(--u)); border: calc(3.4 * var(--u)) solid var(--line-ink); border-radius: 50%; background: linear-gradient(#ffffff, #fff0d2); box-shadow: inset 0 calc(-5 * var(--u)) 0 #ff9326; }
+:where(:root[data-design='cartoon']) .tn-child { margin-left: calc(-196 * var(--u)); }
+:where(:root[data-design='cartoon']) .tn-door { margin-left: calc(134 * var(--u)); background: linear-gradient(#ff8a70, #ee3a3a); box-shadow: inset 0 calc(-5 * var(--u)) 0 #a81e33, inset 0 calc(3 * var(--u)) 0 rgba(255, 255, 255, 0.45); cursor: pointer; }
+:where(:root[data-design='cartoon']) .tn-child .avatar { width: 88% !important; height: 88% !important; border: 0; background: none; box-shadow: none; font-size: calc(30 * var(--u)) !important; }
+:where(:root[data-design='cartoon']) .tn-door img { height: calc(33 * var(--u)); }
+:where(:root[data-design='cartoon'])[dir='rtl'] .tn-child { margin-left: calc(134 * var(--u)); }
+:where(:root[data-design='cartoon'])[dir='rtl'] .tn-door { margin-left: calc(-196 * var(--u)); }
+:where(:root[data-design='cartoon'])[dir='rtl'] .tn-start { left: calc(-190 * var(--u)); }
+:where(:root[data-design='cartoon'])[dir='rtl'] .tn-start .tn-ink { left: 3%; right: 22%; }
+:where(:root[data-design='cartoon'])[dir='rtl'] .tn-host { left: calc(15 * var(--u)); scale: -1 1; }
+:where(:root[data-design='cartoon']) .tn-more { position: relative; max-width: 560px; margin: 0 auto; padding: 8px 18px calc(28px + env(safe-area-inset-bottom)); }
+:where(:root[data-design='cartoon']) .tn-more .season-line { margin: 4px 0 12px; text-align: center; font-size: 1.5rem; line-height: 1.3; }
+:where(:root[data-design='cartoon']) .for-you-list:not(.open) > * + * { display: none; }
+:where(:root[data-design='cartoon']) .for-you-list > .card { margin: 6px 0 18px; }
+:root[data-design='cartoon'] .for-you-more { display: block; margin: 2px auto 16px; min-height: 46px; padding: 6px 20px 10px; border: 3px solid var(--line-ink); border-radius: 18px; background: linear-gradient(#ffe95c, #ffb52e); box-shadow: inset 0 -5px 0 #f07a1a, 0 2px 0 var(--line-ink); color: var(--ink); font-family: var(--title); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+
+/* Sideways, and on a computer: the tree and its friends on one side, Start and the two cards on the other. */
+@media (min-aspect-ratio: 1/1) {
+  :where(:root[data-design='cartoon']) .toon-home { --u: min(calc(100vw / 900), calc(100dvh / 510)); }
+  :where(:root[data-design='cartoon']) .tn-land { height: calc(510 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-painted { background: linear-gradient(#1fa9f0 0, #6fd6f7 calc(120 * var(--u)), #d6f6ee calc(210 * var(--u)), #fff6cf calc(290 * var(--u))); }
+  :where(:root[data-design='cartoon']) .tn-painted::before { height: calc(320 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-far { top: calc(116 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-meadow { top: calc(232 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-tree { left: calc(50% - 494 * var(--u)); width: calc(560 * var(--u)); height: calc(336 * var(--u)); background-image: url('/assets/looks/cartoon/home/tree-wide.webp'); }
+  :where(:root[data-design='cartoon']) .tn-leaves { top: calc(-74 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-path { left: calc(50% + 8 * var(--u)); top: calc(330 * var(--u)); height: calc(200 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-friends { left: calc(50% - 214 * var(--u)); }
+  :where(:root[data-design='cartoon']) .at-learn { --x: -112; --y: 76; --w: 100; }
+  :where(:root[data-design='cartoon']) .at-bed { --x: 122; --y: 74; --w: 190; }
+  :where(:root[data-design='cartoon']) .at-bed::before { display: none; }
+  :where(:root[data-design='cartoon']) .at-her { --x: -152; --y: 318; --w: 118; }
+  :where(:root[data-design='cartoon']) .at-together { --x: 0; --y: 336; --w: 150; }
+  :where(:root[data-design='cartoon']) .at-songs { --x: 150; --y: 296; --w: 118; }
+  :where(:root[data-design='cartoon']) .tn-friends > .tn-zz { left: calc(164 * var(--u)); top: calc(44 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-controls { left: calc(50% + 226 * var(--u)); top: calc(-440 * var(--u)); }
+  :where(:root[data-design='cartoon']) .toon-home .tn-garland { inset: calc(-2 * var(--u)) auto auto calc(50% + 61 * var(--u)); width: calc(330 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-child { margin-left: calc(-438 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-door { margin-left: calc(376 * var(--u)); }
+  :where(:root[data-design='cartoon'])[dir='rtl'] .tn-child { margin-left: calc(376 * var(--u)); }
+  :where(:root[data-design='cartoon'])[dir='rtl'] .tn-door { margin-left: calc(-438 * var(--u)); }
+  :where(:root[data-design='cartoon']) .tn-more { max-width: 900px; }
+}
+
+/* ---------- One friend's games, and behind the parents' door ---------- */
+:where(:root[data-design='cartoon']) .sheet-page { position: fixed; inset: 0; z-index: 30; overflow-y: auto; overscroll-behavior: contain; background: var(--room-dots, var(--paper-dots)), var(--room, var(--page)); outline: 0; animation: tn-open 0.32s var(--settle); }
+@keyframes tn-open { from { transform: translateY(26px) scale(0.98); opacity: 0; } }
+:where(:root[data-design='cartoon']) .sheet-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: calc(11px + env(safe-area-inset-top)) 16px 12px; border-bottom: 3.5px solid var(--line-ink); background: var(--roof, linear-gradient(#5377ff, #3355e0)); color: #fff; }
+:where(:root[data-design='cartoon']) .sheet-top h1 { margin: 0; font-size: 1.95rem; color: #fff; text-shadow: var(--inked); }
+:where(:root[data-design='cartoon']) .sheet-top .icon-btn { margin: 0; }
+:where(:root[data-design='cartoon']) .sheet-body { max-width: 1080px; margin: 0 auto; padding: 24px 16px calc(36px + env(safe-area-inset-bottom)); }
+:where(:root[data-design='cartoon']) .sheet-page.parents .sheet-body { max-width: 600px; }
+:where(:root[data-design='cartoon']) .place { --room-dots: radial-gradient(circle, rgba(255, 255, 255, 0.42) 2.4px, transparent 3px) 0 0 / 18px 18px; }
+:where(:root[data-design='cartoon']) .place-learn { --room: linear-gradient(#cdbbff, #a98bff); --roof: linear-gradient(#a98bff, #7c55f0); }
+:where(:root[data-design='cartoon']) .place-her { --room: linear-gradient(#a8f0e0, #5fd3c0); --roof: linear-gradient(#3fcdbb, #14988b); }
+:where(:root[data-design='cartoon']) .place-together { --room: linear-gradient(#ffe08a, #ffc04a); --roof: linear-gradient(#ffb347, #f27a1f); }
+:where(:root[data-design='cartoon']) .place-songs { --room: linear-gradient(#c5f4a0, #86d95c); --roof: linear-gradient(#7fd94f, #37a74a); }
+:where(:root[data-design='cartoon']) .place-bed { --room: linear-gradient(#5b56c9, #38359c); --roof: linear-gradient(#4a46b0, #2a2577); }
+:root[data-design='cartoon'] .place .games-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 13px; margin: 0; }
+:root[data-design='cartoon'] .place .tile-wrap { position: relative; }
+/* A game: a white card inked all round, its picture breaking out of the top. */
+:root[data-design='cartoon'] .place .game-tile { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; padding: 7px 5px 11px; border: 3px solid var(--line-ink); border-radius: 22px; background: linear-gradient(#ffffff 30%, #fff3d6); box-shadow: inset 0 -6px 0 #ffcf6b, 0 3px 0 var(--line-ink); translate: none; rotate: none; }
+:root[data-design='cartoon'] .place .game-tile:active { transform: translateY(3px) scale(1.03, 0.95); }
+:root[data-design='cartoon'] .place .tile-pic { position: relative; z-index: 1; display: block; flex: none; width: 86px; height: 86px; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+:root[data-design='cartoon'] .place .tile-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+:root[data-design='cartoon'] .place .game-tile strong { flex: 1; display: grid; place-items: center; width: 100%; min-height: 42px; padding: 5px 3px 1px; font-family: var(--title); font-weight: 700; font-size: 1.03rem; line-height: 1.08; color: var(--ink); }
+:root[data-design='cartoon'] .place .game-tile small { display: none; }
+:root[data-design='cartoon'] .place .tile-info { z-index: 2; top: -7px; inset-inline-end: -5px; border: 2.5px solid var(--line-ink); background: #ffd02e; color: var(--ink); font: 700 0.9rem/1 var(--font); box-shadow: none; }
+:root[data-design='cartoon'] .place .tile-age { position: absolute; z-index: 2; top: -8px; inset-inline: -4px auto; border: 2.5px solid var(--line-ink); background: #ff7fb0; color: var(--ink); border-radius: 12px; box-shadow: none; }
+:root[data-design='cartoon'] .place .games-title { margin: 4px 0 16px; display: flex; align-items: center; gap: 12px; font-size: 1.5rem; color: #fff; text-shadow: var(--inked); }
+:root[data-design='cartoon'] .place .games-group + .games-row, :root[data-design='cartoon'] .place .later-games { margin-top: 28px; }
+:root[data-design='cartoon'] .place .fav-group { margin: 0 0 24px; padding: 12px 14px 16px; border: 3px solid var(--line-ink); border-radius: 24px; background: rgba(255, 255, 255, 0.34); box-shadow: none; }
+:root[data-design='cartoon'] .fav-edit { min-height: 42px; padding-bottom: 7px; border: 3px solid var(--line-ink); border-radius: 16px; background: linear-gradient(#ffe95c, #ffb52e); box-shadow: inset 0 -4px 0 #f07a1a, 0 2px 0 var(--line-ink); color: var(--ink); text-shadow: none; }
+:root[data-design='cartoon'] .overlay { z-index: 50; background: rgba(26, 12, 43, 0.6); }
+
+/* Today's games */
+:root[data-design='cartoon'] .plan-tile { --card: linear-gradient(#ffffff 40%, #fff0c8); }
+:root[data-design='cartoon'] .plan-row { gap: 12px; }
+:root[data-design='cartoon'] .plan-tile .tile-pic, :root[data-design='cartoon'] .tip-head .tile-pic, :root[data-design='cartoon'] .fav-option .tile-pic { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+:root[data-design='cartoon'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic { display: grid; grid-template: 100% / 100%; }
+:root[data-design='cartoon'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic img { width: 100%; height: 100%; min-height: 0; border-radius: 0; object-fit: contain; }
+
+/* ---------- The games: a painting behind them ---------- */
+:root[data-design='cartoon'] .kid { background: #fff; }
+:root[data-design='cartoon'] .kid::before, :root[data-design='cartoon'] .kid::after { display: none; }
+:where(:root[data-design='cartoon']) .scenery { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+:root[data-design='cartoon'] .kid > :not(.scenery, .toon-stage) { position: relative; z-index: 1; }
+:root[data-design='cartoon'] .kid > :is(.scene, .overlay, .rest-screen, .her-menu, .toon-party, .toon-night, .sticker-reveal, .album, .mascot-cheer, .turn-badge, .quick-picker, .find-real, .lock-screen, .gate-screen) { position: absolute; }
+:root[data-design='cartoon'] .kid > :is(.kid-top, .turn-badge) { z-index: 4; }
+:root[data-design='cartoon'] .replay { width: 62px; height: 62px; border: 3.5px solid var(--line-ink); background: linear-gradient(#ffffff, #fff0d2); box-shadow: inset 0 -5px 0 #ff9326, 0 2px 0 var(--line-ink); color: #d42c3c; }
+:root[data-design='cartoon'] .gate { background: rgba(255, 255, 255, 0.4); }
+
+/* The question: a page of a comic, one frame above the other. */
+:root[data-design='cartoon'] .kid > .toon-stage { z-index: 1; position: absolute; inset: calc(60px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom); display: block; padding: 0; }
+:where(:root[data-design='cartoon']) .tn-frame { position: absolute; background: var(--line-ink); }
+:where(:root[data-design='cartoon']) .tn-frame > i { position: absolute; inset: 0; background-color: #bfe6ff !important; }
+:where(:root[data-design='cartoon']) .toon-row { position: absolute; inset: 0; pointer-events: none; }
+:where(:root[data-design='cartoon']) .toon-things { position: absolute; inset-inline: 0; display: flex; justify-content: space-evenly; align-items: flex-end; }
+:where(:root[data-design='cartoon']) .toon-row button, :where(:root[data-design='cartoon']) .toon-row .sign, :where(:root[data-design='cartoon']) .toon-row .name-tag { pointer-events: auto; }
+:where(:root[data-design='cartoon']) .toon-pair { flex: 1; display: flex; flex-direction: row; direction: ltr; justify-content: space-evenly; align-items: center; }
+:where(:root[data-design='cartoon']) .toon-pair.flip { flex-direction: row-reverse; }
+:root[data-design='cartoon'] .option.stand { background: none; border: 0; border-radius: 0; box-shadow: none; filter: none; overflow: visible; transform-origin: 50% 94%; animation: tn-land 0.5s var(--settle) backwards; }
+:root[data-design='cartoon'] .option.stand::after { content: ''; position: absolute; z-index: -1; left: 14%; right: 14%; bottom: -3%; height: 11%; border-radius: 50%; background: rgba(40, 20, 70, 0.36); }
+:where(:root[data-design='cartoon']) .toon-things > *, :where(:root[data-design='cartoon']) .toon-pair > * { isolation: isolate; }
+:where(:root[data-design='cartoon']) .toon-row:nth-child(2) .option.stand { animation-delay: 0.08s; }
+:where(:root[data-design='cartoon']) .toon-row:nth-child(3) .option.stand { animation-delay: 0.16s; }
+:root[data-design='cartoon'] .option.stand img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+@keyframes tn-land { 0% { transform: translateY(-70px) scale(0.86, 1.16); opacity: 0; } 45% { transform: translateY(0) scale(1.14, 0.84); opacity: 1; } 70% { transform: scale(0.96, 1.06); } 100% { transform: none; } }
+:root[data-design='cartoon'] .option.stand:active { animation: tn-squash 0.25s var(--spring) forwards; }
+/* Wrong: it shakes its head and steps back quietly. */
+:root[data-design='cartoon'] .option.stand.faded { opacity: 0.5; filter: none; animation: tn-no 0.6s ease-in-out forwards; }
+@keyframes tn-no { 15% { transform: rotate(-6deg); } 35% { transform: rotate(6deg); } 55% { transform: rotate(-4deg) scale(0.96); } 75% { transform: rotate(3deg) scale(0.92); } 100% { transform: scale(0.88); } }
+:root[data-design='cartoon'] .option.stand.resting { opacity: 0.72; }
+/* Right: a comic burst behind it, and it leaps. */
+:root[data-design='cartoon'] .option.stand.celebrate { z-index: 5; box-shadow: none; animation: tn-hop 1.1s ease-in-out forwards; }
+:root[data-design='cartoon'] .option.stand.celebrate::before { content: ''; position: absolute; z-index: -2; inset: -19% -14%; background: url('/assets/looks/cartoon/ui/burst.webp') 50% / contain no-repeat; animation: tn-bang 0.5s var(--spring) backwards; }
+:root[data-design='cartoon'] .option.stand.celebrate::after { opacity: 0; }
+@keyframes tn-bang { from { transform: scale(0.2) rotate(-24deg); opacity: 0; } }
+@keyframes tn-hop { 0% { transform: scale(1.1, 0.84); } 14% { transform: translateY(-16%) scale(0.92, 1.12) rotate(-3deg); } 30% { transform: translateY(-20%) rotate(-4deg); } 46% { transform: scale(1.16, 0.82); } 60% { transform: translateY(-9%) scale(0.96, 1.08) rotate(3deg); } 74% { transform: scale(1.1, 0.92); } 86% { transform: scale(1.02, 1.07); } 100% { transform: scale(1.06); } }
+:root[data-design='cartoon'] .option.stand.celebrate img { animation: none; }
+:where(:root[data-design='cartoon']) .sign { position: relative; flex: none; aspect-ratio: 393 / 300; animation: tn-pop 0.45s 0.12s var(--spring) backwards; }
+@keyframes tn-pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } }
+:where(:root[data-design='cartoon']) .sign-words { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--title); font-weight: 800; text-shadow: var(--inked); }
+:where(:root[data-design='cartoon']) .sign, :where(:root[data-design='cartoon']) .name-tag { container-type: inline-size; }
+:where(:root[data-design='cartoon']) :is(.sign-words, .name-words) > span { white-space: nowrap; }
+:where(:root[data-design='cartoon']) .sign-words .ar { font-size: min(clamp(2rem, 15vmin, 5.4rem), 92cqw / (var(--n) * 0.44)); line-height: 1.16; color: #ffdc3c; }
+:where(:root[data-design='cartoon']) .sign-words .en { font-size: min(clamp(1.2rem, 8.2vmin, 3rem), 92cqw / (var(--n) * 0.54)); line-height: 1.05; color: #fff; }
+:where(:root[data-design='cartoon']) .toon-tagged { position: relative; height: 100%; }
+:where(:root[data-design='cartoon']) .name-tag { position: absolute; z-index: 6; top: calc(100% - 1px); left: -8px; right: -8px; display: grid; place-items: center; }
+:where(:root[data-design='cartoon']) .name-words { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 0.4em; max-width: 100%; font-family: var(--title); font-weight: 800; line-height: 1.06; text-align: center; text-shadow: var(--inked); }
+:where(:root[data-design='cartoon']) .name-words .ar { font-size: min(clamp(1.25rem, 6.4vmin, 2.3rem), 92cqw / (var(--t) * 0.5)); color: #ffdc3c; }
+:where(:root[data-design='cartoon']) .name-words .en { font-size: min(clamp(1rem, 4.9vmin, 1.8rem), 92cqw / (var(--t) * 0.55)); color: #fff; }
+:where(:root[data-design='cartoon']) .name-words.two { flex-direction: column; flex-wrap: nowrap; line-height: 1.02; }
+:where(:root[data-design='cartoon']) .name-words.two .ar { font-size: min(clamp(1.1rem, 5.4vmin, 1.9rem), 92cqw / (var(--n) * 0.48)); }
+:where(:root[data-design='cartoon']) .name-words.two .en { font-size: min(clamp(0.9rem, 4.2vmin, 1.5rem), 92cqw / (var(--n) * 0.56)); }
+:where(:root[data-design='cartoon']) .toon-pop { position: absolute; inset: 0; pointer-events: none; }
+:root[data-design='cartoon'] .option .toon-pop img { position: absolute; left: 50%; top: 45%; height: auto; width: auto; margin: -14px; animation: tn-burst 0.95s cubic-bezier(0.15, 0.7, 0.4, 1) forwards; }
+@keyframes tn-burst { from { transform: scale(0.2); } 60% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); opacity: 0; } }
+
+/* One big picture: it stands in the painting with its name in letters below. */
+:root[data-design='cartoon'] :is(.point-card, .peekaboo-card, .big-card):not(.stand) { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+:root[data-design='cartoon'] .point-card img { width: 100%; height: 100%; object-fit: contain; }
+:root[data-design='cartoon'] .point-card.named img { height: 80%; margin-bottom: 20%; }
+:root[data-design='cartoon'] .option:not(.stand) { background: none; border: 0; box-shadow: none; border-radius: 0; }
+:root[data-design='cartoon'] .option:not(.stand).celebrate { box-shadow: none; }
+:root[data-design='cartoon'] .option:not(.stand) img { width: 94%; height: 94%; }
+:root[data-design='cartoon'] .option.named:not(.stand) img { height: 78%; width: 100%; margin-bottom: 20%; }
+:root[data-design='cartoon'] .option:not(.stand) .name-tag { top: auto; bottom: 0; }
+:root[data-design='cartoon'] .option:not(.stand) .name-words { column-gap: 0.5em; }
+:root[data-design='cartoon'] .option:not(.stand) .name-words .ar { font-size: min(clamp(1.2rem, 14cqw, 3.4rem), 92cqw / (var(--n) * 0.44)); }
+:root[data-design='cartoon'] .option:not(.stand) .name-words .en { font-size: min(clamp(1rem, 11cqw, 2.6rem), 92cqw / (var(--n) * 0.52)); }
+:root[data-design='cartoon'] :is(.point-skip, .point-found, .end-play, .resume, .end-pick, .end-look, .album-btn.end-album, .album-close, .book-turn, .explore-turn, .page-turn, .album-turn, .rhyme-again, .rhyme-action) { border: 4px solid var(--line-ink); background: var(--face); box-shadow: inset 0 -7px 0 var(--side), inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--line-ink); color: var(--ink); --face: linear-gradient(#ffffff, #fff0d2); --side: #ff9326; }
+:root[data-design='cartoon'] .point-found { --face: linear-gradient(#5fe08c, #1fa866); --side: #0f7043; color: #fff; }
+:root[data-design='cartoon'] :is(.end-play, .resume) { --face: linear-gradient(#ffe95c, #ffb01f); --side: #e8661a; color: #fff; text-shadow: var(--inked); }
+
+/* Bunny looks in to cheer */
+:root[data-design='cartoon'] div.mascot-cheer { width: clamp(110px, 32vmin, 230px); }
+/* One Bunny at a time: not while Bunny leaps on the hill or is asleep. */
+:root[data-design='cartoon'] .kid:has(.toon-party, .toon-night) div.mascot-cheer { display: none; }
+:root[data-design='cartoon'] .mascot { transform: none; }
+
+/* ---------- The end of a game ---------- */
+:where(:root[data-design='cartoon']) .toon-party { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: radial-gradient(circle at 50% 42%, #ff8ad0, #d94be0 42%, #5a2bd0); }
+:where(:root[data-design='cartoon']) .tn-rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 42%, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.24) 1deg 9deg, rgba(255, 255, 255, 0) 10deg 18deg); }
+:where(:root[data-design='cartoon']) .tn-dots { position: absolute; inset: 0; background: radial-gradient(circle, #4a1fc0 3.4px, transparent 4px) 0 0 / 15px 15px; -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 46%, #000 95%); mask-image: radial-gradient(circle at 50% 42%, transparent 46%, #000 95%); opacity: 0.7; }
+:where(:root[data-design='cartoon']) .tn-burst { position: absolute; left: 50%; top: 42%; width: calc(112 * var(--m)); max-width: none; translate: -50% -50%; animation: tn-bang 0.6s var(--spring) backwards, tn-throb 0.72s 0.6s ease-in-out infinite alternate; }
+@keyframes tn-throb { to { transform: scale(1.04) rotate(2deg); } }
+:where(:root[data-design='cartoon']) .tn-hill { position: absolute; inset: auto 0 0; height: calc(66 * var(--m)); background: url('/assets/looks/cartoon/ui/hill.webp') 50% 0 / max(100%, calc(200 * var(--m))) 100% no-repeat; }
+:where(:root[data-design='cartoon']) .party-bunny { position: absolute !important; left: 50%; bottom: calc(38 * var(--m)); width: calc(100 * var(--m)); translate: -50% 0; animation: tn-film 0.36s steps(6, jump-none) infinite alternate, tn-in 0.55s var(--spring) backwards; }
+@keyframes tn-in { from { transform: translateY(60%) scaleY(0.6); opacity: 0; } }
+:where(:root[data-design='cartoon']) .tn-bit { position: absolute; top: -8%; animation: tn-fall 2s linear infinite; }
+@keyframes tn-fall { to { transform: translateY(118vh) rotate(var(--turn)); } }
+
+:where(:root[data-design='cartoon']) .toon-night { position: absolute; inset: 0; overflow: hidden; background: #234f86; }
+:where(:root[data-design='cartoon']) .toon-night.rest { z-index: 1; }
+:where(:root[data-design='cartoon']) .tn-asleep { position: absolute; left: 50%; bottom: 7%; width: calc(62 * var(--m)); translate: -50% 0; }
+:where(:root[data-design='cartoon']) .tn-asleep .tn-zz { position: absolute; left: 76%; top: -13%; width: 24%; animation: tn-doze 2.4s ease-in-out infinite alternate; }
+/* Sideways Bunny sleeps beside the big button. */
+@media (min-aspect-ratio: 1/1) { :where(:root[data-design='cartoon']) .tn-asleep { left: 20%; bottom: 6%; } }
+:root[data-design='cartoon'] .rest-screen { background: #2a2577; }
+
+/* Her own menu: four big cards */
+:root[data-design='cartoon'] .her-menu { background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 2.6px, transparent 3.2px) 0 0 / 19px 19px, linear-gradient(#36b6f5, #b4ecff); gap: 20px; padding: 78px 20px 26px; }
+:root[data-design='cartoon'] .her-menu-tile { overflow: visible; border: 4px solid var(--line-ink); border-radius: 30px; background: var(--face) !important; box-shadow: inset 0 -10px 0 var(--side), inset 0 4px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] .her-menu-tile:nth-child(1) { --face: linear-gradient(#ffe95c, #ffc02e); --side: #f0861a; }
+:root[data-design='cartoon'] .her-menu-tile:nth-child(2) { --face: linear-gradient(#b8f28a, #62c94a); --side: #2f8f3c; }
+:root[data-design='cartoon'] .her-menu-tile:nth-child(3) { --face: linear-gradient(#ffb8d4, #ff7fb0); --side: #d8437f; }
+:root[data-design='cartoon'] .her-menu-tile:nth-child(4) { --face: linear-gradient(#cdbbff, #9a78f7); --side: #6238cc; }
+:root[data-design='cartoon'] .her-menu-tile img { inset: 5%; width: 90%; height: 88%; object-fit: contain; }
+
+/* ---------- Pictures drawn in code (class "drawn") take the ink of the rest ---------- */
+:root[data-design='cartoon'] .drawn { overflow: visible; }
+:root[data-design='cartoon'] .drawn [stroke='#5A3B2B' i] { stroke: var(--line-ink); }
+:root[data-design='cartoon'] .drawn [fill='#5A3B2B' i] { fill: var(--line-ink); }
+
+/* After a game: the big button sits in the sky, clear of Bunny's ears */
+@media (max-aspect-ratio: 1/1) { :root[data-design='cartoon'] .end-screen > .end-play { translate: 0 -9vh; } }
+
+/* Choosing the next game: small comic cards with each game's own picture */
+:root[data-design='cartoon'] .quick-picker { background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 2.4px, transparent 3px) 0 0 / 18px 18px, linear-gradient(#8fdcfa, #dff6ff); }
+:root[data-design='cartoon'] .qp-top h2 { font-size: 1.6rem; color: #fff; text-shadow: var(--inked); }
+:root[data-design='cartoon'] :is(.qp-game, .qp-pack) { border: 3px solid var(--line-ink); border-radius: 18px; background: linear-gradient(#ffffff 55%, #ffeecb); box-shadow: 0 4px 0 var(--line-ink); color: var(--ink); font-weight: 700; }
+:root[data-design='cartoon'] :is(.qp-game, .qp-pack).on { background: linear-gradient(#ffe95c, #ffc02e); box-shadow: 0 4px 0 var(--line-ink), 0 0 0 3px #fff, 0 0 0 6px #6238c4; }
+:root[data-design='cartoon'] .qp-game-icon { display: grid; width: 100%; height: 58px; place-items: center; }
+:root[data-design='cartoon'] .qp-game-icon img { width: 100%; height: 58px; object-fit: contain; }
+:root[data-design='cartoon'] .qp-games { gap: 12px 10px; }
+
+/* The sticker album: cut-out stickers on a painted page */
+:root[data-design='cartoon'] .album { background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 2.4px, transparent 3px) 0 0 / 18px 18px, linear-gradient(#ffd65c, #ffb52e); }
+:root[data-design='cartoon'] .album-scene { border: 4px solid var(--line-ink); border-radius: 26px; box-shadow: 0 5px 0 var(--line-ink); }
+:root[data-design='cartoon'] .album-tab { border: 3px solid var(--line-ink); border-radius: 18px; background: #fff6df; box-shadow: 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] .album-tab.on { background: #fff; box-shadow: 0 3px 0 var(--line-ink), 0 0 0 3px #fff, 0 0 0 6px #6238c4; }
+:root[data-design='cartoon'] .album-tabs { padding: 6px 6px 9px; }
+:root[data-design='cartoon'] .sticker.on-scene { width: min(23vw, 17vh, 140px); height: min(23vw, 17vh, 140px); translate: -14% -8%; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-design='cartoon'] .sticker.on-scene img { filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(43, 20, 64, 0.35)); }
+:root[data-design='cartoon'] .sticker.missing.small { border: 3px dashed rgba(43, 20, 64, 0.45); border-radius: 14px; background: rgba(255, 255, 255, 0.55); box-shadow: none; }
+:root[data-design='cartoon'] .sticker.missing img { opacity: 0.3; }
+
+/* ---------- Boards and boxes in the games ---------- */
+/* Things stand by themselves: their ink is frame enough. */
+:root[data-design='cartoon'] :is(.count-thing, .shelf-spot, .tidy-thing, .care-tool, .sing-card) { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-design='cartoon'] :is(.count-thing, .shelf-spot, .tidy-thing, .feel-face, .opp-card, .care-tool, .sing-card) > img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+:root[data-design='cartoon'] :is(.opp-card, .feel-face) { border: 4px solid var(--line-ink); border-radius: 26px; background: linear-gradient(#ffffff 40%, #fff0cf); box-shadow: 0 5px 0 var(--line-ink); }
+:root[data-design='cartoon'] :is(.opp-card, .feel-face) > img { width: 90%; height: 90%; object-fit: contain; }
+:root[data-design='cartoon'] .shelf-spot > img { object-position: 50% 100%; }
+:root[data-design='cartoon'] .shelf-board { height: 24px; border: 3.5px solid var(--line-ink); border-radius: 12px; background: linear-gradient(#e0a264, #b9693a); box-shadow: none; }
+:root[data-design='cartoon'] .shelf-blanket { border: 4px solid var(--line-ink); border-radius: 18px 18px 28px 28px; background-color: #8c5bf0; box-shadow: none; }
+:root[data-design='cartoon'] :is(.count-badge, .sing-gap) { border: 3.5px solid var(--line-ink); border-radius: 20px; font-family: var(--title); }
+/* Songs and the sound garden: big coloured buttons. */
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing) { display: grid; grid-template: 100% / 100%; place-items: center; overflow: visible; border: 4px solid var(--line-ink); border-radius: 34px; background: var(--face); box-shadow: inset 0 -9px 0 var(--side), inset 0 4px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] .sing-song { width: min(43vw, 32vh, 270px); }
+:root[data-design='cartoon'] .rhymes-pick .sing-song { width: min(43vw, 25vh, 230px); }
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing):nth-child(4n + 1) { --face: linear-gradient(#ffe95c, #ffc02e); --side: #f0861a; }
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing):nth-child(4n + 2) { --face: linear-gradient(#ffffff, #dbeeff); --side: #6fb4f0; }
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing):nth-child(4n + 3) { --face: linear-gradient(#ffb8d4, #ff7fb0); --side: #d8437f; }
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing):nth-child(4n + 4) { --face: linear-gradient(#b8f28a, #62c94a); --side: #2f8f3c; }
+:root[data-design='cartoon'] :is(.sing-song, .garden-thing) > img { width: 84%; height: 84%; border-radius: 0; object-fit: contain; }
+:root[data-design='cartoon'] .story-choose { align-content: safe center; }
+:root[data-design='cartoon'] .story-pictures img { object-fit: contain; border-radius: 0; }
+/* Cards that turn over */
+:root[data-design='cartoon'] .memory-card .face { border: 4px solid var(--line-ink); border-radius: 24px; box-shadow: 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] .memory-card .back { background: url('/assets/looks/cartoon/ui/bit-3.webp') center / 50% auto no-repeat, radial-gradient(circle, rgba(255, 255, 255, 0.28) 2.4px, transparent 3px) 0 0 / 17px 17px, #3d6bff; }
+:root[data-design='cartoon'] .memory-card:nth-child(3n + 2) .back { background-color: #f0539b; }
+:root[data-design='cartoon'] .memory-card:nth-child(3n) .back { background-color: #18a88f; }
+:root[data-design='cartoon'] .memory-card .front { background: linear-gradient(#ffffff 40%, #fff0cf); }
+:root[data-design='cartoon'] .memory-card .front img { width: 90%; height: 90%; }
+/* The xylophone */
+:root[data-design='cartoon'] .xylo-rails { top: 27%; bottom: 27%; border: solid var(--line-ink); border-width: 20px 0; border-radius: 0; background: none; }
+:root[data-design='cartoon'] .xylo-face { border: 4px solid var(--line-ink); border-radius: 22px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 34%, rgba(43, 20, 64, 0.16)), linear-gradient(var(--bar), var(--bar)); box-shadow: 0 4px 0 var(--line-ink); }
+:root[data-design='cartoon'] .xylo-pin { width: 17px; height: 17px; border: 3px solid var(--line-ink); background: #ffe34d; box-shadow: none; }
+:root[data-design='cartoon'] .music-mode { border: 3.5px solid var(--line-ink); border-radius: 22px; background: linear-gradient(#ffffff, #eef1ff); box-shadow: 0 2px 0 var(--line-ink); }
+:root[data-design='cartoon'] .music-mode.on { background: linear-gradient(#ffe95c, #ffb52e); }
+/* Shapes, cups, puzzle, painting */
+:root[data-design='cartoon'] .sorter-box { border: 4px solid var(--line-ink); border-radius: 24px; background: linear-gradient(#f0b878, #d08a4a); box-shadow: 0 5px 0 var(--line-ink); }
+:root[data-design='cartoon'] .cups-table { border-radius: 0; background: linear-gradient(180deg, transparent 62%, var(--line-ink) 62%, var(--line-ink) 63%, #e8a868 63%, #c98247 90%, #96592c 91%, #96592c 97%, var(--line-ink) 97%, var(--line-ink) 98.4%, transparent 98.4%); }
+:root[data-design='cartoon'] :is(.puzzle-board, .puzzle-piece, .paint-page, .story-page, .story-cover, .book-page, .hide-room) { border-radius: 24px; box-shadow: 0 0 0 4px var(--line-ink), 0 6px 0 4px var(--line-ink); }
+:root[data-design='cartoon'] .puzzle-piece { border-radius: 16px; box-shadow: 0 0 0 3.5px var(--line-ink), 0 4px 0 3.5px var(--line-ink); }
+:root[data-design='cartoon'] :is(.puzzle-board, .paint-page, .book-page) { background-color: #fff; }
+:root[data-design='cartoon'] :is(.story-page, .story-cover, .hide-room) { border: 7px solid #fff; }
+:root[data-design='cartoon'] .story-cover > img { top: 3%; width: 58%; max-height: 82%; border-radius: 0; }
+:root[data-design='cartoon'] .paint-swatch { border: 3.5px solid var(--line-ink); box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.45); }
+:root[data-design='cartoon'] .paint-page canvas { border-radius: 24px; }
+:root[data-design='cartoon'] :is(.story-her, .book-cover) { border: 0; box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--line-ink); }
+:root[data-design='cartoon'] :is(.story-her img, .book-cover-pic) { width: 86%; height: 86%; margin: auto; border-radius: 0; object-fit: contain; }
+:root[data-design='cartoon'] .book-picture img { border-radius: 0; }
+
+/* ---------- Evening calm: the last light ---------- */
+:root[data-design='cartoon'][data-calm] .kid { background: #2a2577; }
+:where(:root[data-design='cartoon'][data-calm]) .tn-frame > i { filter: brightness(0.62) saturate(0.95); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root[data-design='cartoon']) :is(.tn-cloud, .toon-bunny, .party-bunny, .tn-bit, .tn-burst, .tn-zz) { animation: none !important; }
+  :where(:root[data-design='cartoon']) .tn-cloud { left: 12%; }
+  :where(:root[data-design='cartoon']) .tn-cloud.c1 { left: 60%; }
+  :where(:root[data-design='cartoon']) .tn-bit:nth-of-type(n) { top: 20%; }
+  :root[data-design='cartoon'] .option.stand, :root[data-design='cartoon'] .option.stand.celebrate::before, :where(:root[data-design='cartoon']) .sign, :where(:root[data-design='cartoon']) .sheet-page { animation: none; }
+}
+
+/* Sideways the toys lie in two short rows, so they are smaller. */
+@media (orientation: landscape) { :root[data-design='cartoon'] .tidy-thing { width: min(13vw, 25vh, 150px); } }
+
+/* The painting has its own sky. */
+:root[data-design='cartoon'] .book-sky { display: none; }
+
+/* Bunny wonders with her, standing under the thing to bring. */
+:root[data-design='cartoon'] .bring .find-real-bunny { inset: auto auto 5% 50%; width: 36vmin; translate: -50% 0; }
+@media (min-aspect-ratio: 1/1) { :root[data-design='cartoon'] .bring .find-real-bunny { inset: auto auto 4% 4%; width: 28vmin; translate: none; } }
+
+/* The sticker lands on the hill in front of Bunny. */
+:root[data-design='cartoon'] .sticker-reveal { inset: auto 0 5%; }
+:root[data-design='cartoon'] .sticker.big { width: min(34vw, 24vh); height: min(34vw, 24vh); border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root[data-design='cartoon'] .sticker.big img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Eid Mubarak ---------- */
+:root[data-design='cartoon'] .eid-celebration { background: repeating-conic-gradient(from 0deg at 50% 40%, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.24) 1deg 9deg, rgba(255, 255, 255, 0) 10deg 18deg), radial-gradient(circle at 50% 40%, #ff9bd0, #d94be0 48%, #5a2bd0); }
+:root[data-design='cartoon'] .eid-friends .toon-bunny { position: relative; width: 170px; }
+:root[data-design='cartoon'] :is(.eid-ar, .eid-en) { font-family: var(--title); font-weight: 800; color: #fff; text-shadow: var(--inked); }
+:root[data-design='cartoon'] .eid-ar { font-size: 4.2rem; line-height: 1.15; color: #ffdc3c; }
+:root[data-design='cartoon'] .eid-en { font-size: 2.3rem; }
+:root[data-design='cartoon'] .eid-avatar { box-shadow: none; }
+:root[data-design='cartoon'] .eid-sweets img { border-radius: 0; object-fit: contain; }
+
+/* ---------- Room between a line of text and what is under it ---------- */
+:root[data-design='cartoon'] :is(p, .hint, h2, h3) + :is(div, ul, ol, button, section, details, input, select, .btn) { margin-top: 12px; }
+:root[data-design='cartoon'] :is(.card, .dialog) > :is(.btn, .nudge-actions, .btn-row) { margin-top: 14px; }
+:root[data-design='cartoon'] :is(.nudge-actions, .btn-row) { gap: 12px; }
+:root[data-design='cartoon'] .world-tile { border: 3.5px solid var(--line-ink); border-radius: 22px; background: #fff; font-family: var(--title); font-weight: 700; font-size: 1.1rem; box-shadow: 0 4px 0 var(--line-ink); }
+
+/* ---------- Pictures in the parent's lists: the whole thing, never cropped to a circle ---------- */
+:root[data-design='cartoon'] .family-person { background: none; border: 0; box-shadow: none; }
+:root[data-design='cartoon'] .family-person:not(.photo) img { object-position: 50% 0; border: 3px solid var(--line-ink); border-radius: 20px; background: linear-gradient(#cdeeff, #ffffff); box-shadow: none; }
+:root[data-design='cartoon'] .family-person .btn.small { padding-inline: 2px; font-size: 0.84rem; white-space: nowrap; }
+:root[data-design='cartoon'] .path-word img { border-radius: 0; object-fit: contain; background: none; box-shadow: none; }
+:root[data-design='cartoon'] .path-skip { border: 2.5px solid var(--line-ink); background: #fff; box-shadow: none; color: var(--ink); }
+:root[data-design='cartoon'] .record-btn { font-family: var(--title); font-weight: 800; }
+:root[data-design='cartoon'] .app-face { width: 96px; margin: 0 auto 6px; }
+
+:root[data-design='cartoon'] .key:not(.erase) { border: 3px solid var(--line-ink); border-radius: 20px; background: linear-gradient(#ffffff, #ffeecb); box-shadow: inset 0 -5px 0 #ffd37a, 0 2px 0 var(--line-ink); font-family: var(--title); font-weight: 800; padding-bottom: 5px; }
+:root[data-design='cartoon'] .key:not(.erase):active { background: #ffd02e; transform: translateY(2px); }
+:root[data-design='cartoon'] :is(.choice-card, .pack-tile) { border: 3px solid var(--line-ink); border-radius: 18px; box-shadow: 0 3px 0 var(--line-ink); }
+:root[data-design='cartoon'] :is(.choice-card, .pack-tile).on { background: linear-gradient(#ffe95c, #ffc02e); box-shadow: 0 3px 0 var(--line-ink), 0 0 0 3px #fff, 0 0 0 5.5px #6238c4; }
+:root[data-design='cartoon'] :is(.pack-picker, .choice-cards) { gap: 13px 11px; }
+:root[data-design='cartoon'] :is(.balance-tip, .checkin-idea, p.note, .cert-badge, .milestone-list > li, .words-stat, .first-run li) { border: 2.5px solid var(--line-ink); border-radius: 16px; }
+:root[data-design='cartoon'] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea) { border: 2.5px solid var(--line-ink); border-radius: 14px; background: #fff; }
+:root[data-design='cartoon'] .animal { border: 2.5px solid var(--line-ink); border-radius: 14px; }
+:root[data-design='cartoon'] .animal.on { background: linear-gradient(#ffffff 55%, #ffeecb); }
+
+/* ---------- Welcome: a frame of a comic over the words ---------- */
+:where(:root[data-design='cartoon']) .welcome-scene { position: relative; flex: none; height: min(42vh, 380px); margin: 12px calc(-1 * var(--parent-pad, 16px) + 6px) 8px; overflow: hidden; border: 4px solid var(--line-ink); border-radius: 26px; box-shadow: 0 5px 0 var(--line-ink); }
+:where(:root[data-design='cartoon']) .welcome-scene .tn-place { background-image: var(--wide); background-position: 50% 84%; }
+:where(:root[data-design='cartoon']) .welcome-scene.step-3 { height: min(24vh, 210px); }
+:where(:root[data-design='cartoon']) .welcome-bunny { position: absolute !important; left: 50%; bottom: 2%; width: calc(56 * var(--m)); translate: -50% 0; }
+:where(:root[data-design='cartoon']) .welcome-scene.step-3 .welcome-bunny { width: calc(34 * var(--m)); }
+:where(:root[data-design='cartoon']) .tn-lock { position: absolute; right: 9%; bottom: 7%; height: calc(28 * var(--m)); }
+:where(:root[data-design='cartoon']) .step-3 .tn-lock { height: calc(19 * var(--m)); }
+:root[data-design='cartoon'] .first-run .intro { flex: 1; }
+:root[data-design='cartoon'] .first-run h1 { margin-top: 10px; font-size: 2rem; }
+:root[data-design='cartoon'] .first-run-actions .btn { min-height: 58px; font-size: 1.4rem; }
+
+/* ---------- Bigger pictures where there is room ---------- */
+@media (min-width: 700px) {
+  :root[data-design='cartoon'] .place .games-row { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 26px 20px; }
+  :root[data-design='cartoon'] .place .tile-pic { width: 146px; height: 146px; }
+  :root[data-design='cartoon'] .place .game-tile strong { font-size: 1.35rem; }
+}
+
+@media (orientation: portrait) {
+  :root[data-design='cartoon'] .feel-grid { grid-template-columns: repeat(2, min(43vw, 25vh)); justify-content: space-evenly; gap: 3vh 3vw; padding-top: 5vh; }
+}

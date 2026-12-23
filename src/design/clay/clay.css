@@ -267,7 +267,7 @@
 :root[data-design='clay'] .point-skip { background: none; border-image: url('/assets/looks/clay/ui/disc-white.webp') 0 fill / 0 / var(--rim, 7px); color: var(--ink); }
 
 /* Bunny looks in to cheer */
-:root[data-design='clay'] .mascot-cheer { width: clamp(110px, 32vmin, 230px); }
+:root[data-design='clay'] div.mascot-cheer { width: clamp(110px, 32vmin, 230px); }
 /* One Bunny at a time: not while Bunny is on the turntable or asleep. */
 :root[data-design='clay'] .kid:has(.clay-party, .clay-night) div.mascot-cheer { display: none; }
 :root[data-design='clay'] .mascot { transform: none; }

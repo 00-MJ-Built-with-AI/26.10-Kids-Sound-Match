@@ -3438,6 +3438,14 @@ html.kid-locked body {
   color: var(--primary-strong);
 }
 
+/* The complete designs show each game's own picture. */
+.qp-game-icon img {
+  display: block;
+  width: 100%;
+  height: 64px;
+  object-fit: contain;
+}
+
 .qp-game-icon svg {
   width: 30px;
   height: 30px;

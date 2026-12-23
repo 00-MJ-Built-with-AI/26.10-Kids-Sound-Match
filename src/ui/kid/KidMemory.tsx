@@ -205,7 +205,7 @@ export function KidMemory({
 
   return (
     <KidFrame
-      stage={stage}
+      stage={stage === 'playing' ? 'memory' : stage}
       onGateOpen={() => {
         gateRef.current = true;
         audio.stop();

@@ -34,7 +34,7 @@ export interface DesignKit {
 }
 
 /** Each design's code, fetched on demand. */
-const LOADERS: Partial<Record<Design, () => Promise<{ kit: DesignKit }>>> = { paper: () => import('./paper'), clay: () => import('./clay') };
+const LOADERS: Partial<Record<Design, () => Promise<{ kit: DesignKit }>>> = { paper: () => import('./paper'), clay: () => import('./clay'), cartoon: () => import('./cartoon') };
 
 const PREVIEW_KEY = 'ksm.designPreview';
 /** `/?design=paper` shows an unfinished design in this tab only; nothing is saved to the child. */

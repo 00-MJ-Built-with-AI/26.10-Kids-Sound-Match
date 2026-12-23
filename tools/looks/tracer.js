@@ -35,6 +35,10 @@ vec3 pic(sampler2D t,vec3 p){ return texture(t,vec2(p.x+.5,.5-p.y)).rgb; }
 struct Mat{ vec3 col; float rough, spec, sss; vec3 emit; float bump; float glass; };
 `;
 const TAIL = `
+#ifndef STEPS
+#define STEPS 150
+#define NEAR .0012
+#endif
 #ifndef SURF
 #define SURF clayBump
 #endif
@@ -42,9 +46,9 @@ float clayBump(vec3 p){ float d=(fbm(p*3.1)-.45)*.020+(fbm(p*9.)-.45)*.007+(nois
  vec3 c=floor(p*2.3); float h=hash(c+3.); if(h>.45){ vec3 f=(c+.5+(vec3(hash(c),hash(c+1.),hash(c+2.))-.5)*.5)/2.3; vec3 q=p-f; float r=length(q*vec3(1.,.75,1.)); d+=sin(r*165.+noise(p*7.)*7.)*.0011*smoothstep(.2,.06,r); }
  return d; }
 float mb(vec3 p,float b){ return map(p).x+(b>0.?SURF(p)*b:0.); }
-vec3 nrm(vec3 p,float b){ vec2 e=vec2(1,-1)*.0012; return normalize(e.xyy*mb(p+e.xyy,b)+e.yyx*mb(p+e.yyx,b)+e.yxy*mb(p+e.yxy,b)+e.xxx*mb(p+e.xxx,b)); }
-float march(vec3 ro,vec3 rd,float tm,out float id){ float t=.0; id=-1.; for(int i=0;i<150;i++){ vec2 h=map(ro+rd*t); if(h.x<.0005+t*.00006){ id=h.y; return t; } t+=h.x*.9; if(t>tm) break; } return -1.; }
-bool blocked(vec3 ro,vec3 rd,float tm){ float t=.004; for(int i=0;i<80;i++){ float h=map(ro+rd*t).x; if(h<.0006) return true; t+=h; if(t>tm) return false; } return false; }
+vec3 nrm(vec3 p,float b){ vec2 e=vec2(1,-1)*NEAR; return normalize(e.xyy*mb(p+e.xyy,b)+e.yyx*mb(p+e.yyx,b)+e.yxy*mb(p+e.yxy,b)+e.xxx*mb(p+e.xxx,b)); }
+float march(vec3 ro,vec3 rd,float tm,out float id){ float t=.0; id=-1.; for(int i=0;i<STEPS;i++){ vec2 h=map(ro+rd*t); if(h.x<.0005+t*.00006){ id=h.y; return t; } t+=h.x*.9; if(t>tm) break; } return -1.; }
+bool blocked(vec3 ro,vec3 rd,float tm){ float t=.004; for(int i=0;i<STEPS;i++){ float h=map(ro+rd*t).x; if(h<.0006) return true; t+=h; if(t>tm) return false; } return false; }
 mat3 basis(vec3 n){ vec3 a=abs(n.x)>.9?vec3(0,1,0):vec3(1,0,0); vec3 t=normalize(cross(n,a)); return mat3(t,cross(n,t),n); }
 vec3 cosDir(vec3 n){ float a=R()*2.*PI,z=R(); float s=sqrt(z); return normalize(basis(n)*vec3(cos(a)*s,sin(a)*s,sqrt(1.-z))); }
 vec3 coneDir(vec3 n,float cm){ float z=mix(cm,1.,R()),a=R()*2.*PI,s=sqrt(1.-z*z); return basis(n)*vec3(cos(a)*s,sin(a)*s,z); }
@@ -55,7 +59,9 @@ vec4 lightPos(int i){return vec4(0);} vec3 lightCol(int i){return vec3(0);}
 #endif
 vec4 trace(vec3 ro,vec3 rd){ vec3 L=vec3(0),T=vec3(1); bool spec=true; float alpha=0.; vec3 kd=normalize(uKeyDir); float cm=cos(uKeySize);
  for(int b=0;b<5;b++){ float id; float t=march(ro,rd,60.,id); if(t<0.){ L+=T*env(rd,spec&&b>0); break; }
-  vec3 p=ro+rd*t; if(b==0) alpha=id<.5?0.:1.; Mat m; m.col=vec3(.8);m.rough=.6;m.spec=.5;m.sss=0.;m.emit=vec3(0);m.bump=1.;m.glass=0.; material(id,p,m);
+  vec3 p=ro+rd*t; if(b==0) alpha=id<.5?0.:1.;
+  if(b==0&&uMode==2&&id<.5){ // the floor is left out of the picture: only its shadow is kept
+   vec3 l=coneDir(kd,cm),q=p+vec3(0,.003,0); float ky=dot(uKeyCol,vec3(.33))*max(l.y,0.)*2.*(1.-cm),sk=dot(uSkyTop,vec3(.33)); float lit=(blocked(q,l,1.25)?0.:ky)+(blocked(q,cosDir(vec3(0,1,0)),1.1)?0.:sk); float sh=(1.-lit/(ky+sk))*.62; return vec4(vec3(.020,.012,.045)*sh,sh); } Mat m; m.col=vec3(.8);m.rough=.6;m.spec=.5;m.sss=0.;m.emit=vec3(0);m.bump=1.;m.glass=0.; material(id,p,m);
   vec3 n=nrm(p,m.bump); if(dot(n,rd)>0.) n=reflect(n,rd); L+=T*min(m.emit,b>0&&!spec&&LIGHTS>0?vec3(1.2):vec3(99));
   float F=(.04+.96*pow(1.-max(dot(n,-rd),0.),5.)*(1.-m.rough))*m.spec;
   if(m.glass>0.&&R()<m.glass){ T*=m.col; ro=p+rd*.03-n*.01; rd=normalize(rd+(vec3(R(),R(),R())-.5)*.12*m.rough); // thin coloured glass: walk on through
@@ -77,8 +83,8 @@ void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2
 const SHOW = `#version 300 es
 precision highp float; uniform sampler2D t; uniform float n,uExp,uSat; uniform int uCut; out vec4 o;
 vec3 tm(vec3 x){ float a=max(x.r,max(x.g,x.b)); float b=a<.6?a:.6+.4*(1.-exp(-(a-.6)/.4)); vec3 c=x*(b/max(a,1e-4)); float w=smoothstep(1.,4.,a); return mix(c,vec3(b),w*.55); }
-void main(){ vec4 c=texelFetch(t,ivec2(gl_FragCoord.xy),0)/n; vec3 x=tm(c.rgb*uExp); float l=dot(x,vec3(.25,.65,.1)); x=max(mix(vec3(l),x,uSat),0.); x=mix(x*12.92,1.055*pow(x,vec3(1./2.4))-.055,step(.0031308,x));
- float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; x+=d/255.; float a=uCut==1?c.a:1.; o=vec4(x*a,a); }`;
+void main(){ vec4 c=texelFetch(t,ivec2(gl_FragCoord.xy),0)/n; if(uCut==2) c.rgb/=max(c.a,1e-3); vec3 x=tm(c.rgb*uExp); float l=dot(x,vec3(.25,.65,.1)); x=max(mix(vec3(l),x,uSat),0.); x=mix(x*12.92,1.055*pow(x,vec3(1./2.4))-.055,step(.0031308,x));
+ float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; x+=d/255.; float a=uCut>0?min(c.a,1.):1.; o=vec4(x*a,a); }`;
 
 export const hex = (h) => [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
 export const glsl3 = (h) => `vec3(${hex(h).map((v) => v.toFixed(4)).join(',')})`;
@@ -147,22 +153,25 @@ const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, 
 gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
 const build = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(h); const ln = Number(log.match(/0:(\d+)/)?.[1]); throw new Error(log + '\n' + s.split('\n').slice(Math.max(0, ln - 2), ln + 1).join('\n')); } gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
 
-/** Renders a scene and returns a data URL. mode 1 keeps only the objects, on a clear background. */
+const progs = new Map(), made = (fs) => progs.get(fs) ?? (progs.set(fs, build(VS, fs)), progs.get(fs));
+/** Renders a scene and returns a data URL (type 'canvas': a canvas). mode 1 keeps only the objects, on a clear background. */
 export async function render(scene, { width, height, spp = 64, mode = 0, type = 'image/webp', quality = 0.92, region } = {}) {
   canvas.width = width; canvas.height = height;
-  const prog = build(VS, HEAD + scene.glsl + TAIL), show = build(VS, SHOW);
+  const prog = made(HEAD + scene.glsl + TAIL), show = made(SHOW), own = [];
   const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, width, height); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.useProgram(prog); const u = (n) => gl.getUniformLocation(prog, n);
-  for (const [i, t] of (scene.textures ?? []).entries()) { const e = t.data ? t : await edgeTexture(t, t.size ?? 512); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, e.w ?? e.size, e.h ?? e.size, 0, gl.RGBA, gl.FLOAT, e.data); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.uniform1i(u('uT' + i), i); }
+  for (const [i, t] of (scene.textures ?? []).entries()) { const e = t.data ? t : await edgeTexture(t, t.size ?? 512); gl.activeTexture(gl.TEXTURE0 + i); own.push(gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, own.at(-1)); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, e.w ?? e.size, e.h ?? e.size, 0, gl.RGBA, gl.FLOAT, e.data); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.uniform1i(u('uT' + i), i); }
+  for (const [k, v] of Object.entries(scene.values ?? {})) Array.isArray(v) ? gl.uniform2fv(u(k), v) : gl.uniform1f(u(k), v);
   const s = scene; gl.uniform2f(u('uRes'), width, height); gl.uniform3fv(u('uCam'), s.cam); gl.uniform3fv(u('uTarget'), s.target); gl.uniform1f(u('uFov'), s.fov); gl.uniform1f(u('uAperture'), s.aperture ?? 0.02);
   gl.uniform1f(u('uFocus'), s.focus ?? Math.hypot(...s.cam.map((v, i) => v - s.target[i]))); gl.uniform2fv(u('uShift'), s.shift ?? [0, 0]);
   gl.uniform3fv(u('uKeyDir'), s.keyDir); gl.uniform3fv(u('uKeyCol'), s.keyCol); gl.uniform1f(u('uKeySize'), s.keySize); gl.uniform3fv(u('uSkyTop'), s.skyTop); gl.uniform3fv(u('uSkyLow'), s.skyLow); gl.uniform1i(u('uMode'), mode);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.enable(gl.SCISSOR_TEST); gl.viewport(0, 0, width, height); gl.bindVertexArray(gl.createVertexArray());
   const tile = 256;
   for (let f = 0; f < spp; f++) { gl.uniform1f(u('uFrame'), f); gl.uniform1f(u('uSeed'), f * 7919); for (let y = 0; y < height; y += tile) for (let x = 0; x < width; x += tile) { gl.scissor(x, y, tile, tile); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); } if (f % 4 === 3) { gl.finish(); await new Promise((r) => setTimeout(r)); } }
-  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(show); gl.uniform1i(gl.getUniformLocation(show, 't'), 15); gl.uniform1f(gl.getUniformLocation(show, 'n'), spp); gl.uniform1f(gl.getUniformLocation(show, 'uExp'), s.exposure ?? 1); gl.uniform1f(gl.getUniformLocation(show, 'uSat'), s.saturation ?? 1.08); gl.uniform1i(gl.getUniformLocation(show, 'uCut'), mode === 1 ? 1 : 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
-  gl.deleteTexture(tex);
+  gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(show); gl.uniform1i(gl.getUniformLocation(show, 't'), 15); gl.uniform1f(gl.getUniformLocation(show, 'n'), spp); gl.uniform1f(gl.getUniformLocation(show, 'uExp'), s.exposure ?? 1); gl.uniform1f(gl.getUniformLocation(show, 'uSat'), s.saturation ?? 1.08); gl.uniform1i(gl.getUniformLocation(show, 'uCut'), mode); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+  gl.deleteTexture(tex); gl.deleteFramebuffer(fb); own.forEach((t) => gl.deleteTexture(t));
+  if (type === 'canvas') { const o = new OffscreenCanvas(width, height); o.getContext('2d', { willReadFrequently: true }).drawImage(canvas, 0, 0); return o; }
   if (!s.bloom) return canvas.toDataURL(type, quality);
   // Light that spills around bright glass, as a lens would show it.
   const c = document.createElement('canvas'); c.width = width; c.height = height; const g = c.getContext('2d'); g.drawImage(canvas, 0, 0); const k = width / 412; g.globalCompositeOperation = 'screen';

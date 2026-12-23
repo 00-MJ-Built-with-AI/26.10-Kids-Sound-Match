@@ -33,7 +33,7 @@ export const boxOf = (subs) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (
  * { size, pieces: [{ subs, fill, line: { c, w }, even, box, frame, clip }], frames, sec, tile }, in a 512 square.
  * `tile` is the drawing's old rounded background: its colour, and whether the picture fills it (a room, a street).
  */
-export async function piecesOf(url) {
+export async function piecesOf(url, { smooth = false } = {}) {
   holder.innerHTML = await (await fetch(url)).text(); const svg = holder.querySelector('svg'); for (const s of svg.querySelectorAll('style')) s.textContent = s.textContent.replace(/animation[^;}]*[;}]/g, (x) => (x.endsWith('}') ? '}' : '')).replace(/\.\w+:not\([^)]*\)\s*\{[^}]*\}/g, '');
   // A shape used twice (the child, and the same child under the magnifying glass) is copied out in full.
   for (let n = 0, u; n < 40 && (u = [...svg.querySelectorAll('use')].find((e) => !e.closest('defs'))); n++) { const from = svg.querySelector(u.getAttribute('href') ?? u.getAttribute('xlink:href')), g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `${u.getAttribute('transform') ?? ''} translate(${u.getAttribute('x') ?? 0} ${u.getAttribute('y') ?? 0})`); if (from) { const c = from.cloneNode(true); c.removeAttribute('id'); g.append(c); } u.replaceWith(g); }
@@ -43,6 +43,8 @@ export async function piecesOf(url) {
   const vb = svg.viewBox.baseVal, scale = 512 / Math.max(vb.width || 512, vb.height || 512), pieces = [], fluent = vb.width < 100; let tile = null, frames = 1; const seen = new Map();
   const all = [...svg.querySelectorAll('path,circle,ellipse,rect,polygon,polyline,line,text,image')], root = svg.getBoundingClientRect(), place = (el) => { const m = el.getScreenCTM(); return new DOMMatrix([m.a, m.b, m.c, m.d, m.e - root.x, m.f - root.y]); };
   const window_ = (el) => { for (let e = el.parentElement; e && e !== svg; e = e.parentElement) { const id = /#([^"')]+)/.exec(e.getAttribute('clip-path') ?? '')?.[1]; if (id && id !== 'tile') { const c = svg.querySelector('#' + CSS.escape(id))?.firstElementChild; if (c && !fluent) return outline(c, place(e), 1.2); } if (e.tagName === 'svg') { const r = e.getBoundingClientRect(); if (r.width < 500) return null; } } return null; };
+  // A bite taken out of a shape (the moon is a circle with a bite): the black parts of its mask.
+  const bites = (el, m) => { for (let e = el; e && e !== svg; e = e.parentElement) { const id = /#([^"')]+)/.exec(e.getAttribute('mask') ?? '')?.[1], k = id && svg.querySelector('#' + CSS.escape(id)); if (!k || !k.querySelector('rect')) continue; const out = [...k.children].filter((q) => q.tagName !== 'rect' && hex(rgba(q.getAttribute('fill') ?? '#fff')) === '#000000').flatMap((q) => outline(q, e === el ? m : place(e), 1.2)); if (out.length) return out; } return null; };
   for (const el of all) {
     if (el.closest('defs,mask,clipPath,symbol') || /_f+_/.test(el.closest('[filter]')?.getAttribute('filter') ?? '')) continue;
     const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -54,10 +56,10 @@ export async function piecesOf(url) {
     const line = noLine ? null : { c: flat(cs.stroke, svg), w: parseFloat(cs.strokeWidth) * k }; if (!fill && !line?.c) continue;
     if (el.tagName === 'rect' && !fluent && el.getAttribute('rx') === '60' && el.getAttribute('width') === '392') { tile = { color: fill }; continue; }
     if (tile && !pieces.length && fill && op < 0.99 && hex(fill) === '#FFFFFF') continue; // the old glow and speckles
-    if (tile && !pieces.length && hex(fill ?? [0, 0, 0]) === '#FFFFFF' && el.tagName === 'path') continue;
-    const subs = outline(el, m, 1.2).filter((s) => s.p.length > 2 || line); if (!subs.length) continue; const box = boxOf(subs); if (Math.max(box.w, box.h) < 1.2 && !line) continue;
+    const subs = outline(el, m, smooth ? 1.2 / Math.max(k, 0.5) : 1.2).filter((s) => s.p.length > 2 || line); if (!subs.length) continue; const box = boxOf(subs); if (tile && !pieces.length && hex(fill ?? [0, 0, 0]) === '#FFFFFF' && el.tagName === 'path' && Math.max(box.w, box.h) < 40) continue; // its old sparkles
+    if (Math.max(box.w, box.h) < 1.2 && !line) continue;
     const key = el.getAttribute('d'); if (fluent && key && seen.has(key) && fill && fill[3] < 0.98) continue; if (key) seen.set(key, 1);
-    pieces.push({ subs, fill, line: line?.c ? line : null, even: cs.fillRule === 'evenodd', box, frame, clip });
+    pieces.push({ subs, fill, line: line?.c ? line : null, even: cs.fillRule === 'evenodd', box, frame, clip, bite: bites(el, m) });
   }
   // An outline drawn first and the same line again in colour is one piece, not two.
   const same = (a, b) => a.subs && b?.subs && a.subs.length === b.subs.length && Math.abs(a.box.x - b.box.x) + Math.abs(a.box.y - b.box.y) + Math.abs(a.box.w - b.box.w) + Math.abs(a.box.h - b.box.h) < 1.5;

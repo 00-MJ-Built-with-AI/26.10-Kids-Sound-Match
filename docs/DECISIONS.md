@@ -583,3 +583,10 @@ Interview answers: bundle the camera model (approved download); the camera speak
   drawing among photos would give the answer away. The small bird is blue there, so it isn't taken for the parrot.
 - Opening the app without internet took about 8 seconds, because the offline store read through every file for each
   picture. It now looks each file up directly, and Home opens in under a second. This helps every look.
+- Corrected in Paper Town: the moon shape was a full circle, and the nappy, the pants, both cups and two book tiles had
+  lost their white parts. Every other drawing was checked for the same two faults.
+- An app update now downloads only the photos and sounds that changed. Before, changing one picture made every phone
+  fetch all of them again.
+- **Clay Studio's models**: each shape of a drawing is rolled into its own lump of clay and photographed with the
+  studio's camera and lamps (`tools/looks/clay-relief.js`). 141 words got new drawings in `tools/looks/drawings/`
+  (the ones that had only a photo, and animals that were only a head); Cartoon World will use the same ones.

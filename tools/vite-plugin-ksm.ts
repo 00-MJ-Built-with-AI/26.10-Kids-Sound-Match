@@ -99,23 +99,23 @@ function copyDir(from: string, to: string): void {
 
 /** Photos and sounds: cached as they're used and, a little at a time, in the background. */
 const MEDIA = /\.(jpe?g|webp|png|wav|mp3|m4a|ogg|woff2)$/i;
-/** A look's own pictures and fonts: only fetched for a child who is using that look. */
-const LOOK_FILE = /^\.\/assets\/looks\//;
 
-function serviceWorker(core: string[], media: string[], version: string, mediaVersion: string): string {
+function serviceWorker(core: string[], media: [url: string, hash: string][], version: string): string {
   return `// Generated at build time. Caches the whole app so it works offline (spec rule 10).
 // The app itself is cached at once; the photos and sounds (most of the size) as they're played and,
 // a few at a time, in the background, so an older phone isn't asked for everything on the first visit.
-// The media cache only changes when a photo or sound does, so an app update doesn't download them again.
+// Each photo and sound is kept under its own version, so an update only downloads the ones that changed.
 const CACHE = 'ksm-${version}';
-const MEDIA_CACHE = 'ksm-media-${mediaVersion}';
+const MEDIA_CACHE = 'ksm-media-v2';
 const SHARED_CACHE = 'ksm-shared';
 // The camera's recognition model (18 MB): fetched the first time the camera opens, kept across updates.
 const MODEL_CACHE = 'ksm-models-v1';
 const CORE = ${JSON.stringify(core)};
-const LATER = ${JSON.stringify(media.filter((u) => !LOOK_FILE.test(u)))};
-const LOOKS = ${JSON.stringify(media.filter((u) => LOOK_FILE.test(u)))};
-const later = new Set([...LATER, ...LOOKS].map((u) => new URL(u, self.registration.scope).href));
+const MEDIA = ${JSON.stringify(Object.fromEntries(media))};
+const LATER = Object.keys(MEDIA).filter((u) => !u.startsWith('./assets/looks/'));
+const LOOKS = Object.keys(MEDIA).filter((u) => u.startsWith('./assets/looks/'));
+/** Where each photo and sound is kept: its address, with its version. */
+const keptAs = new Map(Object.entries(MEDIA).map(([u, v]) => { const href = new URL(u, self.registration.scope).href; return [href, href + '?v=' + v]; }));
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -123,6 +123,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== MEDIA_CACHE && k !== SHARED_CACHE && k !== MODEL_CACHE).map((k) => caches.delete(k))))
+      // Photos and sounds that changed or went away.
+      .then(() => caches.open(MEDIA_CACHE))
+      .then((cache) => cache.keys().then((kept) => { const now = new Set(keptAs.values()); return Promise.all(kept.filter((r) => !now.has(r.url)).map((r) => cache.delete(r))); }))
       .then(() => self.clients.claim()),
   );
 });
@@ -133,12 +136,12 @@ function warm(look) {
   warming = (warming ?? Promise.resolve()).then(async () => {
     const cache = await caches.open(MEDIA_CACHE);
     const todo = [];
-    for (const u of list) if (!(await cache.match(u, { ignoreVary: true }))) todo.push(u);
+    for (const u of list) if (!(await cache.match(keptAs.get(new URL(u, self.registration.scope).href), { ignoreVary: true }))) todo.push(u);
     const next = async () => {
       for (let u = todo.shift(); u; u = todo.shift()) {
         try {
-          const res = await fetch(u);
-          if (res.ok) await cache.put(u, res);
+          const res = await fetch(u, { cache: 'no-cache' });
+          if (res.ok) await cache.put(keptAs.get(new URL(u, self.registration.scope).href), res);
         } catch {
           return; // offline: try again next visit
         }
@@ -185,16 +188,15 @@ self.addEventListener('fetch', (event) => {
   // read through every stored file for each picture (Home took 8 seconds to open offline).
   const plain = new URL(request.url);
   plain.search = '';
+  const media = keptAs.get(plain.href);
   event.respondWith(
-    caches.match(plain.href, { ignoreVary: true }).then((hit) => {
+    caches.match(media ?? plain.href, { ignoreVary: true }).then((hit) => {
       if (hit) return hit;
       if (request.mode === 'navigate') return caches.match('./index.html').then((page) => page || fetch(request));
       return fetch(request).then((res) => {
-        const url = new URL(request.url);
-        url.search = '';
-        if (res.ok && later.has(url.href)) {
+        if (res.status === 200 && media) {
           const copy = res.clone();
-          event.waitUntil(caches.open(MEDIA_CACHE).then((cache) => cache.put(url.href, copy)));
+          event.waitUntil(caches.open(MEDIA_CACHE).then((cache) => cache.put(media, copy)));
         }
         return res;
       });
@@ -423,17 +425,17 @@ export function ksmPlugin(opts: Options): Plugin {
         (f) => f !== 'sw.js' && f !== 'build-info.json' && !f.startsWith('.well-known/') && !f.startsWith('models/') && !f.split('/').pop()!.startsWith('_'),
       );
       const hash = createHash('sha256');
-      const mediaHash = createHash('sha256');
+      const versions = new Map<string, string>();
       for (const f of precache) {
         const bytes = fs.readFileSync(path.join(outDir, f));
         hash.update(f).update(bytes);
-        if (MEDIA.test(f)) mediaHash.update(f).update(bytes);
+        if (MEDIA.test(f)) versions.set(f, createHash('sha256').update(bytes).digest('hex').slice(0, 8));
       }
       const core = ['./', ...precache.filter((f) => !MEDIA.test(f) || f.startsWith('icon')).map((f) => `./${f}`)];
-      const media = precache.filter((f) => MEDIA.test(f) && !f.startsWith('icon')).map((f) => `./${f}`);
+      const media = precache.filter((f) => MEDIA.test(f) && !f.startsWith('icon')).map((f): [string, string] => [`./${f}`, versions.get(f)!]);
       fs.writeFileSync(
         path.join(outDir, 'sw.js'),
-        serviceWorker(core, media, hash.digest('hex').slice(0, 12), mediaHash.digest('hex').slice(0, 12)),
+        serviceWorker(core, media, hash.digest('hex').slice(0, 12)),
       );
     },
   };

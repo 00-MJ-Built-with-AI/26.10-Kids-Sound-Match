@@ -73,7 +73,7 @@ export async function collage(url, { size = 400, pad = 16, margin = true, tileCa
       if (p.frame !== null && p.frame !== f) { continue; }
       if (p.text !== undefined) { const c = card(p.fill); piece(g, (t) => { t.font = `400 ${p.size * 1.12}px Lalezar`; t.textAlign = p.anchor === 'middle' ? 'center' : p.anchor === 'end' ? 'right' : 'left'; t.fillText(p.text, p.at[0], p.at[1]); }, c, { lift: 3 }); continue; }
       if (p.image) { const im = new Image(); im.src = p.image; await im.decode(); const a = im.naturalWidth / im.naturalHeight, w = Math.min(p.box.w, p.box.h * a), h = w / a; print(g, im, p.box.x + (p.box.w - w) / 2, p.box.y + (p.box.h - h) / 2, w, h, { edge: 7, lift: 4 }); continue; }
-      const cutTo = p.clip ? (draw) => (t) => { t.save(); t.beginPath(); for (const c of p.clip) c.p.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.clip(); draw(t); t.restore(); } : (d) => d;
+      const bitten = p.bite ? (d) => (t) => { d(t); t.save(); t.globalCompositeOperation = 'destination-out'; t.beginPath(); for (const c of p.bite) c.p.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.fill(); t.restore(); } : (d) => d, cutTo = p.bite ? bitten : p.clip ? (draw) => (t) => { t.save(); t.beginPath(); for (const c of p.clip) c.p.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); t.clip(); draw(t); t.restore(); } : (d) => d;
       if (!p.subs) continue; const big = Math.max(p.box.w, p.box.h), eps = Math.min(1.5, 0.05 + big * 0.0068), wander = Math.min(0.9, big * 0.008), lift = Math.min(6, 1.1 + big * 0.014);
       const inked = p.line && (hex(p.line.c) === LINE || (p.fill && hex(p.line.c) === hex(p.fill)));
       if (p.fill && p.fill[3] > 0.04) {

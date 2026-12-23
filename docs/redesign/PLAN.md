@@ -33,5 +33,11 @@ The brief is `docs/REDESIGN-PROMPT.md`. Tick things here as they land, so work c
   - [x] tablet, sideways and computer; look chooser and the Home card; then `READY_DESIGNS`
   - [x] text contrast (`tools/looks/contrast.js`), offline (`tools/looks/offline.mjs`), 11.7 MB of pictures
 - [ ] 4 Clay Studio: the same list (the kit also needs `Welcome`; each design needs `ui/preview.webp` from `tools/looks/preview.mjs`, and `drawn.css` from `recolour.mjs`)
+  - [x] the clay modeller (`clay-relief.js`), new drawings (`tools/looks/drawings/`, written out by `make.mjs`), sheets to look at (`clay-sheet.mjs`)
+  - [ ] all pictures (`words.mjs clay`), backgrounds, avatars, stickers
+  - [ ] the set: studio backdrops, Bunny's poses, Home's table, cards and buttons, icons, `drawn.css`
+  - [ ] Home, game screen, celebration, end, rest, welcome, her menu, look preview
+  - [ ] every other game and parent page, seasons, Evening calm, tablet, sideways, computer
+  - [ ] contrast, offline, size, then `READY_DESIGNS`
 - [ ] 5 Cartoon World: the same list
 - [ ] 6 Final pass and the "Done means" list in the brief

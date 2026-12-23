@@ -10,7 +10,7 @@ export function Home(home: HomeModel) {
     const place = home.places.find((p) => p.id === id);
     if (!place || !place.tiles.length) return null;
     return (
-      <button type="button" className={`building building-${id}`} onClick={() => setOpen(id)}>
+      <button type="button" className={`building building-${id}`} data-go={id} onClick={() => setOpen(id)}>
         <img src={paper(`town/${id}`)} alt="" draggable={false} />
         <span className="building-sign">{place.label}</span>
       </button>
@@ -54,7 +54,7 @@ export function Home(home: HomeModel) {
         <Hill edge="flat" color="var(--road)" className="h4">
           <span className="road-line" />
         </Hill>
-        <button type="button" className="bus" onClick={home.start.on} disabled={!home.start.ok}>
+        <button type="button" className="bus" data-go="start" onClick={home.start.on} disabled={!home.start.ok}>
           <Bunny mood="wave" />
           <img className="bus-body" src={paper('town/bus')} alt="" draggable={false} />
           <img className="wheel a" src={paper('town/wheel')} alt="" draggable={false} />
@@ -76,7 +76,7 @@ export function Home(home: HomeModel) {
             </button>
           )}
           {home.menu && (
-            <button type="button" className="town-card pick" onClick={home.menu.on}>
+            <button type="button" className="town-card pick" data-go="menu" onClick={home.menu.on}>
               <img src={paper('town/picks')} alt="" />
               <strong>{home.menu.label}</strong>
             </button>
@@ -90,7 +90,7 @@ export function Home(home: HomeModel) {
         ) : (
           <span className="town-child">{home.avatar}</span>
         )}
-        <button type="button" className="town-door" aria-label={home.parentsLabel} onClick={() => setOpen('parents')}>
+        <button type="button" className="town-door" data-go="parents" aria-label={home.parentsLabel} onClick={() => setOpen('parents')}>
           <img src={paper('town/door')} alt="" />
         </button>
       </div>

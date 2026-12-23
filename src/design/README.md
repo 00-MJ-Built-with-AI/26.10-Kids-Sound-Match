@@ -3,10 +3,10 @@
 A design is a whole look: its own Home, scenery, Bunny, pictures, lettering and icons. It is loaded only for a child
 who uses it. To try one: `/?design=paper` on the dev server.
 
-- `kit.ts`: what a design has to bring (`DesignKit`): `Home`, `Bunny`, `Scenery`, `Stage`, `Celebrate`, `Idle`, `Rest`.
+- `kit.ts`: what a design has to bring (`DesignKit`): `Home`, `Bunny`, `Scenery`, `Stage`, `Celebrate`, `Idle`, `Rest`, `Welcome`.
   A shared screen calls `useDesign()` and hands that part over when a design is loaded; otherwise it shows the older look.
 - `pics.ts`: `pic('packs/animals/cat.jpg')` gives the design's own version of a picture.
-- `common/`: parts that only a design's Home uses, whatever the design.
+- `common/`: parts that designs share: what Home knows (`home`), and the question's rows of things to tap (`rows.tsx`).
 - `<design>/`: its components, and `<design>.css`, which must supply every role below under `:root[data-design='<design>']`.
 
 ## Roles

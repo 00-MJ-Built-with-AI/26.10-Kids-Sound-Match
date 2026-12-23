@@ -112,7 +112,8 @@ const SHARED_CACHE = 'ksm-shared';
 const MODEL_CACHE = 'ksm-models-v1';
 const CORE = ${JSON.stringify(core)};
 const MEDIA = ${JSON.stringify(Object.fromEntries(media))};
-const LATER = Object.keys(MEDIA).filter((u) => !u.startsWith('./assets/looks/'));
+// Every phone keeps the small picture of each design, to choose from without a connection.
+const LATER = Object.keys(MEDIA).filter((u) => !u.startsWith('./assets/looks/') || u.endsWith('/ui/preview.webp'));
 const LOOKS = Object.keys(MEDIA).filter((u) => u.startsWith('./assets/looks/'));
 /** Where each photo and sound is kept: its address, with its version. */
 const keptAs = new Map(Object.entries(MEDIA).map(([u, v]) => { const href = new URL(u, self.registration.scope).href; return [href, href + '?v=' + v]; }));

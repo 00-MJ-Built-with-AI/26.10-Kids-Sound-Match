@@ -590,3 +590,13 @@ Interview answers: bundle the camera model (approved download); the camera speak
 - **Clay Studio's models**: each shape of a drawing is rolled into its own lump of clay and photographed with the
   studio's camera and lamps (`tools/looks/clay-relief.js`). 141 words got new drawings in `tools/looks/drawings/`
   (the ones that had only a photo, and animals that were only a head); Cartoon World will use the same ones.
+- **Clay Studio is complete and offered** beside Paper Town (24 December 2026). Home is a round table with a clay toy
+  for each group of games and Bunny waving behind it. Each game has one plain studio colour; what stands behind it is out
+  of focus, so only the things to tap are sharp. Things she picks move twelve pictures a second, like stop-motion.
+- All its pictures are clay models. The one exception is "Same word, different pictures", which keeps its photos on
+  purpose: that game teaches that a photo, a drawing and a toy are all called the same thing.
+- Pictures drawn in code (the farm, the baby, the cups) get their clay edge from a filter in `src/design/clay/relief.ts`.
+- One Bunny at a time: the cheering Bunny no longer looks in while Bunny is on the podium or asleep.
+- Tidy up, held sideways: the toys lie in one zigzag row and no longer overlap (every look).
+- The "whose turn" picture is in front of the animals again in the new designs, and the turkey has a new drawing.
+- Every phone keeps the small picture of each design, so the look can be changed without internet.

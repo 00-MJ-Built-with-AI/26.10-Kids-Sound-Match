@@ -204,9 +204,12 @@ export function KidTidy(props: GameProps) {
   const deal = (n: number) => {
     const chosen = sources.flatMap(({ bin, pack }) => shuffle(pack.items).slice(0, 2).map((item) => ({ item, bin })));
     const pics = choosePictures(chosen.map((c) => c.item));
-    const spots = shuffle([
-      [8, 8], [38, 4], [68, 8], [12, 34], [42, 30], [72, 34],
-    ]);
+    // Held sideways there is room across but not down: one zigzag row instead of two rows.
+    const spots = shuffle(
+      window.innerWidth > window.innerHeight
+        ? [[3, 8], [19, 40], [35, 8], [51, 40], [67, 8], [83, 40]]
+        : [[8, 8], [38, 4], [68, 8], [12, 34], [42, 30], [72, 34]],
+    );
     setThings(chosen.map((c, i) => ({ ...c, picture: pics[c.item.key], x: spots[i][0], y: spots[i][1] })));
     setPlaced([]);
     setRound(n);

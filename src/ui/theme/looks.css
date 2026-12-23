@@ -274,7 +274,7 @@
 :root[data-look='puffy'] .sound-word { color: #fff; text-shadow: 0 3px 0 rgba(30, 20, 90, 0.35); }
 
 /* ---------- Settings: the five looks to choose from ---------- */
-.world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 190px)); gap: 12px; }
+.world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 12px; max-width: 600px; }
 .world-tile { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 0 10px; overflow: hidden; border: 3px solid var(--line); border-radius: 18px; background: var(--bg-surface-2); color: inherit; font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
 .world-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
 .world-tile.on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }

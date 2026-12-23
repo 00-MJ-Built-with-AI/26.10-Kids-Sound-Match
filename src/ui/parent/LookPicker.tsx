@@ -1,9 +1,73 @@
+import { useState } from 'react';
+import { designPicture, markDesignsSeen, newDesigns, offeredDesigns } from '../../design/offered';
 import { useI18n } from '../../i18n/I18n';
-import type { Look } from '../../settings/settings';
+import type { StringKey } from '../../i18n/strings';
+import { isDesign, type Design, type Look } from '../../settings/settings';
 import { Mascot } from '../kid/Mascot';
 
-/** The five looks, each shown with the same cow (Settings and the end of a game). */
+const NAMES: Record<Design, StringKey> = { paper: 'lookPaper', clay: 'lookClay', cartoon: 'lookCartoon' };
+
+/** The complete designs, each with a real picture of its Home. */
+function Worlds({ look, onChange }: { look: Look; onChange: (look: Look) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="world-grid" role="radiogroup" aria-label={t('settingsLook')}>
+      {offeredDesigns().map((d) => (
+        <button type="button" key={d} role="radio" aria-checked={look === d} className={`world-tile${look === d ? ' on' : ''}`} onClick={() => onChange(d)}>
+          <img src={designPicture(d)} alt="" />
+          {t(NAMES[d])}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Choosing a look (Settings and the end of a game): the complete designs first, the older looks folded under them. */
 export function LookGrid({ look, onChange }: { look: Look; onChange: (look: Look) => void }) {
+  const { t } = useI18n();
+  if (!offeredDesigns().length) return <OlderLooks look={look} onChange={onChange} />;
+  return (
+    <>
+      <Worlds look={look} onChange={onChange} />
+      <details className="older-looks" open={!isDesign(look)}>
+        <summary>{t('lookOlder')}</summary>
+        <OlderLooks look={look} onChange={onChange} />
+      </details>
+    </>
+  );
+}
+
+/** On Home, once for each time a new design arrives: choose her world. */
+export function NewLookCard({ look, onChange }: { look: Look; onChange: (look: Look) => void }) {
+  const { t } = useI18n();
+  const [show, setShow] = useState(() => newDesigns().length > 0);
+  if (!show) return null;
+  const done = () => {
+    markDesignsSeen();
+    setShow(false);
+  };
+  return (
+    <section className="card new-look-card">
+      <h2>🎨 {t('newLookTitle')}</h2>
+      <p>{t('newLookBody')}</p>
+      <Worlds
+        look={look}
+        onChange={(next) => {
+          done();
+          onChange(next);
+        }}
+      />
+      <div className="nudge-actions">
+        <button type="button" className="btn ghost" onClick={done}>
+          {t('recordCardLater')}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** The five older looks, each shown with the same cow. */
+function OlderLooks({ look, onChange }: { look: Look; onChange: (look: Look) => void }) {
   const { t } = useI18n();
   const base = `${import.meta.env.BASE_URL}assets/`;
   const tiles: { id: Look; label: string; picture: string }[] = [

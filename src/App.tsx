@@ -1278,6 +1278,7 @@ function Shell({
           showParentsGroup={PARENTS_GROUP_URL !== ''}
           profiles={profiles.state}
           onProfile={profiles.select}
+          onLook={(look) => update({ look })}
           nudge={nudge}
           onStart={() => begin('game')}
           onExplore={() => begin('explore')}

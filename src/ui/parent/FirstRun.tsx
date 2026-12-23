@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDesign } from '../../design/kit';
 import { useI18n } from '../../i18n/I18n';
 import { PinSetup } from '../../lock/PinSetup';
 import type { Settings } from '../../settings/settings';
@@ -15,6 +16,7 @@ export function FirstRun({
   onDone: () => void;
 }) {
   const { t, lang } = useI18n();
+  const design = useDesign();
   const [step, setStep] = useState(0);
   const next = () => setStep((s) => Math.min(STEPS - 1, s + 1));
 
@@ -35,9 +37,11 @@ export function FirstRun({
         )}
       </div>
 
+      {design && <design.Welcome step={step} />}
+
       {step === 0 && (
         <section className="intro">
-          <img className="intro-art" src="icon.svg" alt="" />
+          {!design && <img className="intro-art" src="icon.svg" alt="" />}
           <h1>{t('firstRunWelcomeTitle')}</h1>
           <p>{t('firstRunWelcomeBody')}</p>
         </section>
@@ -62,7 +66,7 @@ export function FirstRun({
 
       {step === 2 && (
         <section className="intro">
-          <div className="intro-art promise-art" aria-hidden="true">🔒</div>
+          {!design && <div className="intro-art promise-art" aria-hidden="true">🔒</div>}
           <h1>{t('firstRunPrivacyTitle')}</h1>
           <ul className="promise">
             <li>{t('privacyNoAds')}</li>

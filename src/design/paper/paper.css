@@ -231,7 +231,8 @@
 :root[data-design='paper'] .plan-tile { --card: #fdf6e4; --edge: url('/assets/looks/paper/ui/card-cream.webp'); background-color: #fcefd2; }
 :root[data-design='paper'] .plan-row { gap: 14px; }
 :root[data-design='paper'] .plan-tile .tile-pic, :root[data-design='paper'] .tip-head .tile-pic, :root[data-design='paper'] .fav-option .tile-pic { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-:root[data-design='paper'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; }
+:root[data-design='paper'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic { display: grid; grid-template: 100% / 100%; }
+:root[data-design='paper'] :is(.plan-tile, .tip-head, .fav-option) .tile-pic img { width: 100%; height: 100%; min-height: 0; border-radius: 0; object-fit: contain; }
 
 /* ---------- The games: the world behind them ---------- */
 :root[data-design='paper'] .kid { background: #c4e5f3; }
@@ -439,3 +440,51 @@
 :root[data-design='paper'] .eid-en { font-size: 2.2rem; }
 :root[data-design='paper'] .eid-avatar { box-shadow: none; }
 :root[data-design='paper'] .eid-sweets img { border-radius: 0; object-fit: contain; }
+
+/* ---------- Room between a line of text and the card under it: paper edges reach past their box ---------- */
+:root[data-design='paper'] :is(p, .hint, h2, h3) + :is(div, ul, ol, button, section, details, input, select, .btn) { margin-top: 12px; }
+:root[data-design='paper'] :is(.card, .dialog) > :is(.btn, .nudge-actions, .btn-row) { margin-top: 14px; }
+:root[data-design='paper'] :is(.nudge-actions, .btn-row) { gap: 12px; }
+:root[data-design='paper'] .world-tile { border-radius: 8px; border-width: 4px; background: #fffdf8; font-family: var(--title); font-weight: 400; font-size: 1.1rem; box-shadow: var(--depth-2); }
+
+/* ---------- Pictures in the parent's lists: the whole thing, never cropped to a circle ---------- */
+:root[data-design='paper'] .family-person { background: none; }
+:root[data-design='paper'] .family-person:not(.photo) img { object-position: 50% 0; border-radius: 6px; background: #c4e5f3 var(--grain); box-shadow: var(--depth-1); }
+:root[data-design='paper'] .family-person .btn.small { padding-inline: 8px; font-size: 0.95rem; }
+:root[data-design='paper'] .path-word img { border-radius: 0; object-fit: contain; background: none; box-shadow: none; }
+:root[data-design='paper'] .path-skip { background: #fffdf8; box-shadow: var(--depth-1); color: var(--ink); }
+:root[data-design='paper'] .record-btn { border: 0; border-radius: 5px; background: #c93a2a var(--grain); border-image: url('/assets/looks/paper/ui/card-tomato.webp') 68 / 28px / 16px stretch; box-shadow: none; color: #fffdf8; font-family: var(--title); font-weight: 400; }
+:root[data-design='paper'] .app-face { width: 96px; margin: 0 auto 6px; }
+
+/* ---------- Welcome: a scene over the words ---------- */
+.welcome-scene { position: relative; flex: none; height: min(42vh, 380px); margin: 12px calc(-1 * var(--parent-pad, 16px)) 4px; overflow: hidden; background: #8ccbe8 var(--grain); box-shadow: inset 0 0 0 7px #fffdf8, var(--depth-2); border-radius: 4px; }
+.welcome-scene .hill { position: absolute; }
+.welcome-scene .w1 { top: 52%; }
+.welcome-scene .w2 { top: 68%; }
+.welcome-scene .w3 { top: 90%; }
+.welcome-scene.step-3 { height: min(24vh, 210px); }
+.welcome-scene.step-3 .welcome-bunny { width: calc(23 * var(--m)); }
+.welcome-bunny { position: absolute !important; left: 50%; bottom: 5%; width: calc(33 * var(--m)); translate: -50% 0; }
+:root[data-design='paper'] .first-run .intro { flex: 1; }
+:root[data-design='paper'] .first-run h1 { margin-top: 10px; font-size: 1.9rem; }
+:root[data-design='paper'] .first-run-actions .btn { min-height: 56px; font-size: 1.35rem; }
+
+/* ---------- Bigger pictures where there is room ---------- */
+:root[data-design='paper'] .her-menu-tile img { width: 84%; height: 84%; object-fit: contain; }
+@media (min-width: 700px) {
+  :root[data-design='paper'] .place .games-row { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 30px 20px; }
+  :root[data-design='paper'] .place .tile-pic { width: 146px; height: 146px; }
+  :root[data-design='paper'] .place .game-tile strong { font-size: 1.25rem; }
+}
+
+/* ---------- Text a parent must be able to read at a glance (WCAG AA) ---------- */
+:root[data-design='paper'] .for-you-more { padding: 10px 18px; border-radius: 5px; background: #1f6b3a var(--grain); color: #fffdf8; text-decoration: none; }
+:root[data-design='paper'] .update-again { color: #a92a17; }
+:root[data-design='paper'] .paper-home.night .town-name { color: #fffdf8; }
+
+@media (orientation: portrait) {
+  :root[data-design='paper'] .feel-grid { grid-template-columns: repeat(2, min(43vw, 25vh)); justify-content: space-evenly; gap: 3vh 3vw; padding-top: 5vh; }
+}
+/* Each feeling is a small scene of its own, so it gets its own white card. */
+:root[data-design='paper'] .feel-face { border: 0; border-radius: 6px; background: #fffdf8 var(--grain); box-shadow: var(--depth-3); }
+:root[data-design='paper'] .feel-face > img { width: 92%; height: 92%; border-radius: 4px; object-fit: contain; }

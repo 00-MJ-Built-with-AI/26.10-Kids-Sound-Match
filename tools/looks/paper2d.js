@@ -57,10 +57,13 @@ export function print(g, im, x, y, w, h, { edge = 8, lift = 5 } = {}) {
   g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(im, x, y, w, h); g.restore();
 }
 /** One of the app's drawings, made again as a paper collage. Returns canvases (one for each step of its movement). */
+/** A colour of its own, where two things she must tell apart would come out alike (the small bird and the parrot). */
+const OWN = { 'animals/bird': ([r, g, b]) => (r > 150 && g < 120 && b > 60 ? '#5C86E0' : r > 200 && g > 120 && b < 110 ? '#F6A81C' : undefined) };
 /** The old landscapes were washes of pale colour. Here each big sheet, from the back to the front, is a sheet of card. */
 const SHEETS = { farm: ['#8CCBE8', '#F8BD4A', '#5DB374'], garden: ['#C4E5F3', '#A9D88F', '#5DB374'], park: ['#8CCBE8', '#F6A81C', '#5DB374'], road: ['#C4E5F3', '#6D7686'], kitchen: ['#FFDF9B', '#2C9C9A', '#F6A81C'], playroom: ['#FAC3CF', '#F6A81C'], space: ['#22387F'], stage: ['#FCEFD2', '#E8452C', '#C99A66'], sea: ['#5C86E0', '#C4E5F3', '#F8BD4A'] };
 export async function collage(url, { size = 400, pad = 16, margin = true, tileCard = true, whole = false } = {}) {
   const s = await piecesOf(url), shots = [], k = size / 512; let area = null;
+  const own = OWN[/packs\/(.+)\.svg/.exec(url)?.[1]];
   const sheets = SHEETS[/backgrounds\/([\w-]+)\.svg/.exec(url)?.[1]]; let nth = 0;
   if (sheets) for (const p of s.pieces) if (p.subs && p.fill && p.box.w > 490 && p.box.h > 14 && sheets[nth]) p.sheet = sheets[nth++];
   for (let f = 0; f < s.frames; f++) {
@@ -74,7 +77,7 @@ export async function collage(url, { size = 400, pad = 16, margin = true, tileCa
       if (!p.subs) continue; const big = Math.max(p.box.w, p.box.h), eps = Math.min(1.5, 0.05 + big * 0.0068), wander = Math.min(0.9, big * 0.008), lift = Math.min(6, 1.1 + big * 0.014);
       const inked = p.line && (hex(p.line.c) === LINE || (p.fill && hex(p.line.c) === hex(p.fill)));
       if (p.fill && p.fill[3] > 0.04) {
-        const c = p.sheet ?? (/letters\//.test(url) && hex(p.fill) === '#FFFFFF' ? '#C4E5F3' : card(p.fill)), grow = inked ? p.line.w : (p.inked ?? 0), alpha = p.fill[3] > 0.7 ? 1 : p.fill[3];
+        const c = p.sheet ?? own?.(p.fill) ?? (/letters\//.test(url) && hex(p.fill) === '#FFFFFF' ? '#C4E5F3' : card(p.fill)), grow = inked ? p.line.w : (p.inked ?? 0), alpha = p.fill[3] > 0.7 ? 1 : p.fill[3];
         piece(g, cutTo((t) => trace(t, p.subs, { eps, wander, even: p.even, line: grow })), c, { lift: alpha < 1 ? 0 : lift, alpha, edge: Math.min(1.5, 0.5 + big * 0.006) });
       }
       if (p.line && !(p.fill && inked)) {
@@ -118,7 +121,7 @@ const REDO = {
   },
 };
 /** A photo word: printed on white card and cut out with scissors, or a round print when the photo fills its frame. */
-export async function photoWord(rel, { size = 420, pad = 12 } = {}) {
+export async function photoWord(rel, { size = 500, pad = 14 } = {}) {
   if (DRAWN.includes(rel)) { const c = (await collage(`/public/assets/packs/${rel}.svg`, { size, tileCard: false })).shots[0]; return c; }
   let im, cutout = true;
   if (ROUND[rel]) { const p = await packPhoto(rel), [u, v, q] = ROUND[rel], R = Math.round(q * p.width), o = canvas(R * 2, R * 2); o.beginPath(); o.arc(R, R, R, 0, 7); o.clip(); o.drawImage(p, R - u * p.width, R - v * p.height); im = o.canvas; }

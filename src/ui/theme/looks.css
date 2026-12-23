@@ -274,6 +274,13 @@
 :root[data-look='puffy'] .sound-word { color: #fff; text-shadow: 0 3px 0 rgba(30, 20, 90, 0.35); }
 
 /* ---------- Settings: the five looks to choose from ---------- */
+.world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 190px)); gap: 12px; }
+.world-tile { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 0 10px; overflow: hidden; border: 3px solid var(--line); border-radius: 18px; background: var(--bg-surface-2); color: inherit; font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
+.world-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+.world-tile.on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+.world-tile.on::after { content: '✓'; position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; }
+.older-looks { margin-top: 14px; }
+.older-looks summary { padding: 10px 0; font-weight: 700; cursor: pointer; }
 .look-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
 .look-tile { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px; overflow: hidden; border: 3px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 0.86rem; line-height: 1.2; cursor: pointer; text-align: center; }
 .look-tile.on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }

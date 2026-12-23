@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { gaps } from '../../tools/looks/coverage.mjs';
+import { choosePictures } from '../ui/kid/layout';
 import { DESIGNS, defaultSettings, isDesign, LOOKS, OLDER_LOOKS, READY_DESIGNS, sanitizeSettings } from '../settings/settings';
 import { applyLook } from '../content/looks';
 import type { LoadedItem, LoadedPack, ResolvedAsset } from '../content/types';
@@ -10,6 +11,7 @@ import { wordArt } from './pics';
 describe('the three complete designs', () => {
   it('are offered only when every picture is there', () => {
     for (const d of READY_DESIGNS) expect(gaps(d), d).toEqual([]);
+    for (const d of READY_DESIGNS) expect(fs.existsSync(path.resolve('public/assets/looks', d, 'ui/preview.webp')), d).toBe(true);
   });
   it('sit beside the older looks, and an older choice stays as it was', () => {
     expect(LOOKS).toEqual([...OLDER_LOOKS, ...DESIGNS]);
@@ -40,6 +42,12 @@ describe('word pictures', () => {
     const [p] = applyLook(pack([asset('packs/a/cat.jpg', true, { paper: '/x.webp' })], [asset('packs/a/cat.svg', false, { paper: '/x.draw.webp' })]), 'paper');
     expect(p.items[0].images[0]).toMatchObject({ url: '/x.webp', photo: true, square: '/assets/packs/a/cat.jpg' });
     expect(p.items[0].drawings?.[0]).toMatchObject({ url: '/x.draw.webp', photo: false });
+  });
+  it('make a question all drawings when one of its animals has no photo to cut out', () => {
+    const words = ['cat', 'parrot'].map((k) => pack([asset(`packs/animals/${k}.jpg`, true, { paper: `/${k}.webp` })], [asset(`packs/animals/${k}.svg`, false, { paper: `/${k}.draw.webp` })]));
+    const items = words.map((w, i) => ({ ...applyLook(w, 'paper')[0].items[0], key: String(i) }));
+    expect(choosePictures(items)).toEqual({ 0: '/cat.draw.webp', 1: '/parrot.draw.webp' });
+    expect(choosePictures([items[0]])).toEqual({ 0: '/cat.webp' });
   });
   it("never redraw the family's own photos", () => {
     const own = { ...asset('packs/a/mum.jpg', true, { paper: '/x.webp', clay: '/x.webp' }), url: 'blob:1' };

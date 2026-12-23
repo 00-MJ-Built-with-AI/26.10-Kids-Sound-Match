@@ -1,3 +1,4 @@
+import { useDesign } from '../../design/kit';
 import type { ContentIssue } from '../../content/types';
 import { cloudConfigured } from '../../custom/cloud';
 import { useI18n } from '../../i18n/I18n';
@@ -21,10 +22,11 @@ export function PrivacyScreen({ onBack }: { onBack: () => void }) {
 
 export function AboutScreen({ onBack }: { onBack: () => void }) {
   const { t } = useI18n();
+  const design = useDesign();
   return (
     <Screen title={t('about')} onBack={onBack}>
       <section className="card prose about">
-        <img src="icon.svg" alt="" className="home-logo" />
+        {design ? <design.Bunny mood="wave" className="app-face" /> : <img src="icon.svg" alt="" className="home-logo" />}
         <h2>{t('appName')}</h2>
         <p className="hint">{t('aboutVersion', { v: __APP_VERSION__ })}</p>
         <p>{t('aboutBody')}</p>

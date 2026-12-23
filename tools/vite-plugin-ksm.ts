@@ -133,7 +133,7 @@ function warm(look) {
   warming = (warming ?? Promise.resolve()).then(async () => {
     const cache = await caches.open(MEDIA_CACHE);
     const todo = [];
-    for (const u of list) if (!(await cache.match(u, { ignoreSearch: true, ignoreVary: true }))) todo.push(u);
+    for (const u of list) if (!(await cache.match(u, { ignoreVary: true }))) todo.push(u);
     const next = async () => {
       for (let u = todo.shift(); u; u = todo.shift()) {
         try {
@@ -181,8 +181,12 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+  // Everything is stored without its "?…", and looked up the same way: asking the cache to ignore the "?…" itself makes it
+  // read through every stored file for each picture (Home took 8 seconds to open offline).
+  const plain = new URL(request.url);
+  plain.search = '';
   event.respondWith(
-    caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((hit) => {
+    caches.match(plain.href, { ignoreVary: true }).then((hit) => {
       if (hit) return hit;
       if (request.mode === 'navigate') return caches.match('./index.html').then((page) => page || fetch(request));
       return fetch(request).then((res) => {

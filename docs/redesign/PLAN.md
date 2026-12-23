@@ -23,14 +23,15 @@ The brief is `docs/REDESIGN-PROMPT.md`. Tick things here as they land, so work c
 - [x] 1 Tokens: shared CSS without fixed colours, all 5,160 rules identical to before
 - [x] 2 Design loader, settings, `?design=`, coverage script, tests, `src/design/README.md` (the list of roles)
 - [x] Remove the Lantern tools, frames and Reem Kufi font
-- [ ] 3 Paper Town (try it with `/?design=paper`):
+- [x] 3 Paper Town, offered in Settings since 23 December 2026 (try it with `/?design=paper`):
   - [x] every word, tile and avatar picture; scenery; Bunny; icon font (`node tools/looks/coverage.mjs paper`: no gaps)
   - [x] Home in both languages, the five buildings, the question game with 2 to 10 pictures
   - [x] redo the weakest photo cut-outs (parrot, whale, wolf, peacock, tiger, cat)
   - [x] all other games, the celebration and end screens, her menu, Eid greeting (the pictures drawn in code are recoloured by `node tools/looks/recolour.mjs paper`)
-  - [ ] rest screen and stickers
-  - [ ] parent screens, welcome steps, seasons, Evening calm
-  - [ ] tablet, sideways and computer; look chooser and the Home card; then `READY_DESIGNS`
-- [ ] 4 Clay Studio: the same list
+  - [x] rest screen and stickers
+  - [x] parent screens, welcome steps, seasons, Evening calm
+  - [x] tablet, sideways and computer; look chooser and the Home card; then `READY_DESIGNS`
+  - [x] text contrast (`tools/looks/contrast.js`), offline (`tools/looks/offline.mjs`), 11.7 MB of pictures
+- [ ] 4 Clay Studio: the same list (the kit also needs `Welcome`; each design needs `ui/preview.webp` from `tools/looks/preview.mjs`, and `drawn.css` from `recolour.mjs`)
 - [ ] 5 Cartoon World: the same list
 - [ ] 6 Final pass and the "Done means" list in the brief

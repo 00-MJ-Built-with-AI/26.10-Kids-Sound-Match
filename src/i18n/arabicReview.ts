@@ -39,6 +39,7 @@ export const REVIEW_UI_KEYS: readonly StringKey[] = [
   'familyNoLinks', 'familySend', 'familyTurnOff', 'familyTurnOn', 'familyNewFor', 'familyNewLink', 'familyShareText', 'familyUpdatesHint', 'familyPrivacy',
   'familyPageHello', 'familyPageIntro', 'familyPageOff', 'familyPageNew', 'familyPageRecord', 'familyPageRecordHint', 'familyPageMessage', 'familyPageWord',
   'familyPageWords', 'familyPageSend', 'familyPageAgain', 'familyPageSent', 'familyPagePrivate',
+  'homeSongs', 'homeBed', 'forYouMore', 'forYouLess', 'lookPaper', 'lookClay', 'lookCartoon', 'lookOlder', 'newLookTitle', 'newLookBody',
 ];
 
 /** Spoken lines added with the new games. */

@@ -33,11 +33,23 @@ function itemFor(item: LoadedItem, look: Look): LoadedItem {
 }
 
 /**
+ * Animals whose photo can't be cut out (no head, or only a belly). In Paper Town they are drawings, and say so, so that
+ * the whole question becomes drawings: one drawing among photos would give the answer away.
+ */
+const NO_CUT_OUT = /animals\/(parrot|fish|whale)\.jpg$/;
+function withoutPoorPhoto(item: LoadedItem): LoadedItem {
+  const images = item.images.filter((a) => a.url.startsWith('blob:') || !NO_CUT_OUT.test(a.path));
+  if (images.length === item.images.length) return item;
+  return { ...item, images: images.length ? images : (item.drawings ?? item.images) };
+}
+
+/**
  * A complete design has its own picture for every word. Paper Town keeps photos and drawings apart, as
  * they are; in Clay Studio and Cartoon World everything is one kind, so any words can share a screen.
  * Two pictures of one word can share a model, so each is kept once.
  */
-function designItem(item: LoadedItem, design: Design): LoadedItem {
+function designItem(whole: LoadedItem, design: Design): LoadedItem {
+  const item = design === 'paper' ? withoutPoorPhoto(whole) : whole;
   const redraw = (list: readonly ResolvedAsset[]) => {
     const seen = new Set<string>();
     return list.map((a) => (a.art?.[design] && !a.url.startsWith('blob:') ? { ...a, url: a.art[design]!, square: a.url, ...(design === 'paper' ? {} : { photo: false }) } : a)).filter((a) => !seen.has(a.url) && seen.add(a.url));

@@ -577,3 +577,9 @@ Interview answers: bundle the camera model (approved download); the camera speak
   backgrounds are cut from paper too. A long name is written smaller on its label instead of being cut off.
 - Three animal photos that show no head or only a belly (parrot, fish, whale) use a paper drawing in Paper Town until
   a better photo is chosen.
+- **Paper Town is offered** in Settings > Look and after a game. Nobody's look changes by itself: Home shows one card,
+  "The app has a new look", once for each time a new design arrives. The five older looks are under "Older looks".
+- When a question includes the parrot, the fish or the whale in Paper Town, the whole question uses drawings: one
+  drawing among photos would give the answer away. The small bird is blue there, so it isn't taken for the parrot.
+- Opening the app without internet took about 8 seconds, because the offline store read through every file for each
+  picture. It now looks each file up directly, and Home opens in under a second. This helps every look.

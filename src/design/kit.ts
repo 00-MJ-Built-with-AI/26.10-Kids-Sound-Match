@@ -29,6 +29,8 @@ export interface DesignKit {
   Celebrate: ComponentType;
   Idle: ComponentType;
   Rest: ComponentType;
+  /** The scene at the top of the four welcome screens. */
+  Welcome: ComponentType<{ step: number }>;
 }
 
 /** Each design's code, fetched on demand. */

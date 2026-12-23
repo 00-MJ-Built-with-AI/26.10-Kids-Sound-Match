@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n/I18n';
 import type { MemoryNext } from '../../report/levels';
 import type { NextLevel } from '../../report/practice';
 import type { ProfileState } from '../../settings/profiles';
-import { effectiveMode, enabledItemKeys, type Settings } from '../../settings/settings';
+import { effectiveMode, enabledItemKeys, type Look, type Settings } from '../../settings/settings';
 import { useState, type ReactNode } from 'react';
 import type { KidKind } from '../kid/kidSnapshot';
 import type { Certificate } from '../../settings/milestones';
@@ -50,6 +50,7 @@ import { ChevronIcon, Overlay, Segmented, Toggle } from './components';
 import { forLater, GAME_AGES, gamePicture } from './games';
 import { TIPS } from './tips';
 import { HomeHeader } from './HomeHeader';
+import { NewLookCard } from './LookPicker';
 import { WeekCheckin } from './WeekCheckin';
 import { TimelineCard } from './TimelineCard';
 import { UpdateStamp } from './UpdateStamp';
@@ -72,6 +73,7 @@ export function Home({
   showParentsGroup,
   profiles,
   onProfile,
+  onLook,
   nudge,
   memoryNudge,
   canOdd,
@@ -152,6 +154,8 @@ export function Home({
   showParentsGroup: boolean;
   profiles: ProfileState;
   onProfile: (id: string) => void;
+  /** A look chosen on Home, for the child who is playing. */
+  onLook: (look: Look) => void;
   nudge: NextLevel | null;
   /** "Ready for more memory cards?" */
   memoryNudge: MemoryNext | null;
@@ -418,6 +422,7 @@ export function Home({
 
   const notices = (
     <>
+        <NewLookCard look={settings.look} onChange={onLook} />
         {/* A message from the family and her week come first among the notices. */}
         {message && (
           <section className="card message-card" role="status">

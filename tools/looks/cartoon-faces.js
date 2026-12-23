@@ -1,0 +1,28 @@
+// Faces for the animals whose drawing only has dots for eyes, in the 512 square of the drawing.
+// eyes: [x, y, r, options]; cheeks: [x, y, r]; mouth: [x, y, width, height, options]; drop: [x, y, reach] takes a small piece away.
+export const FACES = {
+  'animals/ant': { eyes: [[86, 178, 23], [138, 176, 24]], mouth: [108, 222, 15, 14], cheeks: [[166, 214, 15]] },
+  'animals/bat': { eyes: [[268, 314, 19, { tilt: -0.75 }], [310, 271, 19, { tilt: -0.75 }]] },
+  'animals/bee': { eyes: [[52, 262, 19], [92, 262, 19]], mouth: [72, 300, 13, 13], drop: [[87, 273, 10]] },
+  'animals/butterfly': { eyes: [[243, 138, 12.5], [272, 138, 12.5]], mouth: [257, 158, 8, 8] },
+  'animals/chick': { eyes: [[108, 160, 23], [168, 158, 25]], cheeks: [[192, 204, 20], [88, 208, 13]] },
+  'animals/cricket': { eyes: [[58, 240, 18], [98, 239, 19]], mouth: [78, 276, 12, 12] },
+  'animals/dolphin': { eyes: [[158, 94, 19], [208, 94, 21]], cheeks: [[232, 132, 15]] },
+  'animals/duck': { eyes: [[142, 92, 18], [188, 92, 20]], cheeks: [[204, 130, 15]] },
+  'animals/eagle': { eyes: [[102, 205, 19]], brow: 1 },
+  'animals/fish': { eyes: [[92, 264, 25], [154, 262, 28]], cheeks: [[176, 316, 20]] },
+  'animals/goose': { eyes: [[184, 84, 16], [224, 84, 18]], cheeks: [[236, 118, 13]] },
+  'animals/owl': { eyes: [[175, 182, 43, { iris: '#E07A12', look: [0.12, 0.1], k: 1.04 }], [345, 182, 43, { iris: '#E07A12', look: [-0.12, 0.1], k: 1.04 }]] },
+  'animals/parrot': { eyes: [[174, 100, 33, { k: 1.06 }]], cheeks: [[186, 152, 17]] },
+  'animals/peacock': { eyes: [[232, 170, 13]] },
+  'animals/penguin': { eyes: [[196, 166, 22], [266, 166, 22]], cheeks: [[172, 212, 16], [292, 212, 16]], drop: [[231, 172, 34]] },
+  'animals/pigeon': { eyes: [[92, 156, 17], [136, 154, 19]], cheeks: [[156, 190, 14]] },
+  'animals/seal': { eyes: [[98, 194, 22], [178, 194, 22]], cheeks: [[66, 238, 15], [210, 238, 15]] },
+  'animals/snail': { eyes: [[65, 82, 24], [124, 82, 24]], mouth: [82, 212, 17, 18], cheeks: [[46, 212, 14], [120, 212, 14]] },
+  'animals/snake': { eyes: [[338, 92, 18], [386, 90, 21]], cheeks: [[410, 128, 13]] },
+  'animals/turtle': { eyes: [[52, 374, 17]], grin: [44, 408, 11] },
+  'animals/whale': { eyes: [[186, 214, 21], [244, 212, 24]], cheeks: [[276, 258, 16]] },
+  'animals/mosquito': { eyes: [[108, 306, 14], [140, 304, 15]] },
+  'animals/horse': { drop: [[68, 138, 16]] },
+  'animal-babies/foal': { drop: [[68, 138, 16]] },
+};

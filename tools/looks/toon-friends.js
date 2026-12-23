@@ -3,7 +3,7 @@ import { INK, TOON as T, blob, box, limb, mix, oval, path, poly, star } from './
 
 const FUR = ['#FFFFFF', '#F1ECFF'], EAR = '#FF9CC0', SUIT = ['#FF5B47', '#EE3A3A'];
 /**
- * Bunny in red dungarees. arms: two lists of [x, y, r] from the shoulder to the hand. mood: 'glad' | 'laugh' | 'sleep'.
+ * Bunny in red dungarees. arms: two lists of [x, y, r] from the shoulder to the hand. mood: 'glad' | 'laugh' | 'sleep' | 'hmm' (thinking).
  * front: draws anything held between the body and the hands.
  */
 export const bunny = ({ arms, mood = 'glad', look = [0, 0], tilt = 0, legs = [[93, 312, 86, 336], [147, 312, 154, 336]], front, armsLast = false, lean = 0, ears = 0 } = {}) => ({ w: 330, h: 400, foot: [165, 386], draw(C) { C.group({ x: 45, y: 34 }, (c) => {
@@ -36,7 +36,7 @@ export const bunny = ({ arms, mood = 'glad', look = [0, 0], tilt = 0, legs = [[9
     else if (mood === 'sleep') { c.shut(88, 122, 16, false, 1.8); c.shut(152, 122, 16, false, 1.8); }
     else { c.eye(90, 114, 18, { ry: 24, look, iris: '#7A3FD0', size: 0.84 }); c.eye(150, 114, 18, { ry: 24, look, iris: '#7A3FD0', size: 0.84 }); }
     c.brows(86, 154, 80, 12, 4, 1.6);
-    c.mouth(120, 153, mood === 'laugh' ? 27 : 21, mood === 'laugh' ? 32 : 24, { buck: true });
+    if (mood === 'sleep' || mood === 'hmm') c.smile(120, 163, 13, 1.1); else c.mouth(120, 153, mood === 'laugh' ? 27 : 21, mood === 'laugh' ? 32 : 24, { buck: true });
     c.shape(blob([110, 140], [120, 137], [130, 140], [120, 151]), { fill: ['#FF7FA8', '#F0437E'], line: 0.7, cast: null });
   });
 }); } });

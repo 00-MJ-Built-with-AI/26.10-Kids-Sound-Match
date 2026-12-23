@@ -71,7 +71,7 @@ function wideBlur(a, w, h, sigma) {
 /* ---------- the cel ---------- */
 export class Cel {
   /** w, h in the drawing's own units; res = pixels per unit; lw = ink width in units. */
-  constructor(w, h, res, lw = 2.6) { this.w = w; this.h = h; this.res = res; this.lw = lw; this.canvas = canvas(w * res, h * res); this.g = this.canvas.getContext('2d', { willReadFrequently: true }); this.g.scale(res, res); this.M = new DOMMatrix(); }
+  constructor(w, h, res, lw = 2.6) { this.w = w; this.h = h; this.res = res; this.lw = lw; this.canvas = canvas(w * res, h * res); this.g = this.canvas.getContext('2d', { willReadFrequently: true }); this.g.scale(res, res); this.M = new DOMMatrix(); this.own = null; }
   /** Draws a group moved, turned or scaled about a point: {x, y, rot, s, about: [x, y]}. */
   group({ x = 0, y = 0, rot = 0, s = 1, sx = s, sy = s, about: [ox, oy] = [0, 0] }, f) { const was = this.M, T = new DOMMatrix().translate(ox + x, oy + y).rotate((rot * 180) / Math.PI).scale(sx, sy).translate(-ox, -oy); this.M = was.multiply(T); this.g.save(); this.g.transform(T.a, T.b, T.c, T.d, T.e, T.f); f(this); this.g.restore(); this.M = was; return this; }
   map(x, y) { const M = this.M; return [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f]; }
@@ -93,22 +93,24 @@ export class Cel {
   /**
    * fill: colour or [top, bottom]. paint(g): markings, clipped to the shape. ink: colour or null for none.
    * span: [y0, y1] for the gradient, so joined parts match. melt: [x, y, r] fades the part into what it grows from.
+   * fit: [most, k] takes the curve from the form's own thickness instead.
+   * id: the group (colour) a part belongs to. Over its own group its line is thin and in the group's own deep colour.
    * round: how far the form curves in from its edge (units). shade 0..1, hi 0..1, rim 0..1, cast: shadow thrown on what is already drawn.
    */
   shape(forms, o = {}) {
     const { res } = this, m = this.mask(forms, o); if (!m) return this;
     const { a, w, h, x0, y0 } = m, d = blur(distance(a, w, h), w, h, 1.3), { fill = '#fff', paint, ink = INK, line = 1, shade = 1, hi = 0.5, rim = 0.5, thr = 0.3, soft = 0.022, tint = [0.77, 0.65, 0.9], span, melt, cast = [1.6, 3.2], castA = 0.3, alpha = 1 } = o;
     let deep = 0; for (let i = 0; i < d.length; i++) if (-d[i] > deep) deep = -d[i];
-    const mp = melt && [...this.map(melt[0], melt[1]), melt[2], melt[3] ?? melt[2] * 1.4]; const sg = Math.max(1.2, o.round ? o.round * res * 0.5 : deep * 0.62), b = wideBlur(a, w, h, sg), K = sg * 2.5066, e2 = wideBlur(a, w, h, Math.max(2, this.lw * res * 0.55)), K2 = Math.max(2, this.lw * res * 0.55) * 2.5066;
+    const mp = melt && [...this.map(melt[0], melt[1]), melt[2], melt[3] ?? melt[2] * 1.4]; const sg = Math.max(1.2, o.fit ? Math.min(o.fit[0] * res, deep * o.fit[1]) : o.round ? o.round * res * 0.5 : deep * 0.62), b = wideBlur(a, w, h, sg), K = sg * 2.5066, e2 = wideBlur(a, w, h, Math.max(2, this.lw * res * 0.55)), K2 = Math.max(2, this.lw * res * 0.55) * 2.5066;
     const pc = canvas(w, h), p = pc.getContext('2d', { willReadFrequently: true });
     if (Array.isArray(fill)) { const l = span ? ((A, B) => p.createLinearGradient(A[0] * res - x0, A[1] * res - y0, B[0] * res - x0, B[1] * res - y0))(this.map(0, span[0]), this.map(0, span[1])) : p.createLinearGradient(0, 0, w * 0.25, h); fill.forEach((c, i) => l.addColorStop(i / (fill.length - 1), c)); p.fillStyle = l; } else p.fillStyle = fill;
     p.fillRect(0, 0, w, h); if (paint) { p.setTransform(res, 0, 0, res, -x0, -y0); { const M = this.M; p.transform(M.a, M.b, M.c, M.d, M.e, M.f); } paint(p); }
-    const src = p.getImageData(0, 0, w, h), q = src.data, L = this.lw * line * res, [ir, ig, ib] = rgb(ink ?? INK), S = smooth(soft);
+    const src = p.getImageData(0, 0, w, h), q = src.data, L = this.lw * line * res, [ir, ig, ib] = rgb(ink ?? INK), S = smooth(soft), W = this.canvas.width, H = this.canvas.height, own = o.id ? (this.own ??= new Uint8Array(W * H)) : null, near = own && rgb(mix(Array.isArray(fill) ? fill[fill.length - 1] : fill, INK, o.inner ?? 0.55));
     for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
       const di = d[i], j = i * 4; if (di > L * 1.4 + 1) { q[j + 3] = 0; continue; }
       const xa = x ? i - 1 : i, xb = x < w - 1 ? i + 1 : i, ya = y ? i - w : i, yb = y < h - 1 ? i + w : i;
-      const nx = (e2[xa] - e2[xb]) * 0.5 * K2, ny = (e2[ya] - e2[yb]) * 0.5 * K2, t = ink ? L * Math.max(0.42, 0.74 + 0.5 * (nx * DOWN[0] + ny * DOWN[1])) : 0;
-      const cf = clamp(0.5 - di), ci = ink ? clamp(t - di + 0.5) : cf; let r = q[j], gg = q[j + 1], bb = q[j + 2];
+      const nx = (e2[xa] - e2[xb]) * 0.5 * K2, ny = (e2[ya] - e2[yb]) * 0.5 * K2, t = ink ? L * Math.max(0.42, 0.74 + 0.5 * (nx * DOWN[0] + ny * DOWN[1])) : 0; const X = x + x0, Y = y + y0, at_ = own && X >= 0 && Y >= 0 && X < W && Y < H ? Y * W + X : -1, kin = at_ >= 0 && own[at_] === o.id;
+      const cf = clamp(0.5 - di), ci = ink ? clamp(t * (kin ? 0.6 : 1) - di + 0.5) : cf; if (at_ >= 0) { if (cf > 0.5) own[at_] = o.id; else if (ci > 0.5 && !kin) own[at_] = 255; } let r = q[j], gg = q[j + 1], bb = q[j + 2];
       if (cf > 0) {
         let sx = (b[xa] - b[xb]) * 0.5 * K, sy = (b[ya] - b[yb]) * 0.5 * K, len = Math.hypot(sx, sy); if (len > 0.985) { sx *= 0.985 / len; sy *= 0.985 / len; len = 0.985; }
         const lam = sx * LIGHT[0] + sy * LIGHT[1] + Math.sqrt(1 - len * len) * LIGHT[2], sh = (1 - S(thr, lam)) * shade, v = shade ? 1 + 0.1 * (lam - 0.635) : 1, e = -di / (this.lw * res);
@@ -116,7 +118,7 @@ export class Cel {
         const H = step(0.955, 0.972, lam) * hi * 0.62 * step(0.5, 1.1, e); r += (255 - r) * H; gg += (255 - gg) * H; bb += (255 - bb) * H;
         const R = rim * 0.4 * step(0.84, 0.88, len) * sh * step(0.15, 0.45, (sx * DOWN[0] + sy * DOWN[1])) * step(0, 0.5, e); r += (255 - r) * R * 0.85; gg += (225 - gg) * R * 0.9; bb += (255 - bb) * R;
       }
-      if (ink && cf < 1) { r = ir + (r - ir) * cf; gg = ig + (gg - ig) * cf; bb = ib + (bb - ib) * cf; }
+      if (ink && cf < 1) { const [lr, lg, lb] = kin ? near : [ir, ig, ib]; r = lr + (r - lr) * cf; gg = lg + (gg - lg) * cf; bb = lb + (bb - lb) * cf; }
       q[j] = r; q[j + 1] = gg; q[j + 2] = bb; q[j + 3] = 255 * Math.max(cf, ci) * alpha * (mp ? step(mp[2] * res, mp[3] * res, Math.hypot(x + x0 - mp[0] * res, y + y0 - mp[1] * res)) : 1);
     }
     p.setTransform(1, 0, 0, 1, 0, 0); p.putImageData(src, 0, 0);

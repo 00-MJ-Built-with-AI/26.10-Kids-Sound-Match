@@ -69,6 +69,11 @@ export async function piecesOf(url, { smooth = false } = {}) {
   if (fluent) await trueColours(url, out);
   return { pieces: out, frames, sec, tile, scale, fluent, w: (vb.width || 512) * scale, h: (vb.height || 512) * scale };
 }
+/** The same pieces, made smaller (k) and moved: to put one drawing beside another. */
+export function placed(pieces, k, dx, dy) {
+  const at = (subs) => subs?.map((s) => ({ ...s, p: s.p.map(([x, y]) => [x * k + dx, y * k + dy]) }));
+  return pieces.map((p) => { const subs = at(p.subs); return { ...p, subs, box: subs ? boxOf(subs) : p.box, clip: at(p.clip) ?? null, bite: at(p.bite) ?? null, line: p.line && { ...p.line, w: p.line.w * k }, inked: p.inked && p.inked * k, ...(p.text !== undefined ? { at: [p.at[0] * k + dx, p.at[1] * k + dy], size: p.size * k } : {}) }; });
+}
 /** The glossy drawings mix several washes on one shape: take the colour you actually see where the shape shows. */
 async function trueColours(url, list) {
   const N = 160, im = new Image(N, N); im.src = url; await im.decode(); const g = new OffscreenCanvas(N, N).getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N); const px = g.getImageData(0, 0, N, N).data, owner = new Int16Array(N * N).fill(-1), m = new OffscreenCanvas(N, N).getContext('2d', { willReadFrequently: true });

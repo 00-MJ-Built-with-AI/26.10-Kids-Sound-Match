@@ -89,10 +89,10 @@ void material(float id,vec3 p,inout Mat m){ m.rough=.66; m.spec=.5; m.sss=.15; m
  vec2 u=p.xy/(uHalf*2.)+.5; m.col=texture(uT0,vec2(u.x,1.-u.y)).rgb; float l=dot(m.col,vec3(.3,.6,.1)); if(l<.05){ m.rough=.5; m.spec=.7; m.sss=0.; m.bump=.5; }
  m.col*=.93+.14*fbm(p*2.2); }`;
 /** Photographs a board. Returns a see-through picture with its shadow on the floor. */
-export async function shoot(board, { size = 440, spp = 96, stand = true, floor, tilt = 0.17 } = {}) {
+export async function shoot(board, { size = 440, spp = 96, stand = true, floor, tilt = 0.17, width = size, height = size, view } = {}) {
   const w = board.W / board.K, h = board.H / board.K, hw = w / 400, hh = h / 400, low = floor ?? (stand ? hh - (board.span()[1] + board.pad) / 200 : -9), dist = 24;
-  const scene = { ...LIGHT, cam: [0, Math.sin(tilt) * dist, Math.cos(tilt) * dist], target: [0, 0, 0], fov: 2 * Math.atan((Math.max(hw, hh) * 1.06) / dist), aperture: 0, glsl: GLSL, textures: board.textures(), values: { uFloor: low, uHalf: [hw, hh], uDot: [1 / board.K / 200, 0] } };
-  return render(scene, { width: size, height: size, spp, mode: 2, type: 'canvas' });
+  const scene = { ...LIGHT, cam: [0, Math.sin(tilt) * dist, Math.cos(tilt) * dist], target: [0, 0, 0], fov: 2 * Math.atan((view ?? Math.max(hw, hh) * 1.06) / dist), aperture: 0, glsl: GLSL, textures: board.textures(), values: { uFloor: low, uHalf: [hw, hh], uDot: [1 / board.K / 200, 0] } };
+  return render(scene, { width, height, spp, mode: 2, type: 'canvas' });
 }
 const path = (t, subs) => { t.beginPath(); for (const s of subs) { s.p.forEach(([x, y], i) => (i ? t.lineTo(x, y) : t.moveTo(x, y))); if (s.closed) t.closePath(); } };
 /** Rolls a drawing's shapes onto a board, back to front. */
@@ -101,6 +101,7 @@ export function build(s, f = 0, { K = 1.25, plaque = true, own, board } = {}) {
   for (const p of s.pieces) {
     if (p.frame !== null && p.frame !== f) continue;
     const cut = (draw) => (t) => { t.save(); if (full) { t.beginPath(); t.roundRect(10, 10, 492, 492, 50); t.clip(); } if (p.clip) { path(t, p.clip); t.clip(); } draw(t); if (p.bite) { t.globalCompositeOperation = 'destination-out'; path(t, p.bite); t.fill(); } t.restore(); };
+    if (p.glyph) { b.add((t) => { t.font = p.font; t.direction = 'rtl'; t.textAlign = 'left'; t.fillText(p.glyph, p.at[0], p.at[1]); }, p.fill, { fat: 0.95 }); continue; }
     if (p.text !== undefined) { b.add(cut((t) => { const ar = /[\u0600-\u06ff]/.test(p.text); t.font = `${ar ? 800 : 700} ${p.size}px ${ar ? 'Bhaijaan' : 'Fredoka'}`; t.textAlign = p.anchor === 'middle' ? 'center' : p.anchor === 'end' ? 'right' : 'left'; t.fillText(p.text, p.at[0], p.at[1]); }), stick(p.fill), { fat: 0.9 }); continue; }
     if (!p.subs) continue; const big = Math.max(p.box.w, p.box.h), inked = p.line && (hex(p.line.c) === LINE || (p.fill && hex(p.line.c) === hex(p.fill)));
     if (p.fill && p.fill[3] > 0.55) { const grow = inked ? p.line.w : (p.inked ?? 0); b.add(cut((t) => { path(t, p.subs); t.fill(p.even ? 'evenodd' : 'nonzero'); if (grow) { t.lineWidth = grow; t.stroke(); } }), own?.(p) ?? stick(p.fill), { fat: full ? 0.5 : 0.92, most: full ? 40 : 150 }); }
@@ -115,8 +116,21 @@ export function trim(shots) {
   if (!a) return shots; const m = Math.round(Math.max(a.r - a.x, a.b - a.y) * 0.07), box = { x: Math.max(0, a.x - m), y: Math.max(0, a.y - 2), r: Math.min(W - 1, a.r + m), b: Math.min(H - 1, a.b + m) };
   return shots.map((c, i) => { const d = im[i].data, f = (v, e) => Math.min(1, Math.max(0, v / e)); for (let y = box.y; y <= box.b; y++) for (let x = box.x; x <= box.r; x++) { const k = (y * W + x) * 4 + 3; if (d[k] > 200 || (x >= a.x && x <= a.r && y <= a.b)) continue; const t = Math.min(f(x - box.x, m), f(box.r - x, m), f(box.b - y, m)); d[k] *= t * t * (3 - 2 * t); } c.getContext('2d').putImageData(im[i], 0, 0); return crop(c, box); });
 }
+/** The old landscapes were washes of pale colour: here each big sheet, back to front, is a rolled-out slab of clay. */
+const SHEETS = { farm: ['#7CC4F2', '#FFD65C', '#5DBB63'], garden: ['#BFE3F7', '#A6D96A', '#5DBB63'], park: ['#7CC4F2', '#FFB52E', '#5DBB63'], road: ['#BFE3F7', '#7D8AA8'], kitchen: ['#FFE9A8', '#7AD3B4', '#F2C9A1'], playroom: ['#FFC9D2', '#8C9CFF'], space: ['#33479E'], stage: ['#FFE9A8', '#F0523D', '#C98A5E'], sea: ['#4F6BEB', '#BFE3F7', '#FFD65C'] };
+/** A whole landscape, seen straight on, filling its picture. */
+export async function landscape(url, { width = 1000, spp = 160 } = {}) {
+  const s = await piecesOf(url, { smooth: true }), b = new Board(s.w + 48, s.h + 48, 1.7), sheets = SHEETS[/([\w-]+)\.svg/.exec(url)[1]] ?? []; let nth = 0;
+  b.add((t) => t.fillRect(-24, -24, s.w + 48, s.h + 48), un(sheets[0] ?? '#FFE9A8'), { flat: 12 });
+  for (const p of s.pieces) {
+    if (!p.subs || (p.frame !== null && p.frame !== 0)) continue; const open = p.line && p.subs.every((q) => !q.closed), c = open || !p.fill ? p.line?.c : p.fill, wide = p.fill && p.box.w > 490 && p.box.h > 14; if (!c || c[3] < 0.3) continue;
+    const colour = wide && sheets[nth] ? un(sheets[nth++]) : stick(c, 0.75), low = wide && p.box.x <= 1 && p.box.y + p.box.h > s.h - 4;
+    b.add((t) => { t.save(); if (p.clip) { path(t, p.clip); t.clip(); } path(t, p.subs); if (p.fill && !open) t.fill(p.even ? 'evenodd' : 'nonzero'); if (p.line) { t.lineWidth = Math.max(3, p.line.w); t.stroke(); } if (low) { t.fillRect(-24, s.h - 12, s.w + 48, 40); } t.restore(); }, colour, wide ? { flat: 9 } : { fat: 0.6, most: 26 });
+  }
+  const crop_ = 7, height = Math.round((width * s.h) / s.w); return { shots: [await shoot(b, { width, height, spp, stand: false, tilt: 0, view: (s.h / 2 - crop_) / 200 })], sec: 0 };
+}
 export async function model(url, opts = {}) {
-  const s = await piecesOf(url, { smooth: true }), shots = [];
+  const s = typeof url === 'string' ? await piecesOf(url, { smooth: true }) : url, shots = [];
   for (let f = 0; f < s.frames; f++) shots.push(await shoot(build(s, f, opts), opts));
   return { shots: trim(shots), sec: s.sec };
 }

@@ -53,7 +53,8 @@ async function one(b, name) {
       if (d === 'wrong' && (await p.run(`Boolean(document.querySelector('.option.celebrate'))`))) { await wait(400); continue; }
       await tap(`.option[data-key="${keys[i % keys.length]}"]`); await wait(220); } } else await tap(d); }
   await p.run(`document.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager'})`); await wait(120);
-  await p.run(`Promise.all([...document.images].map(i=>i.complete||new Promise(r=>{i.onload=i.onerror=r})))`); await wait(250);
+  // A lazy picture that has only just been asked for already calls itself complete: wait until each one really has a size.
+  await p.run(`Promise.race([Promise.all([...document.images].map(i=>i.naturalWidth||i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,9000))]).then(()=>0)`); await wait(250);
   const info = await p.run(`(()=>{const o=[...document.querySelectorAll('.option')].map(e=>e.getBoundingClientRect()),broken=[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src.slice(-60)),wide=document.documentElement.scrollWidth-innerWidth;return {cover:o.length?Math.round(o.reduce((s,r)=>s+r.width*r.height,0)/innerWidth/innerHeight*100)+'%':undefined,tall:(document.documentElement.scrollHeight/innerHeight).toFixed(2),broken,wide}})()`);
   console.log(name.padEnd(12), [info.cover && `pictures ${info.cover}`, `${info.tall} screens`, info.wide > 0 && `TOO WIDE by ${info.wide}`, info.broken.length && `BROKEN ${info.broken.slice(0, 4)}`].filter(Boolean).join(', '));
   if (process.env.PROBE) console.log(name, JSON.stringify(await p.run(process.env.PROBE), null, 1));

@@ -34,12 +34,18 @@ export function QuestionRows({ options, pictures, names, stateOf, celebrated, on
   const n = options.length,
     upright = box.h >= box.w,
     single = upright && n <= 3;
-  const rows = single ? options.map((_, i) => [i]) : layoutRows(n, upright ? 'portrait' : 'landscape');
-  const cols = Math.max(...rows.map((r) => r.length)),
-    rowH = box.h / rows.length;
-  const label = names && !single ? Math.max(30, Math.min(54, rowH * 0.17)) : 0,
-    foot = Math.max(10, rowH * 0.07);
-  const size = Math.floor(Math.min(rowH - label - foot + (single ? 6 : 0), box.w / cols - 18, single ? box.w * 0.62 : Infinity));
+  const fit = (rows: number[][]) => {
+    const cols = Math.max(...rows.map((r) => r.length)),
+      rowH = box.h / rows.length;
+    const label = names && !single ? Math.max(30, Math.min(54, rowH * 0.17)) : 0,
+      foot = Math.max(10, rowH * 0.07);
+    return { rows, rowH, label, foot, size: Math.floor(Math.min(rowH - label - foot + (single ? 6 : 0), box.w / cols - 18, single ? box.w * 0.62 : Infinity)) };
+  };
+  const all = options.map((_, i) => i);
+  const usual = fit(single ? all.map((i) => [i]) : layoutRows(n, upright ? 'portrait' : 'landscape'));
+  // On a phone held sideways, things side by side can be much larger than in two low rows.
+  const line = upright ? usual : fit([all]);
+  const { rows, rowH, label, foot, size } = line.size > usual.size * 1.15 ? line : usual;
   const thing = (key: string) => (
     <button
       type="button"

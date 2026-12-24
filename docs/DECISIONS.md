@@ -600,3 +600,15 @@ Interview answers: bundle the camera model (approved download); the camera speak
 - Tidy up, held sideways: the toys lie in one zigzag row and no longer overlap (every look).
 - The "whose turn" picture is in front of the animals again in the new designs, and the turkey has a new drawing.
 - Every phone keeps the small picture of each design, so the look can be changed without internet.
+- **Cartoon World is complete and offered**, the third and last of the new designs (24 December 2026). Home is a big tree
+  with an animal or toy for each group of games and Bunny beside Start; no photos, every one of the 646 pictures is
+  inked and painted from the same box of 40 colours (`tools/looks/cartoon-ink.js`).
+- In Cartoon World a question is a page of a comic: every picture has its own slanted frame with a painted place behind
+  it, and its name in big outlined letters. The places are the same whichever picture is right, so they give no hint.
+- "Same word, different pictures" keeps its photos in Cartoon World too, for the same reason as in Clay Studio.
+- Four pictures on a phone held sideways now stand in one row in the new designs, so they fill about 46% of the screen
+  instead of 19%.
+- "Choose what to play" after a game shows each game's own picture in the new designs, instead of a small line icon.
+- Memory has the scenery of the other games behind its cards in the new designs, instead of an empty background.
+- Bunny was shrunk by accident in the party at the end of a game in all three new designs, and is large again.
+- A sticker that has not been moved yet no longer lies half outside the album page (every look). Moved ones stay put.

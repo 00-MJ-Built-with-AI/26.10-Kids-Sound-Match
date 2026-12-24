@@ -39,5 +39,5 @@ The brief is `docs/REDESIGN-PROMPT.md`. Tick things here as they land, so work c
   - [x] Home, game screen, celebration, end, rest, welcome, her menu, look preview
   - [x] every other game and parent page, seasons, Evening calm, tablet, sideways, computer
   - [x] contrast, offline, size, then `READY_DESIGNS`
-- [ ] 5 Cartoon World: the same list (shares the drawings in `tools/looks/drawings/`, the set in `drawings/set.mjs`, `models.js`, and the question's rows in `src/design/common/rows.tsx`; start from `src/design/clay/` and scope every class with `:where(:root[data-design='cartoon'])`)
+- [x] 5 Cartoon World, offered in Settings since 24 December 2026: the same list (shares the drawings in `tools/looks/drawings/`, the set in `drawings/set.mjs`, `models.js`, and the question's rows in `src/design/common/rows.tsx`; start from `src/design/clay/` and scope every class with `:where(:root[data-design='cartoon'])`)
 - [ ] 6 Final pass and the "Done means" list in the brief

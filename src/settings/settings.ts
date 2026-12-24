@@ -58,7 +58,7 @@ export type PlayMinutes = (typeof PLAY_MINUTES)[number];
 export const DESIGNS = ['paper', 'clay', 'cartoon'] as const;
 export type Design = (typeof DESIGNS)[number];
 /** The designs a parent can choose. One joins only when every screen of it is finished. */
-export const READY_DESIGNS: readonly Design[] = ['paper', 'clay'];
+export const READY_DESIGNS: readonly Design[] = ['paper', 'clay', 'cartoon'];
 /** The looks before them: new colours and pictures over the first layout. */
 export const OLDER_LOOKS = ['now', 'sticker', 'storybook', 'puffy', 'bunny'] as const;
 export const LOOKS = [...OLDER_LOOKS, ...DESIGNS] as const;

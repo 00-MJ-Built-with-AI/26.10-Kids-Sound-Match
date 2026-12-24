@@ -45,9 +45,9 @@
 :root[data-design='cartoon'] :is(.card, .dialog, .town-card, .pack-card, .week-share, .talking-mention, .season-card, .plan-tile, .profile, .link-row, .milestone-game, .callout) { border: 3px solid var(--line-ink); border-radius: 22px; background: var(--card, var(--surface)); box-shadow: 0 5px 0 var(--line-ink); }
 :root[data-design='cartoon'] .btn, :root[data-design='cartoon'] .record-btn { --face: linear-gradient(#ffffff, #eef1ff); --side: #b9c4f5; min-height: 50px; padding: 4px 22px 9px; border: 3px solid var(--line-ink); border-radius: 20px; background: var(--face); box-shadow: inset 0 -6px 0 var(--side), inset 0 3px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--line-ink); color: var(--ink); font-size: 1.14rem; }
 :root[data-design='cartoon'] .btn.small { min-height: 42px; padding: 2px 16px 6px; border-radius: 16px; font-size: 1rem; box-shadow: inset 0 -4px 0 var(--side), inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 2px 0 var(--line-ink); }
-:root[data-design='cartoon'] .btn.primary { --face: linear-gradient(#5377ff, #3355e0); --side: #2238a8; color: #fff; }
+:root[data-design='cartoon'] .btn.primary { --face: linear-gradient(#4468f2, #2f50d8); --side: #2238a8; color: #fff; }
 :root[data-design='cartoon'] .btn.ghost { --face: linear-gradient(#ffffff, #e6ecff); --side: #b9c4f5; }
-:root[data-design='cartoon'] :is(.btn.danger, .btn.danger-outline), :root[data-design='cartoon'] .record-btn { --face: linear-gradient(#e8424f, #c9263a); --side: #8f1026; color: #fff; }
+:root[data-design='cartoon'] :is(.btn.danger, .btn.danger-outline), :root[data-design='cartoon'] .record-btn { --face: linear-gradient(#d93244, #c22437); --side: #8f1026; color: #fff; }
 :root[data-design='cartoon'] .btn.primary, :root[data-design='cartoon'] .btn.danger, :root[data-design='cartoon'] .btn.danger-outline, :root[data-design='cartoon'] .record-btn { box-shadow: inset 0 -6px 0 var(--side), inset 0 3px 0 rgba(255, 255, 255, 0.34), 0 3px 0 var(--line-ink); }
 :root[data-design='cartoon'] .btn:active { transform: translateY(3px) scale(1.02, 0.95); }
 :root[data-design='cartoon'] .btn:disabled { opacity: 0.5; }
@@ -268,7 +268,7 @@
 :where(:root[data-design='cartoon']) .sign-words { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--title); font-weight: 800; text-shadow: var(--inked); }
 :where(:root[data-design='cartoon']) .sign, :where(:root[data-design='cartoon']) .name-tag { container-type: inline-size; }
 :where(:root[data-design='cartoon']) :is(.sign-words, .name-words) > span { white-space: nowrap; }
-:where(:root[data-design='cartoon']) .sign-words .ar { font-size: min(clamp(2rem, 15vmin, 5.4rem), 92cqw / (var(--n) * 0.44)); line-height: 1.16; color: #ffdc3c; }
+:where(:root[data-design='cartoon']) .sign-words .ar { font-size: min(clamp(2rem, 15vmin, 5.4rem), 92cqw / (var(--n) * 0.58)); line-height: 1.16; color: #ffdc3c; }
 :where(:root[data-design='cartoon']) .sign-words .en { font-size: min(clamp(1.2rem, 8.2vmin, 3rem), 92cqw / (var(--n) * 0.54)); line-height: 1.05; color: #fff; }
 :where(:root[data-design='cartoon']) .toon-tagged { position: relative; height: 100%; }
 :where(:root[data-design='cartoon']) .name-tag { position: absolute; z-index: 6; top: calc(100% - 1px); left: -8px; right: -8px; display: grid; place-items: center; }
@@ -337,6 +337,9 @@
 :root[data-design='cartoon'] .drawn { overflow: visible; }
 :root[data-design='cartoon'] .drawn [stroke='#5A3B2B' i] { stroke: var(--line-ink); }
 :root[data-design='cartoon'] .drawn [fill='#5A3B2B' i] { fill: var(--line-ink); }
+
+/* The peekaboo blanket gets an ink edge */
+:root[data-design='cartoon'] .blanket { filter: drop-shadow(3px 0 0 var(--line-ink)) drop-shadow(-3px 0 0 var(--line-ink)) drop-shadow(0 4px 0 var(--line-ink)) drop-shadow(0 -3px 0 var(--line-ink)); }
 
 /* After a game: the big button sits in the sky, clear of Bunny's ears */
 @media (max-aspect-ratio: 1/1) { :root[data-design='cartoon'] .end-screen > .end-play { translate: 0 -9vh; } }
